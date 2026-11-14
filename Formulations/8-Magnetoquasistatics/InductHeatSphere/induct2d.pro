@@ -11,16 +11,16 @@ mu0  = 1.25663706127e-6;
 
 
 Group {
- VolSphere = #{100}; 
- VolCoil   = #{101}; 
- VolVacInt = #{102}; 
- VolVacExt = #{103}; 
- 
- SurLeft   = #{121};
- SurExt    = #{122};
- 
- VolAll    = #{VolSphere,VolCoil,VolVacInt,VolVacExt};
- SurDiriA  = #{SurLeft,SurExt};
+	VolSphere = #{100}; 
+	VolCoil   = #{101}; 
+	VolVacInt = #{102}; 
+	VolVacExt = #{103}; 
+
+	SurLeft   = #{121};
+	SurExt    = #{122};
+
+	VolAll    = #{VolSphere,VolCoil,VolVacInt,VolVacExt};
+	SurDiriA  = #{SurLeft,SurExt};
 }
 
 
