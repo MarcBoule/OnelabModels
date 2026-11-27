@@ -1,10 +1,12 @@
 Include "induct_common.pro";
+Include "steel_data.pro";
 
 // Parameters
-sigma = 36e6;      // Conductivity [S/m)]
-freq = 1000;       // Frequency [1/s]
-omega = 2*Pi*freq; // Angular frequency [1/s]
-js = 5e6;          // Source current density [A/m]
+isSteel = 0; // Sphere material: 1 = steel, 0 = fictitious weakly magnetizable linear metal
+sigma = isSteel ? sigmaSteel : 10e6; // Conductivity [S/m)]
+freq = 1000;        // Frequency [1/s]
+omega = 2*Pi*freq;  // Angular frequency [1/s]
+js = 5e6;           // Source current density [A/m]
 
 // Constants
 mu0  = 1.25663706127e-6;
@@ -25,6 +27,9 @@ Group {
 
 
 Function {
+	mu[VolSphere] = isSteel ? muSteel[Norm[$1]] : 10*mu0; // mu(B) when steel
+	mu[All] = mu0; // All that are unassigned
+	
 	Js[] = js * Vector[0,0,-1];
 }
 
@@ -96,7 +101,7 @@ Formulation {
 				In VolSphere; Jacobian J1; Integration I1; }
 			GlobalTerm { [ Dof{Current}, {GradVoltage} ]; In VolSphere; }
 			
-			Integral {[ 1/mu0 * Dof{d a}, {d a} ];
+			Integral {[ 1/mu[{d a}] * Dof{d a}, {d a} ];
 				In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ sigma * Dof{dv}, {a} ];
 				In VolSphere; Jacobian J1; Integration I1; }
@@ -116,7 +121,18 @@ Resolution {
 		}
 		Operation {
 			CreateDir["pos"];
-			Generate[S1]; Solve[S1]; SaveSolution[S1];
+
+			Generate[S1]; Solve[S1];
+			If (isSteel)
+				For i In {2 : 4} // adjust number of passes as needed
+					Generate[S1]; 
+					GetResidual[S1, $res]; 
+					Print[{i,$res}, Format "!!! Residual before solve (pass %g) = %14.12e"]; 
+					Solve[S1];
+				EndFor
+			EndIf
+			
+			SaveSolution[S1];
 		}
 	} 
 }
@@ -162,15 +178,15 @@ PostOperation {
 	{ Name PostMain; NameOfPostProcessing Post;
 		Format Table;
 		Operation {			
-			Print[ Bre, OnElementsOf VolAll, Format Gmsh, File "pos/sphere2d_Bre.pos"];
-			Print[ Bim, OnElementsOf VolAll, Format Gmsh, File "pos/sphere2d_Bim.pos"];
-			Print[ P, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_P.pos"];
-			Print[ J, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_J.pos"];
+			Print[ Bre, OnElementsOf VolAll, Format Gmsh, File "pos/sphere2d_Bre.pos" ];
+			Print[ Bim, OnElementsOf VolAll, Format Gmsh, File "pos/sphere2d_Bim.pos" ];
+			Print[ P, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_P.pos" ];
+			Print[ J, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_J.pos" ];
 
-			Print[{meshSize, order, freq}, Format "ms=%g, o=%g, freq=%g:", File > "output2d.txt"]; 
+			Print[ {meshSize, order, freq, isSteel}, Format "ms=%g, o=%g, freq=%g, steel=%g:", File > "output2d.txt" ]; 
 
 			Print[ Irms, OnRegion VolSphere, StoreInVariable $Irms ];
-			Print[ {Re[$Irms], Im[$Irms]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output2d.txt"];
+			Print[ {Re[$Irms], Im[$Irms]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output2d.txt" ];
 
 			Print[ PAvg, OnRegion VolSphere, StoreInVariable $PAvg ];
 			Print[ {$PAvg}, Format " P = %.8g [W]", File > "output2d.txt" ];

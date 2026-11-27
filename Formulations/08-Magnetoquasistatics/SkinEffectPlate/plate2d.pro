@@ -24,10 +24,6 @@ Group {
 Function {
 	currCplx[] = currMag*Complex[Cos[currPhase],Sin[currPhase]];
 	
-	// Exact solution below is based on section 14.2 in 
-	//   "Introductory Engineering Electromagnetics", by
-	//   Branko D. Popovic, Addison-Wesley, 1971
-	
 	// Utility values
 	k[] = Sqrt[omega*sigma*mu0/2];
 	K[] = Complex[1,1]*k[];

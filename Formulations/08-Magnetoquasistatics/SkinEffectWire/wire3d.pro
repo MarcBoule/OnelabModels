@@ -1,9 +1,8 @@
-Include "plate_common.pro";
+Include "wire_common.pro";
 
 // Parameters
-order = 2;         // Interpolation order (1 and 2 are supported)
 sigma = 58e6;      // Conductivity [S/m)]
-freq = 1000;       // Frequency [1/s]
+freq = 1e4;        // Frequency [1/s]
 omega = 2*Pi*freq; // Angular frequency [1/s]
 currMag = 5;       // Current phasor magnitude [A]
 currPhase = Pi/3;  // Current phasor phase [rad]
@@ -13,37 +12,27 @@ mu0  = 1.25663706127e-6; // Reference permeability [H/m]
 
 
 Group {
-	VolPlate      = #{100};
-	VolVacuum     = #{101}; 
-	SurTopBot     = #{120};
-	SurVacFrontBack = #{121};
-	SurLeftRight  = #{122};
-	SurPlateBack  = #{123};
-	SurPlateFront = #{124};
+	VolWire      = #{100}; 
+	VolVac       = #{101};
+	SurExt       = #{120};
+	SurWireBack  = #{121};
+	SurWireFront = #{122};
+	SurVacFrontBack = #{123};
 
-	VolAll        = #{VolPlate,VolVacuum};
-	SurPlateFrontBack = #{SurPlateFront,SurPlateBack};
-	SurDiriA      = #{SurTopBot,SurVacFrontBack,SurPlateFrontBack};
+	VolAll       = #{VolWire, VolVac};
+	SurDiriA     = #{SurExt,SurWireBack,SurWireFront,SurVacFrontBack};
 }
 
 
 Function {
 	currCplx[] = currMag*Complex[Cos[currPhase],Sin[currPhase]];
 	
-	// Exact solution below is based on section 14.2 in 
-	//   "Introductory Engineering Electromagnetics", by
-	//   Branko D. Popovic, Addison-Wesley, 1971
-	
 	// Utility values
-	k[] = Sqrt[omega*sigma*mu0/2];
-	K[] = Complex[1,1]*k[];
+	K[] = Complex[1,-1]*Sqrt[omega*sigma*mu0/2];
+	R[] = Norm[Vector[X[],Y[],0]]; 
 	
-	// Exact current density as a function of position Y[]
-	Jex[] = currCplx[] * K[]/(2*w) * (Cosh[K[]*Y[]]/Sinh[K[]*h/2]);
-
-	// Exact resistance and exact active power (average real power)
-	Rex[] = d*k[]/(2*w*sigma) * (Sinh[k[]*h]+Sin[k[]*h]) / (Cosh[k[]*h]-Cos[k[]*h]);
-	Pex[] = 0.5*Rex[]*currMag^2;
+	// Exact current density as a function of radial position R[]
+	Jex[] = K[]*currCplx[] * JnComplex[0,K[]*R[]] / (2*Pi*r* JnComplex[1,K[]*r]);
 }
 
 
@@ -52,10 +41,10 @@ Constraint {
 		{ Region SurDiriA; Value 0; }
 	}}
 	{ Name CstV; Case {
-		{ Region SurPlateFront; Value 0; }
+		{ Region SurWireFront; Value 0; }
 	}}
 	{ Name CstI; Case {
-		{ Region SurPlateBack; Value currCplx[]; }
+		{ Region SurWireBack; Value 1/coef * currMag*Complex[Cos[currPhase],Sin[currPhase]]; }
 	}}
 	{ Name CstGaugeA; Case {
 		{ Region VolAll; SubRegion SurDiriA; Value 0; }
@@ -64,19 +53,19 @@ Constraint {
 
 
 FunctionSpace {
-	{ Name Hcurl_A; Type Form1;
+	{ Name Hcurl; Type Form1;
 		BasisFunction {
 			{ Name se;  NameOfCoef ae;  Function BF_Edge;    
 				Support VolAll; Entity EdgesOf[All]; }
 			If (order > 1)
-			{ Name s3a; NameOfCoef a3a; Function BF_Edge_3F_a; 
+			{ Name s3a; NameOfCoef a3a; Function BF_Edge_3F_a;
 				Support VolAll; Entity FacetsOf[All]; }
 			{ Name s3b; NameOfCoef a3b; Function BF_Edge_3F_b;
 				Support VolAll; Entity FacetsOf[All]; }
 			EndIf
 		}
 		Constraint {
-			{ NameOfCoef ae;  EntityType EdgesOf;  NameOfConstraint CstA; }
+			{ NameOfCoef ae;  EntityType EdgesOf; NameOfConstraint CstA; }
 			If (order > 1)
 			{ NameOfCoef a3a; EntityType FacetsOf; NameOfConstraint CstA; }
 			{ NameOfCoef a3b; EntityType FacetsOf; NameOfConstraint CstA; }
@@ -85,16 +74,12 @@ FunctionSpace {
 				EntitySubType StartingOn; NameOfConstraint CstGaugeA; }
 		}
 	}
-	{ Name Hgrad_V; Type Form0;
+	{ Name Hgrad; Type Form0;
 		BasisFunction {
-			{ Name sn;  NameOfCoef vn;  Function BF_Node;    
-				Support VolAll; Entity NodesOf[All, Not SurPlateBack]; }
-			If (order > 1)
-			{ Name sn2; NameOfCoef vn2; Function BF_Node_2E; 
-				Support VolAll; Entity EdgesOf[All, Not SurPlateFrontBack]; }
-			EndIf
+			{ Name sn;  NameOfCoef vn; Function BF_Node;    
+				Support VolWire; Entity NodesOf[All, Not SurWireBack]; }
 			{ Name sr; NameOfCoef vr; Function BF_GroupOfNodes;
-				Support VolAll; Entity GroupsOfNodesOf[SurPlateBack]; }
+				Support VolWire; Entity GroupsOfNodesOf[SurWireBack]; }
 		}
 		GlobalQuantity {
 			{ Name Voltage; Type AliasOf; NameOfCoef vr; }
@@ -117,11 +102,13 @@ Jacobian {
 
 Integration {
 	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Tetrahedron; NumberOfPoints (order == 1 ? 4 : 5); } 
+		{ GeoElement Tetrahedron; NumberOfPoints 4; } 
+		{ GeoElement Tetrahedron2; NumberOfPoints 5; } 
 	}}}}
 	{ Name I2; Case {{ Type Gauss; Case { 
 		// For relative L2 error norm 
-		{ GeoElement Tetrahedron; NumberOfPoints (order == 1 ? 5 : 15); } 
+		{ GeoElement Tetrahedron; NumberOfPoints 5; } 
+		{ GeoElement Tetrahedron2; NumberOfPoints 15; } 
 	}}}}
 }
 
@@ -129,27 +116,27 @@ Integration {
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
-			{ Name a; Type Local; NameOfSpace Hcurl_A; }
-			{ Name v; Type Local; NameOfSpace Hgrad_V; }
-			{ Name Current; Type Global; NameOfSpace Hgrad_V[Current]; }
-			{ Name Voltage; Type Global; NameOfSpace Hgrad_V[Voltage]; }
+			{ Name a; Type Local; NameOfSpace Hcurl; }
+			{ Name v; Type Local; NameOfSpace Hgrad; }
+			{ Name Voltage; Type Global; NameOfSpace Hgrad[Voltage]; }
+			{ Name Current; Type Global; NameOfSpace Hgrad[Current]; }
 		}
-		Equation { 
+		Equation {
 			// Electrokinetic:
 			Integral {[ sigma * Dof{d v}, {d v} ];
-				In VolPlate; Jacobian J1; Integration I1; }
+				In VolWire ; Jacobian J1; Integration I1; }
 			Integral {[ Complex[0,1] * omega * sigma * Dof{a}, {d v} ];
-				In VolPlate; Jacobian J1; Integration I1; }
-			GlobalTerm { [ -Dof{Current}, {Voltage} ]; In SurPlateBack; } 
-			// Negative sign above is because we want inward current on SurPlateBack
+				In VolWire ; Jacobian J1; Integration I1; }	
+			GlobalTerm { [ -Dof{Current}, {Voltage} ]; In SurWireBack; }
+			// Negative sign above is because we want inward current on SurWireBack			
 			
 			// Magnetic:
 			Integral {[ 1/mu0 * Dof{d a}, {d a} ];
 				In VolAll; Jacobian J1; Integration I1; }
-			Integral {[ sigma * Dof{d v}, {a} ];
-				In VolPlate; Jacobian J1; Integration I1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolPlate; Jacobian J1; Integration I1; }
+				In VolWire ; Jacobian J1; Integration I1; }
+			Integral {[ sigma * Dof{d v}, {a} ];
+				In VolWire ; Jacobian J1; Integration I1; }
 		}
 	} 
 }
@@ -182,30 +169,30 @@ PostProcessing {
 			{ Name P; Value {Local { 
 				[ 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{d v}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolPlate; Jacobian J1; }}
+				In VolWire; Jacobian J1; }}
 			}
 			{ Name J; Value {Local {
 				[ Norm[sigma*(-Complex[0,1]*omega*{a} -{d v})] ]; 
 				// sigma*|E|
-				In VolPlate; Jacobian J1; }}
+				In VolWire; Jacobian J1; }}
 			}
 			{ Name Vrms; Value {Local { 
 				[ {Voltage} / Sqrt[2] ];
-				In SurPlateBack; }}
+				In SurWireBack; }}
 			}
 			{ Name Irms; Value {Local { 
-				[ {Current} / Sqrt[2] ]; 
-				In SurPlateBack; }}
+				[ coef* {Current} / Sqrt[2] ]; 
+				In SurWireBack; }}
 			}
 			{ Name L2error; Value {Integral {Type Global; 
 				[ SquNorm[Vector[0,0,1]*Jex[]-
 					sigma*(-Complex[0,1]*omega*{a} -{d v})] 
 				]; // square root in PostOperation
-				In VolPlate; Jacobian J1; Integration I2; }}
+				In VolWire; Jacobian J1; Integration I2; }}
 			}
 			{ Name JexSqu; Value {Integral {Type Global;
 				[ SquNorm[Jex[]] ];
-				In VolPlate; Jacobian J1; Integration I2; }}
+				In VolWire; Jacobian J1; Integration I2; }}
 			}
 		}
 	}
@@ -215,27 +202,27 @@ PostProcessing {
 PostOperation {
 	{ Name PostMain; NameOfPostProcessing Post;
 		Format Table;
-		Operation {
-			Print[ Bre, OnElementsOf VolAll, Format Gmsh, File "pos/plate3d_Bre.pos"];
-			Print[ Bim, OnElementsOf VolAll, Format Gmsh, File "pos/plate3d_Bim.pos"];
-			Print[ P, OnElementsOf VolPlate, Format Gmsh, File "pos/plate3d_P.pos"];
-			Print[ J, OnElementsOf VolPlate, Format Gmsh, File "pos/plate3d_J.pos"];
+		Operation {			
+			Print[ Bre, OnElementsOf VolAll, Format Gmsh, File "pos/wire3d_Bre.pos"];
+			Print[ Bim, OnElementsOf VolAll, Format Gmsh, File "pos/wire3d_Bim.pos"];
+			Print[ P, OnElementsOf VolWire, Format Gmsh, File "pos/wire3d_P.pos"];
+			Print[ J, OnElementsOf VolWire, Format Gmsh, File "pos/wire3d_J.pos"];
 
-			Print[{w, h, d, meshSize, order, freq}, Format "w=%g, h=%g, d=%g, ms=%g, o=%g, freq=%g:", File > "output3d.txt"];
+			Print[{r, d, meshSize, order, freq}, Format "r=%g, d=%g, ms=%g, o=%g, freq=%g:", File > "output3d.txt"]; 
 
-			Print[ Vrms, OnRegion SurPlateBack, StoreInVariable $Vrms ];
-			Print[ Irms, OnRegion SurPlateBack, StoreInVariable $Irms ];
+			Print[ Vrms, OnRegion SurWireBack, StoreInVariable $Vrms ];
+			Print[ Irms, OnRegion SurWireBack, StoreInVariable $Irms ];
 
 			Print[ {Re[$Irms], Im[$Irms]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output3d.txt"];
 			Print[ {Re[$Vrms], Im[$Vrms]}, Format " V = %.8g + i*%.8g [V] (RMS)", File > "output3d.txt" ]; 
 
-			Print[ {$Psim=$Vrms*Conj[$Irms], $Pex=Pex[], ($Psim-$Pex)/$Pex*10^6}, Format " P = %.8g [W] (analyt %.8g, %.3g ppm)", File > "output3d.txt" ];
+			Print[ {$Psim=$Vrms*Conj[$Irms]}, Format " P = %.8g [W]", File > "output3d.txt" ];
 
-			Print[ {$Rsim=Re[$Vrms/$Irms], $Rex=Rex[], ($Rsim-$Rex)/$Rex*10^6}, Format " R = %.8g [Ohm] (analyt %.8g, %.3g ppm)", File > "output3d.txt" ];
+			Print[ {$Rsim=Re[$Vrms/$Irms]}, Format " R = %.8g [Ohm]", File > "output3d.txt" ];
 
 			Print[ L2error, OnGlobal, StoreInVariable $L2error ];
 			Print[ JexSqu, OnGlobal, StoreInVariable $JexSqu ];
-			Print[ {Sqrt[$L2error/$JexSqu]}, Format " RelL2e = %.8g [1]", File > "output3d.txt" ]; 
+			Print[ {Sqrt[$L2error/$JexSqu]}, Format " RelL2e = %.8g [1]", File > "output3d.txt" ];
 		}
 	}  
 }

@@ -9,5 +9,5 @@ rs = 10*mm;   // Sphere radius
 rb = 100*mm;  // Inner boundary radius
 re = 2*rb;    // Exterior boundary radius
 
-meshSize = 1.1*mm;
+meshSize = 1.0*mm;
 coef = 12;    // Model 1/12th of the top half of the domain in 3D
