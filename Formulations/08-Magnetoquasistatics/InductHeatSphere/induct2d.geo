@@ -1,42 +1,24 @@
 Include "induct_common.pro";
 SetFactory("OpenCASCADE");
 
-Point(1) = {0,0,0};
-Point(2) = {rs,0,0};
-Point(3) = {rt-rc,0,0};
-Point(4) = {rt+rc,0,0};
-Point(5) = {rb,0,0};
-Point(6) = {re,0,0};
-Point(7) = {0,rs,0};
-Point(8) = {0,rb,0};
-Point(9) = {0,re,0};
-Point(10) = {rt,0,0}; // center of torus
+Disk(1) = {0,0,0, rs};
+Disk(2) = {rt,0,0, rc};
+Disk(3) = {0,0,0, rb};
+Disk(4) = {0,0,0, re};
+BooleanFragments{ Surface{4}; Delete; }{ Surface{1:3}; Delete; }
 
-Line(1) = {1,2};
-Line(2) = {2,3};
-Line(3) = {3,4};
-Circle(4) = {3,10,4};
-Line(5) = {4,5};
-Circle(6) = {5,1,8};
-Line(7) = {5,6};
-Circle(8) = {6,1,9};
-Line(9) = {1,7};
-Circle(10) = {2,1,7};
-Line(11) = {7,8};
-Line(12) = {8,9};    
+Rectangle(5) = {-re-rs,-re-rs,0, re+rs,(re+rs)*2};
+Rectangle(6) = {-rs,-re-rs,0, re+2*rs,re+rs};
+BooleanUnion{ Surface{5}; Delete; }{ Surface{6}; Delete; }
+BooleanDifference{ Surface{1:4}; Delete; }{ Surface{5}; Delete; }
 
-Curve Loop(1) = {1,10,-9}; Plane Surface(2) = {1};// sphere
-Curve Loop(3) = {3,-4}; Plane Surface(4) = {3};// coil
-Curve Loop(5) = {2,4,5,6,-11,-10}; Plane Surface(6) = {5};// vac int
-Curve Loop(7) = {7,8,-12,-6}; Plane Surface(8) = {7};// vac ext
+Physical Surface("Vol sphere",  100) = {1};
+Physical Surface("Vol coil",    101) = {2};
+Physical Surface("Vol vac int", 102) = {4};
+Physical Surface("Vol vac ext", 103) = {3};
 
-Physical Surface("Vol sphere",  100) = {2};
-Physical Surface("Vol coil",    101) = {4};
-Physical Surface("Vol vac int", 102) = {6};
-Physical Surface("Vol vac ext", 103) = {8};
-
-Physical Curve("Sur left", 121) = {9,11,12}; 
-Physical Curve("Sur ext",   122) = {8};
+Physical Curve("Sur left", 121) = {8,12,2}; 
+Physical Curve("Sur ext",  122) = {9};
 
 Mesh.HighOrderOptimize = 2; 
 Mesh.ElementOrder = order;  
