@@ -3,10 +3,10 @@ Include "steel_data.pro";
 
 // Parameters
 isSteel = 0; // Sphere material: 1 = steel, 0 = fictitious weakly magnetizable linear metal
-sigma = isSteel ? sigmaSteel : 10e6; // Conductivity [S/m)]
+sigma = isSteel ? sigmaSteel : 10e6; // Conductivity [S/m]
 freq = 1000;        // Frequency [1/s]
 omega = 2*Pi*freq;  // Angular frequency [1/s]
-js = 5e6;           // Source current density [A/m]
+js = 3e6;           // Source current density [A/m]
 
 // Constants
 mu0  = 1.25663706127e-6;
