@@ -154,10 +154,17 @@ PostProcessing {
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
 				In VolSphere; Jacobian J1; }}
 			}
-			{ Name J; Value {Local {
-				[ Norm[sigma*(-Complex[0,1]*omega*{a} -{dv})] ]; 
-				// sigma*|E|
-				In VolSphere; Jacobian J1; }}
+			{ Name J; Value {
+					Local {
+						[ Norm[sigma*(-Complex[0,1]*omega*{a} -{dv})] ]; 
+						// sigma*|E|
+						In VolSphere; Jacobian J1; 
+					}
+					Local {
+						[ js ]; 
+						In VolCoil; Jacobian J1; 
+					}
+				}
 			}
 			{ Name Irms; Value {Local { 
 				[ 2* -{Current} / Sqrt[2] ];
@@ -181,7 +188,7 @@ PostOperation {
 			Print[ Bre, OnElementsOf VolAll, Format Gmsh, File "pos/sphere2d_Bre.pos" ];
 			Print[ Bim, OnElementsOf VolAll, Format Gmsh, File "pos/sphere2d_Bim.pos" ];
 			Print[ P, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_P.pos" ];
-			Print[ J, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_J.pos" ];
+			Print[ J, OnElementsOf #{VolSphere,VolCoil}, Format Gmsh, File "pos/sphere2d_J.pos" ];
 
 			Print[ {meshSize, order, freq, isSteel}, Format "ms=%g, o=%g, freq=%g, steel=%g:", File > "output2d.txt" ]; 
 

@@ -2,7 +2,7 @@ Include "induct_common.pro";
 Include "steel_data.pro";
 
 // Parameters
-isSteel = 1; // Sphere material: 1 = steel, 0 = fictitious weakly magnetizable linear metal
+isSteel = 0; // Sphere material: 1 = steel, 0 = fictitious weakly magnetizable linear metal
 sigma = isSteel ? sigmaSteel : 10e6; // Conductivity [S/m]
 freq = 1000;        // Frequency [1/s]
 omega = 2*Pi*freq;  // Angular frequency [1/s]
@@ -178,10 +178,17 @@ PostProcessing {
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
 				In VolSphere; Jacobian J1; }}
 			}
-			{ Name J; Value {Local {
-				[ Norm[sigma*(-Complex[0,1]*omega*{a} -{d v})] ]; 
-				// sigma*|E|
-				In VolSphere; Jacobian J1; }}
+			{ Name J; Value {
+					Local {
+						[ Norm[sigma*(-Complex[0,1]*omega*{a} -{d v})] ]; 
+						// sigma*|E|
+						In VolSphere; Jacobian J1; 
+					}
+					Local {
+						[ js ]; 
+						In VolCoil; Jacobian J1;
+					}
+				}
 			}
 			{ Name Irms; Value {Local { 
 				[ 2* {Current} / Sqrt[2] ];
@@ -205,7 +212,7 @@ PostOperation {
 			Print[ Bre, OnElementsOf VolAll, Format Gmsh, File "pos/sphere3d_Bre.pos" ];
 			Print[ Bim, OnElementsOf VolAll, Format Gmsh, File "pos/sphere3d_Bim.pos" ];
 			Print[ P, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere3d_P.pos" ];
-			Print[ J, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere3d_J.pos" ];
+			Print[ J, OnElementsOf #{VolSphere,VolCoil}, Format Gmsh, File "pos/sphere3d_J.pos" ];
 
 			Print[ {meshSize, order, freq, isSteel}, Format "ms=%g, o=%g, freq=%g, steel=%g:", File > "output3d.txt" ]; 
 
