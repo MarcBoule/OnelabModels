@@ -6,4 +6,6 @@ To run the simulation, open `wirepair.pro` in Gmsh and press the Run button.
 
 The 2D simulation code is in the "2D" subfolder, while the IABC subfolder contains a 3D model using a 4th order Improvised Asymptotic Boundary Condition for the exterior region instead of the shell transformation.
 
+An updated copy of the project is also provided in the "Update" subfolder, which uses a simplified syntax (requires GetDP 4.0.0 or greater).
+
 ![IM](wire_cut.jpg)
