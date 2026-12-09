@@ -290,8 +290,8 @@ PostOperation {
 	} 
 	{ Name PostFields; NameOfPostProcessing PostMain; 
 		Operation {
-			Print[ Phi, OnElementsOf VolAll, File "sphere_Phi.pos" ];
-			// Print[ B, OnElementsOf VolSphere, File "sphere_B.pos" ];
+			// Print[ Phi, OnElementsOf VolAll, File "sphere_Phi.pos" ];
+			Print[ B, OnElementsOf VolSphere, File "sphere_B.pos" ];
 			// Print[ H, OnElementsOf VolSphere, File "sphere_H.pos" ];
 		}
 	}

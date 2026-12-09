@@ -70,12 +70,6 @@ Jacobian {
 	}}      
 }
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Triangle2; NumberOfPoints 4; }
-	}}}}
-}
-
 Formulation {
 	{ Name FrmV; Type FemEquation; // V nonconductor
 		Quantity {
