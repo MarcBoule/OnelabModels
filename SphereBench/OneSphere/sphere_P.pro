@@ -170,8 +170,8 @@ PostOperation {
 	} 
 	{ Name PostFields; NameOfPostProcessing PostMain; 
 		Operation {
-			Print[ E, OnElementsOf #{VolVacInt,VolSphere}, File "sphere_E.pos" ];
-			Print[ Eex, OnElementsOf #{VolVacInt,VolSphere}, File "sphere_Eex.pos" ];
+			// Print[ E, OnElementsOf #{VolVacInt,VolSphere}, File "sphere_E.pos" ];
+			// Print[ Eex, OnElementsOf #{VolVacInt,VolSphere}, File "sphere_Eex.pos" ];
 			// Print[ dV, OnElementsOf #{VolVacInt,VolSphere}, File "sphere_dV.pos" ];
 			// Print[ E, OnPoint {xs+rs*1.5,ys,zs},
 			// Format TimeTable, File > "sphere_pts.txt" ];

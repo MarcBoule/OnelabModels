@@ -196,11 +196,11 @@ PostOperation {
 	{ Name PostFields; NameOfPostProcessing PostMain; 
 		Operation {
 			// Print[ V, OnElementsOf VolExSphere, File "sphere_V.pos" ];
-			//Print[ V, OnLine {{rs,1e-6,0}{rb,1e-6,0}} {1000}, 
+			// Print[ V, OnLine {{rs,1e-6,0}{rb,1e-6,0}} {1000}, 
 			// Format TimeTable, File "sphere_Vs.txt" ];
-			//Print[ E, OnElementsOf VolAll, File "sphere_E.pos" ];
-			//Print[ Bout, OnElementsOf VolExSphere, File "sphere_Bout.pos" ];    
-			//Print[ B,  OnElementsOf VolAll,   File "sphere_B.pos" ];    
+			// Print[ E, OnElementsOf VolAll, File "sphere_E.pos" ];
+			// Print[ Bout, OnElementsOf VolExSphere, File "sphere_Bout.pos" ];    
+			// Print[ B,  OnElementsOf VolAll,   File "sphere_B.pos" ];    
 		}
 	}
 }

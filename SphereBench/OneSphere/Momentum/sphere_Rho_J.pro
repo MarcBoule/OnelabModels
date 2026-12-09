@@ -203,10 +203,10 @@ PostOperation {
 	} 
 	{ Name PostFields; NameOfPostProcessing PostMain; 
 		Operation {
-			//Print[ V, OnElementsOf VolSphere, File "sphere_V.pos" ];
-			//Print[ J, OnElementsOf VolSphere, File "sphere_J.pos" ];
+			// Print[ V, OnElementsOf VolSphere, File "sphere_V.pos" ];
+			// Print[ J, OnElementsOf VolSphere, File "sphere_J.pos" ];
 			// Print[ E, OnElementsOf VolAll, File "sphere_E.pos" ];
-			Print[ B, OnElementsOf VolAll, File "sphere_B.pos", Smoothing ];    
+			// Print[ B, OnElementsOf VolAll, File "sphere_B.pos", Smoothing ];    
 			// Print[ B, OnLine {{0,0,0}{rb,0,0}} {1000},
 			// Format TimeTable, File "sphere_B.txt" ];
 			// Print[ H, OnLine {{0,0,0}{rb,0,0}} {1000},
