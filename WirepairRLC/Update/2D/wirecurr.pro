@@ -98,10 +98,10 @@ PostOperation {
 PostProcessing {
 	{ Name PostVf; NameOfFormulation FrmV;
 		Quantity {
-			{ Name V; Value {Local {
+			{ Name V; Value {Term {
 				[ {v} ]; In VolCond; Jacobian J1; }}
 			}
-			{ Name J; Value {Local {
+			{ Name J; Value {Term {
 				[ sigma*-{d v} ]; In VolCond; Jacobian J1; }}
 			}
 		}

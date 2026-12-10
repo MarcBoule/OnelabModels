@@ -188,13 +188,13 @@ PostOperation {
 PostProcessing {
 	{ Name Fields; NameOfFormulation FrmA;
 		Quantity {
-			{ Name Vn; Value {Local {
+			{ Name Vn; Value {Term {
 				[ {vn} ]; In VolNoCond; }}
 			}
-			{ Name En; Value {Local {
+			{ Name En; Value {Term {
 				[ -{d vn} ]; In VolNoCond; }}
 			}
-			{ Name B; Value {Local {
+			{ Name B; Value {Term {
 				[ {d a} ]; In VolAll; }}
 			}
 		}

@@ -140,13 +140,13 @@ PostOperation {
 PostProcessing {
 	{ Name Fields; NameOfFormulation FrmA;
 		Quantity {
-			{ Name Vn; Value {Local {
+			{ Name Vn; Value {Term {
 				[ {v} ]; In VolNoCond; Jacobian J1; }}
 			}
-			{ Name En; Value {Local {
+			{ Name En; Value {Term {
 				[ -{d v} ]; In VolNoCond; Jacobian J1; }}
 			}
-			{ Name B; Value {Local {
+			{ Name B; Value {Term {
 				[ {d a} ]; In VolAll; Jacobian J1; }}
 			}
 		}
