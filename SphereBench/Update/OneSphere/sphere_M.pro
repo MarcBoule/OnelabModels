@@ -178,13 +178,13 @@ PostProcessing {
 
 			If (ScalarMagPotential)
 
-			{ Name Phi; Value {Local {
-				[ {p} ]; In VolAll; Jacobian J1; }}
-			}
-			// { Name B; Value {Local {
+			// { Name Phi; Value {Term {
+				// [ {p} ]; In VolAll; Jacobian J1; }}
+			// }
+			// { Name B; Value {Term {
 				// [ mu0*M[]-mu[]*{d p} ]; In VolAll; Jacobian J1; }}
 			// }
-			// { Name H; Value {Local {
+			// { Name H; Value {Term {
 				// [ -{d p} ]; In VolAll; Jacobian J1; }}
 			// }
 			{ Name L2error; Value {Integral {
@@ -211,10 +211,10 @@ PostProcessing {
 
 			Else // (ScalarMagPotential == 0)
 
-			// { Name B; Value {Local {
+			// { Name B; Value {Term {
 				// [ {d a} ]; In VolAll; Jacobian J1; }}
 			// }
-			// { Name H; Value {Local {
+			// { Name H; Value {Term {
 				// [ ({d a}-mu0*M[])/mu[] ]; In VolAll; Jacobian J1; }}
 			// }
 

@@ -93,7 +93,7 @@ Resolution {
 PostProcessing {
 	{ Name PostMain; NameOfFormulation FrmV;
 		Quantity {
-			// { Name E; Value {Local {
+			// { Name E; Value {Term {
 				// [ -{d v} ]; In VolExSphere; Jacobian J1; }}
 			// }
 			{ Name L2error; Value {Integral {

@@ -122,16 +122,16 @@ Resolution {
 PostProcessing {
 	{ Name PostMain; NameOfFormulation FrmA;
 		Quantity {
-			// { Name J; Value {Local {
+			// { Name J; Value {Term {
 				// [ J[] ]; In VolSphere; Jacobian J1; }}
 			// }
-			// { Name H; Value {Local {
+			// { Name H; Value {Term {
 				// [ {d a}/mu[] ]; In VolAll; Jacobian J1; }}
 			// }
-			// { Name B; Value {Local {
+			// { Name B; Value {Term {
 				// [ {d a} ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
 			// }
-			// { Name Bex; Value {Local {
+			// { Name Bex; Value {Term {
 				// [ Bex[] ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
 			// }
 			{ Name L2error; Value {Integral {

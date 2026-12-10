@@ -91,19 +91,19 @@ Resolution {
 PostProcessing {
 	{ Name PostMain; NameOfFormulation FrmV;
 		Quantity {
-			// { Name V; Value {Local {
+			// { Name V; Value {Term {
 				// [ {v} ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
 			// }
-			{ Name E; Value {Local {
-				[ -{d v} ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
-			}
-			{ Name Eex; Value {Local {
-				[ Eex[] ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
-			}
-			// { Name E; Value {Local {
+			// { Name E; Value {Term {
+				// [ -{d v} ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
+			// }
+			// { Name Eex; Value {Term {
+				// [ Eex[] ]; In #{VolVacInt,VolSphere}; Jacobian J1; }}
+			// }
+			// { Name E; Value {Term {
 				// [ -{d v} ]; In VolAll; Jacobian J1; }}
 			// }
-			// { Name D; Value {Local {
+			// { Name D; Value {Term {
 				// [ eps[]*(-{d v}) + P[] ]; In VolAll; Jacobian J1; }}
 			// }
 			{ Name L2error; Value {Integral {

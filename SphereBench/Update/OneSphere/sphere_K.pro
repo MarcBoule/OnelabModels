@@ -121,7 +121,7 @@ Resolution {
 PostProcessing {
 	{ Name PostMain; NameOfFormulation FrmA;
 		Quantity {
-			// { Name B; Value {Local {
+			// { Name B; Value {Term {
 				// [ {d a} ]; In VolAll; Jacobian J1; }}
 			// }
 
