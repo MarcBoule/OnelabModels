@@ -3,7 +3,6 @@
 /ShellAndKelvin/*.msh
 /ShellAndKelvin/*.pre
 /ShellAndKelvin/*.res
-/ShellAndKelvin/*.txt
 /ShellAndKelvin/*.pos
 
 /SphereBench/OneSphere/*.msh

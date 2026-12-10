@@ -6,8 +6,7 @@ re  = 2*rb;         // radius of ext. shell bound.
 ye  = rb + 5*mm;    // y offset for Kelvin region
 
 DefineConstant[
-  Flag_3D = {1, Choices{0,1}, Name "Input/1 3D model"}
+  Flag_3D = {0, Choices{0,1}, Name "Input/1 3D model"}
   Flag_Shell = {0, Choices{0,1}, Name "Input/2 Shell transform"}
   Flag_2ndOrder = {0, Choices{0,1}, Name "Input/3 2nd order elements"}
-  Flag_MinPts = {1, Choices{0,1}, Name "Input/4 Min num integration pts"}
 ];

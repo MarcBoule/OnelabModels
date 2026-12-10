@@ -1,0 +1,9 @@
+3D=0, Shell=0, 2ndOrd=0, Cap=1.12581pF, Diff=1.18278percent
+3D=0, Shell=0, 2ndOrd=1, Cap=1.11248pF, Diff=-0.0150755percent
+3D=0, Shell=1, 2ndOrd=0, Cap=1.14956pF, Diff=3.3173percent
+3D=0, Shell=1, 2ndOrd=1, Cap=1.11267pF, Diff=0.00185455percent
+
+3D=1, Shell=0, 2ndOrd=0, Cap=1.11813pF, Diff=0.492671percent
+3D=1, Shell=0, 2ndOrd=1, Cap=1.14755pF, Diff=3.13624percent
+3D=1, Shell=1, 2ndOrd=0, Cap=1.17533pF, Diff=5.63332percent
+3D=1, Shell=1, 2ndOrd=1, Cap=1.11266pF, Diff=0.00131405percent

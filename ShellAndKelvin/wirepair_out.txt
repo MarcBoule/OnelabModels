@@ -1,0 +1,10 @@
+3D=0, Shell=0, 2ndOrd=0, Cap=18.1204pF/m, Diff=1.48726e-05percent
+3D=0, Shell=0, 2ndOrd=1, Cap=18.1205pF/m, Diff=0.000544535percent
+3D=0, Shell=1, 2ndOrd=0, Cap=18.1261pF/m, Diff=0.0316596percent
+3D=0, Shell=1, 2ndOrd=1, Cap=18.1205pF/m, Diff=0.00056768percent
+
+3D=1, Shell=0, 2ndOrd=0, Cap=18.1417pF/m, Diff=0.117572percent
+3D=1, Shell=0, 2ndOrd=1, Cap=18.1208pF/m, Diff=0.00262242percent
+3D=1, Shell=1, 2ndOrd=0, Cap=18.6438pF/m, Diff=2.88882percent
+3D=1, Shell=1, 2ndOrd=1, Cap=18.1278pF/m, Diff=0.040847percent
+

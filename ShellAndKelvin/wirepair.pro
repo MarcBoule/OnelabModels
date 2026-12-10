@@ -5,6 +5,7 @@ vCond = 10.0;             // wire potential (V)
 
 Capacitance = DefineNumber[Pi * eps0 / Log[a/rc + Sqrt[(a/rc)^2-1]] * 1E12, Name "Output/Cap (Analyt.)", Units "pF/m", ReadOnly 1];
 Coef = Flag_3D == 1 ? 4 : 4 * ell;
+order = Flag_2ndOrder + 1;
 
 
 Group {
@@ -32,12 +33,11 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_Node;
-			  Support VolAll; Entity NodesOf[All]; }
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			  Support VolAll; }
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType NodesOf; 
-			  NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 		}
 	}
 }
@@ -59,19 +59,6 @@ Jacobian {
 	}}
 }
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Triangle; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 1 : 3); }
-		{ GeoElement Triangle2; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 3 : 6); }
-		{ GeoElement Tetrahedron; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 1 : 4); }
-		{ GeoElement Tetrahedron2; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 4 : 15); }
-	}}}}
-}
-
 Formulation {
 	{ Name FrmV; Type FemEquation;
 		Quantity {
@@ -79,7 +66,7 @@ Formulation {
 		}
 		Equation { 
 			Integral {[ eps0 * Dof{d v}, {d v} ];
-			In VolAll; Jacobian J1; Integration I1; }
+			In VolAll; Jacobian J1; }
 		}
 	}
 }
@@ -98,10 +85,10 @@ Resolution {
 PostProcessing {
 	{ Name PostV; NameOfFormulation FrmV;
 		Quantity {
-			{ Name v ; Value { Local { [ {v} ]; In VolAll ; Jacobian J1; } } }
-			{ Name Cap; Value {Integral {Type Global; 
+			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
+			{ Name Cap; Value {Integral {
 			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (ell*(2*vCond)^2) ];
-			  In VolAll; Integration I1; Jacobian J1;}}
+			  In VolAll; Jacobian J1;}}
 			}
 		}
 	}
@@ -117,7 +104,7 @@ PostOperation {
 		Format Table;	
 		Operation {
 			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF/m", StoreInVariable $Cap];
-			Print[{Flag_3D, Flag_Shell, Flag_2ndOrder, Flag_MinPts, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, 2ndOrd=%g, MinPts=%g, Cap=%gpF/m, Diff=%gpercent", File > "wirepair_out.txt"];
+			Print[{Flag_3D, Flag_Shell, Flag_2ndOrder, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, 2ndOrd=%g, Cap=%gpF/m, Diff=%gpercent", File > "wirepair_out.txt"];
 		}
 	} 
 	{ Name PostV2; NameOfPostProcessing PostV;

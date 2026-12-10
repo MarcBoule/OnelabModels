@@ -5,6 +5,7 @@ vCond = 10.0;             // sphere potential (V)
 
 Capacitance = DefineNumber[4 * Pi * eps0 * rs * 1E12, Name "Output/Cap (Analyt.)", Units "pF", ReadOnly 1];
 Coef = Flag_3D == 1 ? 8 : 2 * 2*Pi;
+order = Flag_2ndOrder + 1;
 
 
 Group {
@@ -34,12 +35,11 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_Node;
-			  Support VolAll; Entity NodesOf[All]; }
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			  Support VolAll; }
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType NodesOf; 
-			  NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 		}
 	}
 }
@@ -64,19 +64,6 @@ Jacobian {
 	}}
 }
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Triangle; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 1 : 3); }
-		{ GeoElement Triangle2; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 3 : 6); }
-		{ GeoElement Tetrahedron; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 1 : 4); }
-		{ GeoElement Tetrahedron2; 
-		  NumberOfPoints (Flag_MinPts == 1 ? 4 : 15); }
-	}}}}
-}
-
 Formulation {
 	{ Name FrmV; Type FemEquation;
 		Quantity {
@@ -84,7 +71,7 @@ Formulation {
 		}
 		Equation { 
 			Integral {[ eps0 * Dof{d v}, {d v} ];
-			In VolAll; Jacobian J1; Integration I1; }
+			In VolAll; Jacobian J1; }
 		}
 	}
 }
@@ -103,10 +90,10 @@ Resolution {
 PostProcessing {
 	{ Name PostV; NameOfFormulation FrmV;
 		Quantity {
-			{ Name v ; Value { Local { [ {v} ]; In VolAll ; Jacobian J1; } } }
-			{ Name Cap; Value {Integral {Type Global; 
+			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
+			{ Name Cap; Value {Integral {
 			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (vCond^2) ];
-			  In VolAll; Integration I1; Jacobian J1;}}
+			  In VolAll; Jacobian J1;}}
 			}
 		}
 	}
@@ -122,7 +109,7 @@ PostOperation {
 		Format Table;
 		Operation {
 			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF", StoreInVariable $Cap];
-			Print[{Flag_3D, Flag_Shell, Flag_2ndOrder, Flag_MinPts, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, 2ndOrd=%g, MinPts=%g, Cap=%gpF, Diff=%gpercent", File > "sphere_out.txt"];
+			Print[{Flag_3D, Flag_Shell, Flag_2ndOrder, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, 2ndOrd=%g, Cap=%gpF, Diff=%gpercent", File > "sphere_out.txt"];
 		}
 	} 
 	{ Name PostV2; NameOfPostProcessing PostV;
