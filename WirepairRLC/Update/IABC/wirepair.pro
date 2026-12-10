@@ -65,28 +65,28 @@ FunctionSpace {
 	{ Name HgradVn; Type Form0; // V nonconductor
 		BasisFunction {
 			{ Name snn; NameOfCoef vnn; Function BF_H1Legendre; Order 2;
-				Support VolNoCond; Entity Auto; }
+				Support VolNoCond; }
 		}
 		Constraint {
-			{ NameOfCoef vnn; EntityType Auto; NameOfConstraint CstVn; }
+			{ NameOfCoef vnn; NameOfConstraint CstVn; }
 		}
 	}
 	{ Name HgradVc; Type Form0; // V conductor
 		BasisFunction {
 			{ Name snc; NameOfCoef vnc; Function BF_H1Legendre; Order 2;
-				Support VolCond; Entity Auto; }
+				Support VolCond; }
 		}
 		Constraint {
-			{ NameOfCoef vnc; EntityType Auto; NameOfConstraint CstVc; }
+			{ NameOfCoef vnc; NameOfConstraint CstVc; }
 		}
 	}
 	{ Name HcurlA; Type Form1; // A all
 		BasisFunction {
 			{ Name se;  NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2;
-				Support VolAll; Entity Auto; }
+				Support VolAll; }
 		}
 		Constraint {
-			{ NameOfCoef ae; EntityType Auto; NameOfConstraint CstA; }
+			{ NameOfCoef ae; NameOfConstraint CstA; }
 			{ NameOfCoef ae; EntityType EdgesOfTreeIn; 
 				EntitySubType StartingOn; NameOfConstraint CstGaugeA; }
 		}

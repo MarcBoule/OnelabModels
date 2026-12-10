@@ -26,11 +26,11 @@ FunctionSpace {
 	{ Name HgradV; Type Form0; // V conductor
 		BasisFunction {
 			{ Name sn;  NameOfCoef vn; Function BF_H1Legendre; Order 2;
-				Support VolCond; Entity Auto; 
+				Support VolCond;
 			}
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType Auto; NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 		}
 	}
 }

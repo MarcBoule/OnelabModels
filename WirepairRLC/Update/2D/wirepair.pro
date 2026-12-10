@@ -44,21 +44,21 @@ FunctionSpace {
 	{ Name HgradV; Type Form0; // V nonconductor
 		BasisFunction {
 			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
-				Support VolNoCond; Entity Auto; 
+				Support VolNoCond; 
 			}
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType Auto; NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 		}
 	}
 	{ Name HcurlA; Type Form1P; // A all
 		BasisFunction {
 			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order 2;      
-				Support VolAll; Entity Auto; 
+				Support VolAll;
 			}
 		}
 		Constraint {
-			{ NameOfCoef an; EntityType Auto; NameOfConstraint CstA; }
+			{ NameOfCoef an; NameOfConstraint CstA; }
 		}
 	}
 }
