@@ -55,29 +55,19 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl; Type Form1;
 		BasisFunction {
-			{ Name se;  NameOfCoef ae;  Function BF_Edge;    
-				Support VolAll; Entity EdgesOf[All]; }
-			If (order > 1)
-			{ Name s3a; NameOfCoef a3a; Function BF_Edge_3F_a;
-				Support VolAll; Entity FacetsOf[All]; }
-			{ Name s3b; NameOfCoef a3b; Function BF_Edge_3F_b;
-				Support VolAll; Entity FacetsOf[All]; }
-			EndIf
+			{ Name se;  NameOfCoef ae;  Function BF_HcurlLegendreNoGrad; Order order;    
+				Support VolAll; }
 		}
 		Constraint {
-			{ NameOfCoef ae;  EntityType EdgesOf; NameOfConstraint CstA; }
-			If (order > 1)
-			{ NameOfCoef a3a; EntityType FacetsOf; NameOfConstraint CstA; }
-			{ NameOfCoef a3b; EntityType FacetsOf; NameOfConstraint CstA; }
-			EndIf
+			{ NameOfCoef ae; NameOfConstraint CstA; }
 			{ NameOfCoef ae; EntityType EdgesOfTreeIn; 
 				EntitySubType StartingOn; NameOfConstraint CstGaugeA; }
 		}
 	}
 	{ Name Hgrad; Type Form0;
 		BasisFunction {
-			{ Name sn;  NameOfCoef vn; Function BF_Node;    
-				Support VolWire; Entity NodesOf[All, Not SurWireBack]; }
+			{ Name sn;  NameOfCoef vn; Function BF_H1Legendre; Order order;    
+				Support VolWire; Entity Auto[All, Not SurWireBack]; }
 			{ Name sr; NameOfCoef vr; Function BF_GroupOfNodes;
 				Support VolWire; Entity GroupsOfNodesOf[SurWireBack]; }
 		}
@@ -86,30 +76,10 @@ FunctionSpace {
 			{ Name Current; Type AssociatedWith; NameOfCoef vr; }
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType NodesOf; NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 			{ NameOfCoef Current; EntityType GroupsOfNodesOf; NameOfConstraint CstI; }
 		}
 	}
-}
-
-
-Jacobian {
-	{ Name J1; Case { 
-		{ Region VolAll; Jacobian Vol; }
-	}}
-}
-
-
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Tetrahedron; NumberOfPoints 4; } 
-		{ GeoElement Tetrahedron2; NumberOfPoints 5; } 
-	}}}}
-	{ Name I2; Case {{ Type Gauss; Case { 
-		// For relative L2 error norm 
-		{ GeoElement Tetrahedron; NumberOfPoints 5; } 
-		{ GeoElement Tetrahedron2; NumberOfPoints 15; } 
-	}}}}
 }
 
 
@@ -124,19 +94,19 @@ Formulation {
 		Equation {
 			// Electrokinetic:
 			Integral {[ sigma * Dof{d v}, {d v} ];
-				In VolWire ; Jacobian J1; Integration I1; }
+				In VolWire; }
 			Integral {[ Complex[0,1] * omega * sigma * Dof{a}, {d v} ];
-				In VolWire ; Jacobian J1; Integration I1; }	
+				In VolWire; }	
 			GlobalTerm { [ -Dof{Current}, {Voltage} ]; In SurWireBack; }
 			// Negative sign above is because we want inward current on SurWireBack			
 			
 			// Magnetic:
 			Integral {[ 1/mu0 * Dof{d a}, {d a} ];
-				In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolWire ; Jacobian J1; Integration I1; }
+				In VolWire; }
 			Integral {[ sigma * Dof{d v}, {a} ];
-				In VolWire ; Jacobian J1; Integration I1; }
+				In VolWire; }
 		}
 	} 
 }
@@ -158,41 +128,41 @@ Resolution {
 PostProcessing {
 	{ Name Post; NameOfFormulation MagFrm;
 		Quantity {
-			{ Name Bre; Value {Local {
+			{ Name Bre; Value {Term {
 				[ Re[{d a}] ]; 
-				In VolAll; Jacobian J1; }}
+				In VolAll; }}
 			}
-			{ Name Bim; Value {Local {
+			{ Name Bim; Value {Term {
 				[ Im[{d a}] ]; 
-				In VolAll; Jacobian J1; }}
+				In VolAll; }}
 			}
-			{ Name P; Value {Local { 
+			{ Name P; Value {Term { 
 				[ 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{d v}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolWire; Jacobian J1; }}
+				In VolWire; }}
 			}
-			{ Name J; Value {Local {
+			{ Name J; Value {Term {
 				[ Norm[sigma*(-Complex[0,1]*omega*{a} -{d v})] ]; 
 				// sigma*|E|
-				In VolWire; Jacobian J1; }}
+				In VolWire; }}
 			}
-			{ Name Vrms; Value {Local { 
+			{ Name Vrms; Value {Term { 
 				[ {Voltage} / Sqrt[2] ];
 				In SurWireBack; }}
 			}
-			{ Name Irms; Value {Local { 
+			{ Name Irms; Value {Term { 
 				[ coef* {Current} / Sqrt[2] ]; 
 				In SurWireBack; }}
 			}
-			{ Name L2error; Value {Integral {Type Global; 
+			{ Name L2error; Value {Integral { 
 				[ SquNorm[Vector[0,0,1]*Jex[]-
 					sigma*(-Complex[0,1]*omega*{a} -{d v})] 
 				]; // square root in PostOperation
-				In VolWire; Jacobian J1; Integration I2; }}
+				In VolWire; }}
 			}
-			{ Name JexSqu; Value {Integral {Type Global;
+			{ Name JexSqu; Value {Integral {
 				[ SquNorm[Jex[]] ];
-				In VolWire; Jacobian J1; Integration I2; }}
+				In VolWire; }}
 			}
 		}
 	}

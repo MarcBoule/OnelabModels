@@ -45,11 +45,11 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1P;
 		BasisFunction {
-			{ Name sn; NameOfCoef an; Function BF_PerpendicularEdge;    
-				Support VolAll; Entity NodesOf[All]; }
+			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order order;   
+				Support VolAll; }
 	}
 		Constraint {
-			{ NameOfCoef an; EntityType NodesOf; NameOfConstraint CstA; }
+			{ NameOfCoef an; NameOfConstraint CstA; }
 		}
 	}
 	{ Name Hcurl_GradV; Type Form1P; 
@@ -68,26 +68,6 @@ FunctionSpace {
 }
 
 
-Jacobian {
-	{ Name J1; Case { 
-		{ Region VolAll; Jacobian Vol; }
-	}}
-}
-
-
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Triangle; NumberOfPoints 3;}
-		{ GeoElement Triangle2; NumberOfPoints 4;}
-	}}}}
-	{ Name I2; Case {{ Type Gauss; Case { 
-		// For relative L2 error norm 
-		{ GeoElement Triangle; NumberOfPoints 4;}
-		{ GeoElement Triangle2; NumberOfPoints 7;}
-	}}}}
-}
-
-
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
@@ -99,18 +79,18 @@ Formulation {
 		Equation {
 			// Electrokinetic:
 			Integral { [ sigma * Dof{dv}, {dv} ];
-				In VolWire; Jacobian J1; Integration I1; }
+				In VolWire; }
 			Integral { [ Complex[0,1] * omega * sigma * Dof{a}, {dv} ];
-				In VolWire; Jacobian J1; Integration I1; }
+				In VolWire; }
 			GlobalTerm { [ Dof{Current} , {GradVoltage} ]; In VolWire; }
 
 			// Magnetic:
 			Integral {[ 1/mu0* Dof{d a}, {d a} ];
-				In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; }
 			Integral { [ sigma * Dof{dv}, {a} ];
-				In VolWire; Jacobian J1; Integration I1; }
+				In VolWire; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolWire; Jacobian J1; Integration I1; }
+				In VolWire; }
 		}
 	} 
 }
@@ -132,41 +112,41 @@ Resolution {
 PostProcessing {
 	{ Name Post; NameOfFormulation MagFrm;
 		Quantity {
-			{ Name Bre; Value {Local {
+			{ Name Bre; Value {Term {
 				[ Re[{d a}] ]; 
-				In VolAll; Jacobian J1; }}
+				In VolAll; }}
 			}
-			{ Name Bim; Value {Local {
+			{ Name Bim; Value {Term {
 				[ Im[{d a}] ]; 
-				In VolAll; Jacobian J1; }}
+				In VolAll; }}
 			}
-			{ Name P; Value {Local { 
+			{ Name P; Value {Term { 
 				[ 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{dv}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolWire; Jacobian J1; }}
+				In VolWire; }}
 			}
-			{ Name J; Value {Local {
+			{ Name J; Value {Term {
 				[ Norm[sigma*(-Complex[0,1]*omega*{a} -{dv})] ]; 
 				// sigma*|E|
-				In VolWire; Jacobian J1; }}
+				In VolWire; }}
 			}
-			{ Name Vrms; Value {Local { 
+			{ Name Vrms; Value {Term { 
 				[ -d*{GradVoltage} / Sqrt[2] ];
 				In VolWire; }}
 			}
-			{ Name Irms; Value {Local { 
+			{ Name Irms; Value {Term { 
 				[ {Current} / Sqrt[2] ]; 
 				In VolWire; }}
 			}
-			{ Name L2error; Value {Integral {Type Global; 
+			{ Name L2error; Value {Integral {
 				[ SquNorm[Vector[0,0,1]*Jex[]-
 					sigma*(-Complex[0,1]*omega*{a} -{dv})] 
 				]; // square root in PostOperation
-				In VolWire; Jacobian J1; Integration I2; }}
+				In VolWire; }}
 			}
-			{ Name JexSqu; Value {Integral {Type Global;
+			{ Name JexSqu; Value {Integral {
 				[ SquNorm[Jex[]] ];
-				In VolWire; Jacobian J1; Integration I2; }}
+				In VolWire; }}
 			}
 		}
 	}
