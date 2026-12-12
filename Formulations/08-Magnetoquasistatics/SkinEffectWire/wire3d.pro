@@ -26,6 +26,10 @@ Group {
 
 Function {
 	currCplx[] = currMag*Complex[Cos[currPhase],Sin[currPhase]];
+	// voltCplx[] = Complex[-0.00013512922,9.5904988e-05]; // solved in post,
+	//  the value above with default parameters should produce a current of 
+	//  approx currCplx in post when imposing voltCplx (via CstV) instead of 
+	//  currCplx (via CstI)
 	
 	// Utility values
 	K[] = Complex[1,-1]*Sqrt[omega*sigma*mu0/2];
@@ -40,11 +44,14 @@ Constraint {
 	{ Name CstA; Case {
 		{ Region SurDiriA; Value 0; }
 	}}
-	{ Name CstV; Case {
+	{ Name CstVref; Case {
 		{ Region SurWireFront; Value 0; }
 	}}
 	{ Name CstI; Case {
-		{ Region SurWireBack; Value 1/coef * currMag*Complex[Cos[currPhase],Sin[currPhase]]; }
+		{ Region SurWireBack; Value 1/coef * currCplx[]; }
+	}}
+	{ Name CstV; Case {
+		// { Region SurWireBack; Value voltCplx[]; }
 	}}
 	{ Name CstGaugeA; Case {
 		{ Region VolAll; SubRegion SurDiriA; Value 0; }
@@ -76,8 +83,9 @@ FunctionSpace {
 			{ Name Current; Type AssociatedWith; NameOfCoef vr; }
 		}
 		Constraint {
-			{ NameOfCoef vn; NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstVref; }
 			{ NameOfCoef Current; EntityType GroupsOfNodesOf; NameOfConstraint CstI; }
+			// { NameOfCoef Voltage; EntityType GroupsOfNodesOf; NameOfConstraint CstV; }
 		}
 	}
 }
@@ -113,7 +121,7 @@ Formulation {
 
 
 Resolution {
-	{ Name EmRes;
+	{ Name ResMain;
 		System {
 			{ Name S1; NameOfFormulation MagFrm; Type Complex; }
 		}
@@ -146,12 +154,12 @@ PostProcessing {
 				// sigma*|E|
 				In VolWire; }}
 			}
-			{ Name Vrms; Value {Term { 
-				[ {Voltage} / Sqrt[2] ];
+			{ Name Voltage; Value {Term { 
+				[ {Voltage} ];
 				In SurWireBack; }}
 			}
-			{ Name Irms; Value {Term { 
-				[ coef* {Current} / Sqrt[2] ]; 
+			{ Name Current; Value {Term { 
+				[ coef* {Current} ]; 
 				In SurWireBack; }}
 			}
 			{ Name L2error; Value {Integral { 
@@ -180,15 +188,15 @@ PostOperation {
 
 			Print[{r, d, meshSize, order, freq}, Format "r=%g, d=%g, ms=%g, o=%g, freq=%g:", File > "output3d.txt"]; 
 
-			Print[ Vrms, OnRegion SurWireBack, StoreInVariable $Vrms ];
-			Print[ Irms, OnRegion SurWireBack, StoreInVariable $Irms ];
+			Print[ Voltage, OnRegion SurWireBack, StoreInVariable $Voltage ];
+			Print[ Current, OnRegion SurWireBack, StoreInVariable $Current ];
 
-			Print[ {Re[$Irms], Im[$Irms]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output3d.txt"];
-			Print[ {Re[$Vrms], Im[$Vrms]}, Format " V = %.8g + i*%.8g [V] (RMS)", File > "output3d.txt" ]; 
+			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A]", File > "output3d.txt"];
+			Print[ {Re[$Voltage], Im[$Voltage]}, Format " V = %.8g + i*%.8g [V]", File > "output3d.txt" ]; 
 
-			Print[ {$Psim=$Vrms*Conj[$Irms]}, Format " P = %.8g [W]", File > "output3d.txt" ];
+			Print[ {$Psim=$Voltage*Conj[$Current]/2}, Format " P = %.8g [W]", File > "output3d.txt" ];
 
-			Print[ {$Rsim=Re[$Vrms/$Irms]}, Format " R = %.8g [Ohm]", File > "output3d.txt" ];
+			Print[ {$Rsim=Re[$Voltage/$Current]}, Format " R = %.8g [Ohm]", File > "output3d.txt" ];
 
 			Print[ L2error, OnGlobal, StoreInVariable $L2error ];
 			Print[ JexSqu, OnGlobal, StoreInVariable $JexSqu ];

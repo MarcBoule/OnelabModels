@@ -22,9 +22,10 @@ Group {
 
 Function {
 	currCplx[] = currMag*Complex[Cos[currPhase],Sin[currPhase]];
-	//voltCplx[] = solved in post,
-	//  use "-Sqrt[2]*Complex[-9.5550958e-05,6.7813724e-05]" to produce currCplx
-	//  when imposing voltCplx (then, current will calculated in the post)
+	// voltCplx[] = Complex[-0.00013512946,9.5903088e-05]; // solved in post,
+	//  the value above with default parameters should produce a current of 
+	//  approx currCplx in post when imposing voltCplx (via CstGV) instead of 
+	//  currCplx (via CstI)
 	
 	// Utility values
 	K[] = Complex[1,-1]*Sqrt[omega*sigma*mu0/2];
@@ -42,13 +43,13 @@ Constraint {
 	{ Name CstI; Case {
 		{ Region VolWire; Value currCplx[]; }
 	}}
-	// { Name CstGV; Case {
+	{ Name CstGV; Case {
 		// Since we chose to discretize grad(V), this constraint
 		// must actually be the longitudinal potential difference 
 		// divided by the length (called d here)
 		//
 		// { Region VolWire; Value -voltCplx[]/d; }
-	// }}
+	}}
 }
 
 
@@ -142,15 +143,15 @@ PostProcessing {
 				// sigma*|E|
 				In VolWire; }}
 			}
-			{ Name Vrms; Value {Term { 
+			{ Name Voltage; Value {Term { 
 				// Since we chose to discretize grad(V), the longitudinal 
 				// potential difference is actually this grad(V) 
 				// multiplied by the length
-				[ -d*{GradVoltage} / Sqrt[2] ]; 
+				[ -d*{GradVoltage} ]; 
 				In VolWire; }}
 			}
-			{ Name Irms; Value {Term { 
-				[ {Current} / Sqrt[2] ]; 
+			{ Name Current; Value {Term { 
+				[ {Current} ]; 
 				In VolWire; }}
 			}
 			{ Name L2error; Value {Integral {
@@ -179,15 +180,15 @@ PostOperation {
 
 			Print[{r, d, meshSize, order, freq}, Format "r=%g, d=%g, ms=%g, o=%g, freq=%g:", File > "output2d.txt"]; 
 
-			Print[ Vrms, OnRegion VolWire, StoreInVariable $Vrms ];
-			Print[ Irms, OnRegion VolWire, StoreInVariable $Irms ];
+			Print[ Voltage, OnRegion VolWire, StoreInVariable $Voltage ];
+			Print[ Current, OnRegion VolWire, StoreInVariable $Current ];
 
-			Print[ {Re[$Irms], Im[$Irms]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output2d.txt"];
-			Print[ {Re[$Vrms], Im[$Vrms]}, Format " V = %.8g + i*%.8g [V] (RMS)", File > "output2d.txt" ]; 
+			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output2d.txt"];
+			Print[ {Re[$Voltage], Im[$Voltage]}, Format " V = %.8g + i*%.8g [V] (RMS)", File > "output2d.txt" ]; 
 
-			Print[ {$Psim=$Vrms*Conj[$Irms]}, Format " P = %.8g [W]", File > "output2d.txt" ];
+			Print[ {$Psim=$Voltage*Conj[$Current]/2}, Format " P = %.8g [W]", File > "output2d.txt" ];
 
-			Print[ {$Rsim=Re[$Vrms/$Irms]}, Format " R = %.8g [Ohm])", File > "output2d.txt" ];
+			Print[ {$Rsim=Re[$Voltage/$Current]}, Format " R = %.8g [Ohm])", File > "output2d.txt" ];
 
 			Print[ L2error, OnGlobal, StoreInVariable $L2error ];
 			Print[ JexSqu, OnGlobal, StoreInVariable $JexSqu ];
