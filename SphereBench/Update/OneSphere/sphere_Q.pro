@@ -53,13 +53,7 @@ FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
 			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity NodesOf[All, Not SurSphere]; }
-			{ Name se; NameOfCoef ve; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity EdgesOf[All, Not SurSphere]; }
-			{ Name sf; NameOfCoef vf; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity FacetsOf[All, Not SurSphere]; }
-			{ Name sv; NameOfCoef vv; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity VolumesOf[All, Not SurSphere]; }
+				Support DomHGradV; Entity Auto[All, Not SurSphere]; }
 			{ Name sg; NameOfCoef vg; Function BF_GroupOfNodes; 
 				Support DomHGradV; Entity GroupsOfNodesOf[ SurSphere ]; }
 		}
@@ -68,9 +62,7 @@ FunctionSpace {
 			{ Name GlobalQs; Type AssociatedWith; NameOfCoef vg; }
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType NodesOf; NameOfConstraint CstV; }
-			{ NameOfCoef ve; EntityType EdgesOf; NameOfConstraint CstV; }
-			{ NameOfCoef vf; EntityType FacetsOf; NameOfConstraint CstV; }
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 			If (ImposeV == 1)
 			{ NameOfCoef GlobalVs; EntityType GroupsOfNodesOf; NameOfConstraint CstVs; }
 			Else

@@ -40,13 +40,7 @@ FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
 			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity NodesOf[All, Not SurSpheres]; }
-			{ Name se; NameOfCoef ve; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity EdgesOf[All, Not SurSpheres]; }
-			{ Name sf; NameOfCoef vf; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity FacetsOf[All, Not SurSpheres]; }
-			{ Name sv; NameOfCoef vv; Function BF_H1Legendre; Order order;
-				Support DomHGradV; Entity VolumesOf[All, Not SurSpheres]; }
+				Support DomHGradV; Entity Auto[All, Not SurSpheres]; }
 			{ Name sg; NameOfCoef vg; Function BF_GroupOfNodes; 
 				Support DomHGradV; Entity GroupsOfNodesOf[ SurSpheres ]; }
 		}
@@ -55,9 +49,7 @@ FunctionSpace {
 			{ Name GlobalQs; Type AssociatedWith; NameOfCoef vg; }
 		}
 		Constraint {
-			{ NameOfCoef vn; EntityType NodesOf; NameOfConstraint CstV; }
-			{ NameOfCoef ve; EntityType EdgesOf; NameOfConstraint CstV; }
-			{ NameOfCoef vf; EntityType FacetsOf; NameOfConstraint CstV; }			
+			{ NameOfCoef vn; NameOfConstraint CstV; }
 			{ NameOfCoef GlobalVs; NameOfConstraint CstV; }
 		}
 	}
