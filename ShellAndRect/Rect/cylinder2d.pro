@@ -6,7 +6,7 @@ Include "cylinder_common.pro";
 // https://en.wikipedia.org/wiki/D%27Alembert%27s_paradox
 // from the wikipedia article, total force on cylinder should be 0
 
-// Modeling approach: for the Laplace equation, move the reference frame (RF) from the cylinder to the unpertubated fluid flow (such that the far fluid is stationary and the cylinder moves in opposite direction). Undo this reference change in all post-processing. Also adapt exact calculations since v=-grad(phi) is used instead of v=grad(phi).
+// Modeling approach: for the Laplace equation, move the reference frame (RF) from the cylinder to the unperturbed fluid flow (such that the far fluid is stationary and the cylinder moves in opposite direction). Undo this reference change in all post-processing. Also adapt exact calculations since v=-grad(phi) is used instead of v=grad(phi).
 
 
 // Parameters
@@ -48,11 +48,11 @@ Constraint {
 FunctionSpace {
 	{ Name Hgrad_phi; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef pn; Function BF_Node;
-				Support #{VolAll,SurCyl}; Entity NodesOf[ All ]; }
+			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order order;
+				Support #{VolAll,SurCyl}; }
 		}
 		Constraint {
-			{ NameOfCoef pn; EntityType NodesOf; NameOfConstraint CstInf; }
+			{ NameOfCoef pn; NameOfConstraint CstInf; }
 		}
 	}
 }
@@ -64,18 +64,7 @@ Jacobian {
 		{ Region VolExtT; Jacobian VolRectShell{rb, re, 2}; }
 		{ Region VolExtR; Jacobian VolRectShell{rb, re, 1}; }
 		{ Region VolInt; Jacobian Vol; }
-		{ Region SurCyl; Jacobian Sur; }
 	}}
-}
-
-
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Line; NumberOfPoints 2;} 
-		{ GeoElement Line2; NumberOfPoints 3;} 
-		{ GeoElement Triangle; NumberOfPoints 3;} 
-		{ GeoElement Triangle2; NumberOfPoints 4;} 
-	}}}}
 }
 
 
@@ -86,16 +75,16 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
-				In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; Jacobian J1; }
 			Integral { [ Normal[]*-vInf[] , {phi} ]; // RF
-				In SurCyl; Jacobian J1; Integration I1; }
+				In SurCyl; }
 		}
 	} 
 }
 
 
 Resolution {
-	{ Name EmRes;
+	{ Name ResMain;
 		System {
 			{ Name S1; NameOfFormulation FlowFrm; Type Complex;}
 		}
@@ -111,53 +100,53 @@ PostProcessing {
 	{ Name Post; NameOfFormulation FlowFrm;
 		Quantity {
 			// helps to see why ReverseMesh used on SurCyl in .geo 
-			// { Name nml; Value {Local {
+			// { Name nml; Value {Term {
 				// [ Normal[] ];
 				// In SurCyl; Jacobian J1; }}
 			// }
 
 			// velocity potential (exact)
-			{ Name phiEx; Value {Local {
+			{ Name phiEx; Value {Term {
 				[ phiEx[] ];
 				In VolInt; Jacobian J1; }}
 			}
 			// velocity potential (sim, with RF correction)
-			{ Name phi; Value {Local {
+			{ Name phi; Value {Term {
 				[ {phi} - vInfX*X[] ];
 				In VolInt; Jacobian J1; }}
 			}
-			{ Name phiDelta; Value {Local {
+			{ Name phiDelta; Value {Term {
 				[ phiEx[]- ({phi} - vInfX*X[]) ];
 				In VolInt; Jacobian J1; }}
 			}
 
 			// velocity (exact)
-			{ Name vEx; Value {Local {
+			{ Name vEx; Value {Term {
 				[ vEx[] ];
 				In VolInt; Jacobian J1; }}
 			}
-			{ Name vExNorm; Value {Local {
+			{ Name vExNorm; Value {Term {
 				[ Norm[vEx[]] ];
 				In VolInt; Jacobian J1; }}
 			}
 			// velocity (sim, with RF correction)
-			{ Name v; Value {Local {
+			{ Name v; Value {Term {
 				[ -{d phi} + vInf[] ];
 				In VolAll; Jacobian J1; }}
 			}
-			{ Name vNorm; Value {Local {
+			{ Name vNorm; Value {Term {
 				[ Norm[ -{d phi} + vInf[] ] ];
 				In VolAll; Jacobian J1; }}
 			}
 
 			// L2 error norm
-			{ Name L2error; Value {Integral {Type Global; 
+			{ Name L2error; Value {Integral {
 				[ SquNorm[vEx[] - (-{d phi}+vInf[])] ]; // square root in PostOperation
-				Integration I1; Jacobian J1; In VolInt;}}
+				Jacobian J1; In VolInt;}}
 			}
-			{ Name vExSqu; Value {Integral {Type Global; // v^2 exact integral
+			{ Name vExSqu; Value {Integral { // v^2 exact integral
 				[ SquNorm[vEx[]] ];
-				Integration I1; Jacobian J1; In VolInt;}}
+				Jacobian J1; In VolInt;}}
 			}
 		}
 	}
