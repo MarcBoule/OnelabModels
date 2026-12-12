@@ -22,6 +22,9 @@ Group {
 
 Function {
 	currCplx[] = currMag*Complex[Cos[currPhase],Sin[currPhase]];
+	//voltCplx[] = solved in post,
+	//  use "-Sqrt[2]*Complex[-9.5550958e-05,6.7813724e-05]" to produce currCplx
+	//  when imposing voltCplx (then, current will calculated in the post)
 	
 	// Utility values
 	K[] = Complex[1,-1]*Sqrt[omega*sigma*mu0/2];
@@ -39,6 +42,13 @@ Constraint {
 	{ Name CstI; Case {
 		{ Region VolWire; Value currCplx[]; }
 	}}
+	// { Name CstGV; Case {
+		// Since we chose to discretize grad(V), this constraint
+		// must actually be the longitudinal potential difference 
+		// divided by the length (called d here)
+		//
+		// { Region VolWire; Value -voltCplx[]/d; }
+	// }}
 }
 
 
@@ -62,7 +72,9 @@ FunctionSpace {
 			{ Name Current; Type AssociatedWith; NameOfCoef dvr; }
 		}
 		Constraint {
+			// Impose only one of the two constraints below
 			{ NameOfCoef Current; EntityType Region; NameOfConstraint CstI; }
+			// { NameOfCoef GradVoltage; EntityType Region; NameOfConstraint CstGV; }
 		}
 	}
 }
@@ -97,7 +109,7 @@ Formulation {
 
 
 Resolution {
-	{ Name EmRes;
+	{ Name ResMain;
 		System {
 			{ Name S1; NameOfFormulation MagFrm; Type Complex; }
 		}
@@ -131,7 +143,10 @@ PostProcessing {
 				In VolWire; }}
 			}
 			{ Name Vrms; Value {Term { 
-				[ -d*{GradVoltage} / Sqrt[2] ];
+				// Since we chose to discretize grad(V), the longitudinal 
+				// potential difference is actually this grad(V) 
+				// multiplied by the length
+				[ -d*{GradVoltage} / Sqrt[2] ]; 
 				In VolWire; }}
 			}
 			{ Name Irms; Value {Term { 
