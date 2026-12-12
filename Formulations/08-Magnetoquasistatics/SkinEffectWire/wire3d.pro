@@ -60,9 +60,9 @@ Constraint {
 
 
 FunctionSpace {
-	{ Name Hcurl; Type Form1;
+	{ Name Hcurl_A; Type Form1;
 		BasisFunction {
-			{ Name se;  NameOfCoef ae;  Function BF_HcurlLegendreNoGrad; Order order;    
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order;
 				Support VolAll; }
 		}
 		Constraint {
@@ -71,9 +71,9 @@ FunctionSpace {
 				EntitySubType StartingOn; NameOfConstraint CstGaugeA; }
 		}
 	}
-	{ Name Hgrad; Type Form0;
+	{ Name Hgrad_V; Type Form0;
 		BasisFunction {
-			{ Name sn;  NameOfCoef vn; Function BF_H1Legendre; Order order;    
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;    
 				Support VolWire; Entity Auto[All, Not SurWireBack]; }
 			{ Name sr; NameOfCoef vr; Function BF_GroupOfNodes;
 				Support VolWire; Entity GroupsOfNodesOf[SurWireBack]; }
@@ -84,6 +84,7 @@ FunctionSpace {
 		}
 		Constraint {
 			{ NameOfCoef vn; NameOfConstraint CstVref; }
+			// Impose only one of the two constraints below
 			{ NameOfCoef Current; EntityType GroupsOfNodesOf; NameOfConstraint CstI; }
 			// { NameOfCoef Voltage; EntityType GroupsOfNodesOf; NameOfConstraint CstV; }
 		}
@@ -94,8 +95,8 @@ FunctionSpace {
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
-			{ Name a; Type Local; NameOfSpace Hcurl; }
-			{ Name v; Type Local; NameOfSpace Hgrad; }
+			{ Name a; Type Local; NameOfSpace Hcurl_A; }
+			{ Name v; Type Local; NameOfSpace Hgrad_V; }
 			{ Name Voltage; Type Global; NameOfSpace Hgrad[Voltage]; }
 			{ Name Current; Type Global; NameOfSpace Hgrad[Current]; }
 		}
@@ -111,9 +112,9 @@ Formulation {
 			// Magnetic:
 			Integral {[ 1/mu0 * Dof{d a}, {d a} ];
 				In VolAll; }
-			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolWire; }
 			Integral {[ sigma * Dof{d v}, {a} ];
+				In VolWire; }
+			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
 				In VolWire; }
 		}
 	} 
