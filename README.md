@@ -4,6 +4,7 @@ Example models for the [ONELAB](https://onelab.info/) finite element software (c
 List of examples:
 
 * [Various FEM Formulations (in development)](./Formulations)
-* [Shell and Kelvin transformation benchmarking](./ShellAndKelvin/)
+* [Shell and Kelvin transformations benchmarking](./ShellAndKelvin/)
+* [Shell and Rect transformations benchmarking](./ShellAndRect/)
 * [Open boundary spherical benchmarking](./SphereBench/)
 * [Wirepair RLC parameters](./WirepairRLC/)
