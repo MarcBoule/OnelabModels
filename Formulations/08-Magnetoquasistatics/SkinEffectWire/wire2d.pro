@@ -183,8 +183,8 @@ PostOperation {
 			Print[ Voltage, OnRegion VolWire, StoreInVariable $Voltage ];
 			Print[ Current, OnRegion VolWire, StoreInVariable $Current ];
 
-			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output2d.txt"];
-			Print[ {Re[$Voltage], Im[$Voltage]}, Format " V = %.8g + i*%.8g [V] (RMS)", File > "output2d.txt" ]; 
+			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A]", File > "output2d.txt"];
+			Print[ {Re[$Voltage], Im[$Voltage]}, Format " V = %.8g + i*%.8g [V]", File > "output2d.txt" ]; 
 
 			Print[ {$Psim=$Voltage*Conj[$Current]/2}, Format " P = %.8g [W]", File > "output2d.txt" ];
 

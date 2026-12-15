@@ -97,8 +97,8 @@ Formulation {
 		Quantity {
 			{ Name a; Type Local; NameOfSpace Hcurl_A; }
 			{ Name v; Type Local; NameOfSpace Hgrad_V; }
-			{ Name Voltage; Type Global; NameOfSpace Hgrad[Voltage]; }
-			{ Name Current; Type Global; NameOfSpace Hgrad[Current]; }
+			{ Name Voltage; Type Global; NameOfSpace Hgrad_V[Voltage]; }
+			{ Name Current; Type Global; NameOfSpace Hgrad_V[Current]; }
 		}
 		Equation {
 			// Electrokinetic:
