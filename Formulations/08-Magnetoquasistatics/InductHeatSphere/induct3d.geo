@@ -4,6 +4,7 @@ SetFactory("OpenCASCADE");
 azimut = 2*Pi/coef;
 
 Sphere(1) = {0,0,0, rs, 0, Pi/2, azimut};
+
 Torus(2) = {0,0,0, rt, rc, azimut};
 Box (3) = {0,0,0, rb, rb, -rb};
 BooleanDifference(4) = { Volume{2}; Delete; }{ Volume{3}; Delete; };

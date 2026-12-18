@@ -68,7 +68,7 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1;
 		BasisFunction {
-			{ Name se; NameOfCoef ae;Function BF_HcurlLegendreNoGrad; Order order;
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order;
 				Support VolAll; }
 		}
 		Constraint {

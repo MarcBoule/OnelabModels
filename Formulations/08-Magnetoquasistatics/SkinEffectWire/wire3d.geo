@@ -9,7 +9,7 @@ Physical Volume("Vol wire", 100) = {1};
 Physical Volume("Vol vacuum", 101) = {2};
 Physical Surface("Sur ext", 120) = {1};
 Physical Surface("Sur wire back", 121) = {8}; 
-Physical Surface("Sur wire front", 122) = {7}; //ReverseMesh Surface {2};
+Physical Surface("Sur wire front", 122) = {7};
 Physical Surface("Sur vacuum frontback", 123) = {2,4}; 
 
 Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = order;
@@ -32,6 +32,3 @@ Mesh.MeshSizeFromPoints = 0;
 Mesh.MeshSizeFromCurvature = 0;
 
 Color Black{ Surface{:};}
-//Geometry.Surfaces = 1;
-//Geometry.SurfaceLabels = 1;
-//Geometry.Normals = 50;

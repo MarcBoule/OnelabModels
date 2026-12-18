@@ -2,8 +2,8 @@ Include "induct_common.pro";
 Include "steel_data.pro";
 
 // Parameters
-isSteel = 0; // Sphere material: 1 = steel, 0 = fictitious weakly magnetizable linear metal
-sigma = isSteel ? sigmaSteel : 10e6; // Conductivity [S/m]
+isSteel = 0; // Sphere material: 1 = steel, 0 = copper
+sigma = isSteel ? sigmaSteel : 58e6; // Conductivity [S/m]
 freq = 1000;        // Frequency [1/s]
 omega = 2*Pi*freq;  // Angular frequency [1/s]
 js = 3e6;           // Source current density [A/m]
@@ -14,7 +14,7 @@ mu0  = 1.25663706127e-6;
 
 Group {
 	VolSphere = #{100}; 
-	VolCoil   = #{101}; 
+	VolCoil   = #{101};
 	VolVacInt = #{102}; 
 	VolVacExt = #{103}; 
 
@@ -27,7 +27,7 @@ Group {
 
 
 Function {
-	mu[VolSphere] = isSteel ? muSteel[Norm[$1]] : 10*mu0; // mu(B) when steel
+	mu[VolSphere] = isSteel ? muSteel[Norm[$1]] : mu0; // mu(B) when steel
 	mu[All] = mu0; // All that are unassigned
 	
 	Js[] = js * Vector[0,0,-1];
@@ -47,11 +47,11 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1P;
 		BasisFunction {
-			{ Name sn;  NameOfCoef an;  Function BF_PerpendicularEdge;    
-				Support VolAll; Entity NodesOf[All]; }
+			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order order;
+				Support VolAll; }
 		}
 		Constraint {
-			{ NameOfCoef an;  EntityType NodesOf; NameOfConstraint CstA; }
+			{ NameOfCoef an; NameOfConstraint CstA; }
 		}
 	}
 	{ Name Hcurl_GradV; Type Form1P; 
@@ -78,14 +78,6 @@ Jacobian {
 }
 
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case { 
-		{ GeoElement Triangle; NumberOfPoints 4;} 
-		{ GeoElement Triangle2; NumberOfPoints 7;} 
-	}}}}
-}
-
-
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
@@ -96,19 +88,19 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ sigma * Dof{dv}, {dv} ];
-				In VolSphere; Jacobian J1; Integration I1; }
+				In VolSphere; Jacobian J1; }
 			Integral { [ Complex[0,1] * omega * sigma * Dof{a}, {dv} ];
-				In VolSphere; Jacobian J1; Integration I1; }
+				In VolSphere; Jacobian J1; }
 			GlobalTerm { [ Dof{Current}, {GradVoltage} ]; In VolSphere; }
 			
 			Integral {[ 1/mu[{d a}] * Dof{d a}, {d a} ];
-				In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; Jacobian J1; }
 			Integral { [ sigma * Dof{dv}, {a} ];
-				In VolSphere; Jacobian J1; Integration I1; }
+				In VolSphere; Jacobian J1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolSphere; Jacobian J1; Integration I1; }
+				In VolSphere; Jacobian J1; }
 			Integral {[ -Js[], {a} ];
-				In VolCoil; Jacobian J1; Integration I1; }
+				In VolCoil; Jacobian J1; }
 		}
 	} 
 }
@@ -117,12 +109,12 @@ Formulation {
 Resolution {
 	{ Name EmRes;
 		System {
-			{ Name S1; NameOfFormulation MagFrm; Type Complex;}
+			{ Name S1; NameOfFormulation MagFrm; Type Complex; }
 		}
 		Operation {
 			CreateDir["pos"];
 
-			Generate[S1]; Solve[S1];
+			Generate[S1]; Solve[S1];// pass 1
 			If (isSteel)
 				For i In {2 : 4} // adjust number of passes as needed
 					Generate[S1]; 
@@ -141,40 +133,40 @@ Resolution {
 PostProcessing {
 	{ Name Post; NameOfFormulation MagFrm;
 		Quantity {
-			{ Name Bre; Value {Local {
+			{ Name Bre; Value {Term {
 				[ Re[{d a}] ]; 
 				In VolAll; Jacobian J1; }}
 			}
-			{ Name Bim; Value {Local {
+			{ Name Bim; Value {Term {
 				[ Im[{d a}] ]; 
 				In VolAll; Jacobian J1; }}
 			}
-			{ Name P; Value {Local { 
+			{ Name P; Value {Term { 
 				[ 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{dv}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
 				In VolSphere; Jacobian J1; }}
 			}
 			{ Name J; Value {
-					Local {
+					Term {
 						[ Norm[sigma*(-Complex[0,1]*omega*{a} -{dv})] ]; 
 						// sigma*|E|
 						In VolSphere; Jacobian J1; 
 					}
-					Local {
+					Term {
 						[ js ]; 
 						In VolCoil; Jacobian J1; 
 					}
 				}
 			}
-			{ Name Irms; Value {Local { 
-				[ 2* -{Current} / Sqrt[2] ];
+			{ Name Current; Value {Term { 
+				[ 2* -{Current} ];
 				// current crossing the half plane, hence mult by 2
 				In VolSphere; }}
 			}
-			{ Name PAvg; Value {Integral {Type Global;
+			{ Name PAvg; Value {Integral {
 				[ 2*2*Pi* 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{dv}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolSphere; Jacobian J1; Integration I1; }}
+				In VolSphere; Jacobian J1; }}
 			}
 		}
 	}
@@ -192,8 +184,8 @@ PostOperation {
 
 			Print[ {meshSize, order, freq, isSteel}, Format "ms=%g, o=%g, freq=%g, steel=%g:", File > "output2d.txt" ]; 
 
-			Print[ Irms, OnRegion VolSphere, StoreInVariable $Irms ];
-			Print[ {Re[$Irms], Im[$Irms]}, Format " I = %.8g + i*%.8g [A] (RMS)", File > "output2d.txt" ];
+			Print[ Current, OnRegion VolSphere, StoreInVariable $Current ];
+			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A]", File > "output2d.txt" ];
 
 			Print[ PAvg, OnRegion VolSphere, StoreInVariable $PAvg ];
 			Print[ {$PAvg}, Format " P = %.8g [W]", File > "output2d.txt" ];
