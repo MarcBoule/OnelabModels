@@ -102,19 +102,19 @@ Formulation {
 		}
 		Equation { 
 			Integral {[ sigma * Dof{d v}, {d v} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {d v} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; }
 			GlobalTerm { [ Dof{Current}, {Voltage} ]; In SurBackSph; }
 
 			Integral {[ 1/mu[{d a}] * Dof{d a}, {d a} ];
 				In VolAll; Jacobian J1; }
 			Integral {[ sigma * Dof{d v}, {a} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; }
 			Integral {[ -Js[], {a} ];
-				In VolCoil; Jacobian J1; }
+				In VolCoil; }
 		}
 	} 
 }
@@ -158,17 +158,17 @@ PostProcessing {
 			{ Name P; Value {Term { 
 				[ 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{d v}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolSphere; Jacobian J1; }}
+				In VolSphere; }}
 			}
 			{ Name J; Value {
 					Term {
 						[ Norm[sigma*(-Complex[0,1]*omega*{a} -{d v})] ]; 
 						// sigma*|E|
-						In VolSphere; Jacobian J1; 
+						In VolSphere; 
 					}
 					Term {
 						[ js ]; 
-						In VolCoil; Jacobian J1;
+						In VolCoil; 
 					}
 				}
 			}
@@ -180,7 +180,7 @@ PostProcessing {
 			{ Name PAvg; Value {Integral {
 				[ 2*coef* 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{d v}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolSphere; Jacobian J1; }}
+				In VolSphere; }}
 			}
 		}
 	}
