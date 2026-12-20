@@ -4,7 +4,7 @@
 // Note: this is imposed Q on conductor face only, since imposing surface Q or volume Q on insulator is same as (and is done by) imposing equivalent uniform sigma or rho.
 // Lc2 not applicable in phi formulation since no A. Ok in A formulation, and no Lagrange mult nor mixed needed since A happens to be parallel to the surface of the sphere
 // Lc2 in A formulation has high ppm though
-// TODO: improve efficiency, in order to have only one electrostatics resolution (currently solves FrmV0 first for floating potential of sphere, then solve it again using this potential as weak dirichlet so that Lagrange mutlipler can be used for charge density)
+// TODO: improve efficiency, in order to have only one electrostatics resolution (currently solves FrmV0 first for floating potential of sphere, then solve it again using this potential as weak dirichlet so that Lagrange multiplier can be used for charge density)
 // Note: if no momentum, then remove 2nd pass with lag mult and use We3 = 0.5*Q*V in place of We2, but for Lc2, we really need charge density via lambda since A not constant
 
 

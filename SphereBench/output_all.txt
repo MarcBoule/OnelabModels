@@ -1,5 +1,5 @@
 *********************************************************************
-ONE SPHERE (5000s sim time for sphere_J and sphere_K with ABC):
+ONE SPHERE:
 *********************************************************************
 
 Prob=1, Quarters=1, Bound=1, s=1, Axis=1, epsR=3.1:
