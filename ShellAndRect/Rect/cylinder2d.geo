@@ -36,6 +36,8 @@ Field[2] = Threshold;
 Field[2].InField = 1;
 Field[2].DistMin = rc; Field[2].SizeMin = meshSize; 
 Field[2].DistMax = re; Field[2].SizeMax = meshSize*15;
+// Field[2].DistMin = rc; Field[2].SizeMin = meshSize*2.5; // for flow.png
+// Field[2].DistMax = re; Field[2].SizeMax = meshSize*2.5; // for flow.png
 
 Background Field = 2;
 

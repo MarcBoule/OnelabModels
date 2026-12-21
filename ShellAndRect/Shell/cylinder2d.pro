@@ -3,9 +3,6 @@ Include "cylinder_common.pro";
 // https://en.wikipedia.org/wiki/Potential_flow_around_a_circular_cylinder
 // from the wikipedia article, max speed should be 2*vInfX = 5 m/s 
 
-// https://en.wikipedia.org/wiki/D%27Alembert%27s_paradox
-// from the wikipedia article, total force on cylinder should be 0
-
 // Modeling approach: for the Laplace equation, move the reference frame (RF) from the cylinder to the unperturbed fluid flow (such that the far fluid is stationary and the cylinder moves in opposite direction). Undo this reference change in all post-processing. Also adapt exact calculations since v=-grad(phi) is used instead of v=grad(phi).
 
 
