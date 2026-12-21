@@ -5,7 +5,6 @@ vCond = 10.0;             // wire potential (V)
 
 Capacitance = DefineNumber[Pi * eps0 / Log[a/rc + Sqrt[(a/rc)^2-1]] * 1E12, Name "Output/Cap (Analyt.)", Units "pF/m", ReadOnly 1];
 Coef = Flag_3D == 1 ? 4 : 4 * ell;
-order = Flag_2ndOrder + 1;
 
 
 Group {
@@ -33,7 +32,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 			  Support VolAll; }
 		}
 		Constraint {
@@ -104,7 +103,7 @@ PostOperation {
 		Format Table;	
 		Operation {
 			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF/m", StoreInVariable $Cap];
-			Print[{Flag_3D, Flag_Shell, Flag_2ndOrder, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, 2ndOrd=%g, Cap=%gpF/m, Diff=%gpercent", File > "wirepair_out.txt"];
+			Print[{Flag_3D, Flag_Shell, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, Cap=%gpF/m, Diff=%g%%", File > "wirepair_out.txt"];
 		}
 	} 
 	{ Name PostV2; NameOfPostProcessing PostV;

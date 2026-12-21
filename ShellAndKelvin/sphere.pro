@@ -5,7 +5,6 @@ vCond = 10.0;             // sphere potential (V)
 
 Capacitance = DefineNumber[4 * Pi * eps0 * rs * 1E12, Name "Output/Cap (Analyt.)", Units "pF", ReadOnly 1];
 Coef = Flag_3D == 1 ? 8 : 2 * 2*Pi;
-order = Flag_2ndOrder + 1;
 
 
 Group {
@@ -35,7 +34,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 			  Support VolAll; }
 		}
 		Constraint {
@@ -109,7 +108,7 @@ PostOperation {
 		Format Table;
 		Operation {
 			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF", StoreInVariable $Cap];
-			Print[{Flag_3D, Flag_Shell, Flag_2ndOrder, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, 2ndOrd=%g, Cap=%gpF, Diff=%gpercent", File > "sphere_out.txt"];
+			Print[{Flag_3D, Flag_Shell, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, Cap=%gpF, Diff=%g%%", File > "sphere_out.txt"];
 		}
 	} 
 	{ Name PostV2; NameOfPostProcessing PostV;

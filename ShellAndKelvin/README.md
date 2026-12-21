@@ -39,14 +39,10 @@ When the "2nd order elements" option is checked, both second order geometrical e
 
 Relative difference in the capacitance of the simulation, when compared to the analytical calculation:
 
-| Order:	| Transform:	| Rel. diff.:	| Dofs:	|
-| ---- | ---- | ---- | ---- |
-| First		| Kelvin		| 0.493%		| 54739	|
-| First		| Shell			| 5.63%			| 80679	|
-| Second	| Kelvin		| 3.14%			| 62203	|
-| Second	| Shell			| 0.00131%		| 91068	|
-
-Comments: The Kelvin transformation is preferable here for first order simulations, while the shell transformation is preferable for second order simulations.
+| Transform:	| Rel. diff.:	| Dofs:	|
+| ---- | ---- | ---- |
+| Kelvin		| 3.00%			| 69288	|
+| Shell			| 0.00117%		| 100879 |
 
 
 <a id="3Dcylindrical"></a>
@@ -58,14 +54,10 @@ Comments: The Kelvin transformation is preferable here for first order simulatio
 
 Relative difference in the capacitance of the simulation, when compared to the analytical calculation:
 
-| Order:	| Transform:	| Rel. diff.:	| Dofs:	|
-| ---- | ---- | ---- | ---- |
-| First		| Kelvin		| 0.118%		| 79615	|
-| First		| Shell			| 2.89%			| 80686	|
-| Second	| Kelvin		| 0.00262%		| 87700	|
-| Second	| Shell			| 0.00408%		| 91549	|
-
-Comments: First order Kelvin seems noticeably more accurate than shell, but both shell and Kelvin are quite comparable for second order simulations.
+| Transform:	| Rel. diff.:	| Dofs:	|
+| ---- | ---- | ---- |
+| Kelvin		| 0.00262%		| 87700	|
+| Shell			| 0.0408%		| 91549	|
 
 
 <a id="2Daxisymmetric"></a>
@@ -77,14 +69,10 @@ Comments: First order Kelvin seems noticeably more accurate than shell, but both
 
 Relative difference in the capacitance of the simulation, when compared to the analytical calculation:
 
-| Order:	| Transform:	| Rel. diff.: | Dofs:	|
-| ---- | ---- | ---- | ---- |
-| First		| Kelvin		| 1.18%			| 3023	|
-| First		| Shell			| 3.32%			| 3601	|
-| Second	| Kelvin		| -0.0151%		| 3174	|
-| Second	| Shell			| 0.00185%		| 3802	|
-
-Comments: The Kelvin transformation is preferable here for first order simulations, while the shell transformation is preferable for second order simulations.
+| Transform:	| Rel. diff.: | Dofs:	|
+| ---- | ---- | ---- |
+| Kelvin		| -0.0144%		| 3431	|
+| Shell			| 0.00173%		| 4084	|
 
 
 <a id="2Dplanar"></a>
@@ -96,24 +84,13 @@ Comments: The Kelvin transformation is preferable here for first order simulatio
 
 Relative difference in the capacitance of the simulation, when compared to the analytical calculation: 
 
-| Order:	| Transform:	| Rel. diff.:	| Dofs:	|
-| ---- | ---- | ---- | ---- |
-| First		| Kelvin		| 0.0000149%	| 2851	|
-| First		| Shell			| 0.0317%		| 3457	|
-| Second	| Kelvin		| 0.000545% 	| 2971	|
-| Second	| Shell			| 0.000568%		| 3647	|
-
-Comments: the fact that the first order Kelvin simulation is more accurate than the second order simulation is only circumstantial, reducing the mesh to 0.03 increases the relative difference by two orders of magnitude in the first line of the table.
-
+| Transform:	| Rel. diff.:	| Dofs:	|
+| ---- | ---- | ---- |
+| Kelvin		| 0.000545% 	| 2971	|
+| Shell			| 0.000568%		| 3647	|
 
 
 # Conclusion
-
-From the above results, the following observations can be made:
-
-* The Kelvin transformation works quite well in the 3D-Cylindrical and 2D-Planar cases: it seems much better than the shell transformation in first order simulations, and is comparable to the shell transformation in second order simulations.
-
-* The Kelvin transformation is not as precise in second order simulations for the 3D-Spherical and 2D-Axisymmetric cases.
 
 It should be emphasized that these results and conclusions are based on single simulations with fixed parameters, and that the results could potentially behave a bit differently as the different parameters (model dimensions, meshing, etc.) are varied. It is left to the reader to explore this further.
 

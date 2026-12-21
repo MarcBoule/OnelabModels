@@ -87,8 +87,8 @@ Else // Kelvin
 EndIf
 
 
-Mesh.ElementOrder = 1 + Flag_2ndOrder; 
-mSize = 0.47*mm * (1 + Flag_2ndOrder);
+Mesh.ElementOrder = 2; 
+mSize = 0.9*mm;
 MeshSize{:} = mSize;
 If (surMeshDouble != -1) 
 	If (Flag_3D)
