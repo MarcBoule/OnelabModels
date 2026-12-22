@@ -1,28 +1,34 @@
-Include "cylinder_common.pro";
+Include "cylinder_common.pro"; 
 
 // Parameters
 vInfX = 2.5; // X component of the velocity flow at infinity [m/s]
 
 
 Group {
-	VolInt  = #{101}; 
-	VolExtX = #{102}; 
-	VolExtY = #{103}; 
+	VolInt = #{101}; 
+	If (shell == 1)
+		VolExt = #{102};
+	Else
+		VolExtX = #{102}; 
+		VolExtY = #{103};
+		VolExt = #{VolExtX,VolExtY};
+	EndIf
 
 	SurCyl = #{121};
 	SurExt = #{122};
 
-	VolAll = #{VolInt,VolExtX,VolExtY};
+	VolAll = #{VolInt,VolExt};
 }
 
 
 Function {
 	vInf[] = Vector[vInfX, 0, 0];
 
-	phiEx[] = -vInfX*(1+rc^2/(X[]^2+Y[]^2))*X[];
-	vEx[] = vInfX / ((X[]^2+Y[]^2)^2) * Vector[
-		X[]^4 - (rc^2-2*Y[]^2)*X[]^2 + Y[]^2*(Y[]^2+rc^2),
-		-2*rc^2*X[]*Y[],
+	Xs[] = X[] - ox; // shifted X[] to account for center offset
+	phiEx[] = -vInfX*(1+rc^2/(Xs[]^2+Y[]^2))*Xs[];
+	vEx[] = vInfX / ((Xs[]^2+Y[]^2)^2) * Vector[
+		Xs[]^4 - (rc^2-2*Y[]^2)*Xs[]^2 + Y[]^2*(Y[]^2+rc^2),
+		-2*rc^2*Xs[]*Y[],
 		0
 	];
 }
@@ -50,8 +56,12 @@ FunctionSpace {
 
 Jacobian {
 	{ Name J1; Case { 
-		{ Region VolExtX; Jacobian VolRectShell{rb, re, 1}; }
-		{ Region VolExtY; Jacobian VolRectShell{rb, re, 2}; }
+		If (shell == 1)
+			{ Region VolExt; Jacobian VolSphShell{rb, re}; }
+		Else
+			{ Region VolExtX; Jacobian VolRectShell{rb, re, 1}; }
+			{ Region VolExtY; Jacobian VolRectShell{rb, re, 2}; }
+		EndIf
 		{ Region VolInt; Jacobian Vol; }
 	}}
 }
@@ -64,7 +74,7 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
-				In VolAll; Jacobian J1; }
+				In VolAll; Jacobian J1;}
 			Integral { [ Normal[]*-vInf[] , {phi} ];
 				In SurCyl; }
 		}
@@ -75,7 +85,7 @@ Formulation {
 Resolution {
 	{ Name ResMain;
 		System {
-			{ Name S1; NameOfFormulation FlowFrm; Type Complex;}
+			{ Name S1; NameOfFormulation FlowFrm; }
 		}
 		Operation {
 			CreateDir["pos"];
@@ -91,32 +101,32 @@ PostProcessing {
 			// helps to see why ReverseMesh used on SurCyl in .geo 
 			// { Name nml; Value {Term {
 				// [ Normal[] ];
-				// In SurCyl; Jacobian J1; }}
+				// In SurCyl; }}
 			// }
 
 			// velocity potential (exact)
 			{ Name phiEx; Value {Term {
 				[ phiEx[] ];
-				In VolInt; Jacobian J1; }}
+				In VolInt; }}
 			}
 			// velocity potential (sim, with reference frame correction)
 			{ Name phi; Value {Term {
 				[ {phi} - vInfX*X[] ];
-				In VolInt; Jacobian J1; }}
+				In VolInt; }}
 			}
 			{ Name phiDelta; Value {Term {
 				[ phiEx[]- ({phi} - vInfX*X[]) ];
-				In VolInt; Jacobian J1; }}
+				In VolInt; }}
 			}
 
 			// velocity (exact)
 			{ Name vEx; Value {Term {
 				[ vEx[] ];
-				In VolInt; Jacobian J1; }}
+				In VolInt; }}
 			}
 			{ Name vExNorm; Value {Term {
 				[ Norm[vEx[]] ];
-				In VolInt; Jacobian J1; }}
+				In VolInt; }}
 			}
 			// velocity (sim, with reference frame correction)
 			{ Name v; Value {Term {
@@ -131,11 +141,11 @@ PostProcessing {
 			// L2 error norm
 			{ Name L2error; Value {Integral {
 				[ SquNorm[vEx[] - (-{d phi}+vInf[])] ]; // square root in PostOperation
-				Jacobian J1; In VolInt;}}
+				In VolInt; }}
 			}
-			{ Name vExSqu; Value {Integral { // v^2 exact integral
+			{ Name vExSqu; Value {Integral {// v^2 exact integral
 				[ SquNorm[vEx[]] ];
-				Jacobian J1; In VolInt;}}
+				In VolInt; }}
 			}
 		}
 	}
@@ -156,12 +166,12 @@ PostOperation {
 			Print[ vExNorm, OnElementsOf VolInt, Format Gmsh, File "pos/cylinder_vExNorm.pos" ];
 			Print[ vNorm, OnElementsOf VolAll, Format Gmsh, File "pos/cylinder_vNorm.pos" ];
 
-			Print[ {meshSize, order}, Format "ms=%g, o=%g:", File > "output2d.txt" ]; 
+			Print[ {shell, meshSize, order}, Format "shell=%g, ms=%g, o=%g:", File > "cylinder_out.txt" ]; 
 			
 			Print[ L2error, OnGlobal, StoreInVariable $L2error ];
 			Print[ vExSqu, OnGlobal, StoreInVariable $vExSqu ];
 			Print[ {Sqrt[$L2error/$vExSqu]}, Format 
-			" RelL2e = %.8g [1]", File > "output2d.txt" ];
+			" RelL2e = %.8g [1]", File > "cylinder_out.txt" ];
 		}
 	}  
 }
