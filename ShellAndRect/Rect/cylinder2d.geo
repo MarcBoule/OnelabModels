@@ -20,9 +20,8 @@ Curve Loop(17) = {13,8,14,2}; Plane Surface(4) = {17};
 Curve Loop(19) = {3,14,9,10}; Plane Surface(5) = {19};
 
 Physical Surface("Vol int", 101) = {2};
-Physical Surface("Vol extL", 102) = {3};
-Physical Surface("Vol extT", 103) = {4};
-Physical Surface("Vol extR", 104) = {5};
+Physical Surface("Vol extX", 102) = {3,5};
+Physical Surface("Vol extY", 103) = {4};
 
 Physical Curve("Sur cyl", 121) = {5}; ReverseMesh Curve {5};
 Physical Curve("Sur ext", 122) = {7:9};

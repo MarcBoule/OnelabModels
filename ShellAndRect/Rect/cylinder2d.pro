@@ -1,25 +1,18 @@
 Include "cylinder_common.pro";
 
-// https://en.wikipedia.org/wiki/Potential_flow_around_a_circular_cylinder
-// from the wikipedia article, max speed should be 2*vInfX = 5 m/s 
-
-// Modeling approach: for the Laplace equation, move the reference frame (RF) from the cylinder to the unperturbed fluid flow (such that the far fluid is stationary and the cylinder moves in opposite direction). Undo this reference change in all post-processing. Also adapt exact calculations since v=-grad(phi) is used instead of v=grad(phi).
-
-
 // Parameters
 vInfX = 2.5; // X component of the velocity flow at infinity [m/s]
 
 
 Group {
 	VolInt  = #{101}; 
-	VolExtL = #{102}; 
-	VolExtT = #{103}; 
-	VolExtR = #{104}; 
+	VolExtX = #{102}; 
+	VolExtY = #{103}; 
 
 	SurCyl = #{121};
 	SurExt = #{122};
 
-	VolAll = #{VolInt,VolExtL,VolExtT,VolExtR};
+	VolAll = #{VolInt,VolExtX,VolExtY};
 }
 
 
@@ -37,7 +30,7 @@ Function {
 
 Constraint {
 	{ Name CstInf; Case {
-		{ Region SurExt; Value 0; } // RF
+		{ Region SurExt; Value 0; }
 	}}
 }
 
@@ -57,9 +50,8 @@ FunctionSpace {
 
 Jacobian {
 	{ Name J1; Case { 
-		{ Region VolExtL; Jacobian VolRectShell{rb, re, 1}; }
-		{ Region VolExtT; Jacobian VolRectShell{rb, re, 2}; }
-		{ Region VolExtR; Jacobian VolRectShell{rb, re, 1}; }
+		{ Region VolExtX; Jacobian VolRectShell{rb, re, 1}; }
+		{ Region VolExtY; Jacobian VolRectShell{rb, re, 2}; }
 		{ Region VolInt; Jacobian Vol; }
 	}}
 }
@@ -73,7 +65,7 @@ Formulation {
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
 				In VolAll; Jacobian J1; }
-			Integral { [ Normal[]*-vInf[] , {phi} ]; // RF
+			Integral { [ Normal[]*-vInf[] , {phi} ];
 				In SurCyl; }
 		}
 	} 
@@ -107,7 +99,7 @@ PostProcessing {
 				[ phiEx[] ];
 				In VolInt; Jacobian J1; }}
 			}
-			// velocity potential (sim, with RF correction)
+			// velocity potential (sim, with reference frame correction)
 			{ Name phi; Value {Term {
 				[ {phi} - vInfX*X[] ];
 				In VolInt; Jacobian J1; }}
@@ -126,7 +118,7 @@ PostProcessing {
 				[ Norm[vEx[]] ];
 				In VolInt; Jacobian J1; }}
 			}
-			// velocity (sim, with RF correction)
+			// velocity (sim, with reference frame correction)
 			{ Name v; Value {Term {
 				[ -{d phi} + vInf[] ];
 				In VolAll; Jacobian J1; }}
