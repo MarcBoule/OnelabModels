@@ -24,6 +24,7 @@ Group {
 Function {
 	vInf[] = Vector[vInfX, 0, 0];
 
+	// Analytical (exact) solution:
 	Xs[] = X[] - ox; // shifted X[] to account for center offset
 	phiEx[] = -vInfX*(1+rc^2/(Xs[]^2+Y[]^2))*Xs[];
 	vEx[] = vInfX / ((Xs[]^2+Y[]^2)^2) * Vector[
@@ -74,7 +75,7 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
-				In VolAll; Jacobian J1;}
+				In VolAll; Jacobian J1; }
 			Integral { [ Normal[]*-vInf[] , {phi} ];
 				In SurCyl; }
 		}
@@ -109,7 +110,7 @@ PostProcessing {
 				[ phiEx[] ];
 				In VolInt; }}
 			}
-			// velocity potential (sim, with reference frame correction)
+			// velocity potential (sim; with reference frame correction)
 			{ Name phi; Value {Term {
 				[ {phi} - vInfX*X[] ];
 				In VolInt; }}
@@ -128,7 +129,7 @@ PostProcessing {
 				[ Norm[vEx[]] ];
 				In VolInt; }}
 			}
-			// velocity (sim, with reference frame correction)
+			// velocity (sim; with reference frame correction)
 			{ Name v; Value {Term {
 				[ -{d phi} + vInf[] ];
 				In VolAll; Jacobian J1; }}
