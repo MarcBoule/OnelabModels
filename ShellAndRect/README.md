@@ -11,7 +11,7 @@ Modeling approach: for the Laplace equation, the reference frame is moved from t
 
 The normalized L2 error norms for second order simulations are as follows:
 
-###Cylinder (2D):
+### Cylinder (2D):
 
 | Mesh size | Shell | Rect |
 | ---- | ---- | ---- |
@@ -19,7 +19,7 @@ The normalized L2 error norms for second order simulations are as follows:
 | 0.15 cm | 3.50e-05 | 3.16e-05 |
 | 0.05 cm | 3.90e-06 | 3.50e-06 |
 
-###Sphere (3D):
+### Sphere (3D):
 
 | Mesh size | Shell | Rect |
 | ---- | ---- | ---- |
