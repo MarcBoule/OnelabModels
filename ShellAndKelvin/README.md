@@ -34,7 +34,7 @@ Relative difference in the capacitance of the simulation, when compared to the a
 | Kelvin		| -0.0731% (*)	| 69288	|
 | Shell			| 0.00117%		| 100879 |
 
-* Has integration rule override; without it, Kelvin is 3.00%.
+\* Has integration rule override; without it, Kelvin is 3.00%.
 
 
 <a id="3Dcylindrical"></a>
@@ -51,7 +51,7 @@ Relative difference in the capacitance of the simulation, when compared to the a
 | Kelvin		| 0.00262%		| 87700	|
 | Shell			| 0.00353% (*)	| 91549	|
 
-* Has integration rule override; without it, Shell is 0.0408%.
+\* Has integration rule override; without it, Shell is 0.0408%.
 
 
 <a id="2Daxisymmetric"></a>
