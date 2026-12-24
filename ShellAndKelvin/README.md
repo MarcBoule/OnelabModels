@@ -37,8 +37,10 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 3.00%			| 69288	|
+| Kelvin		| -0.0731% (*)	| 69288	|
 | Shell			| 0.00117%		| 100879 |
+
+* Has integration rule override; without it, Kelvin is 3.00%.
 
 
 <a id="3Dcylindrical"></a>
@@ -53,7 +55,9 @@ Relative difference in the capacitance of the simulation, when compared to the a
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
 | Kelvin		| 0.00262%		| 87700	|
-| Shell			| 0.0408%		| 91549	|
+| Shell			| 0.00353% (*)	| 91549	|
+
+* Has integration rule override; without it, Shell is 0.0408%.
 
 
 <a id="2Daxisymmetric"></a>
@@ -67,8 +71,8 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.: | Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| -0.0144%		| 3431	|
-| Shell			| 0.00173%		| 4084	|
+| Kelvin		| 0.000649%		| 3431	|
+| Shell			| 0.000241%		| 4084	|
 
 
 <a id="2Dplanar"></a>

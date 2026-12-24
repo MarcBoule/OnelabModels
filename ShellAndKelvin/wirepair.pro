@@ -58,6 +58,12 @@ Jacobian {
 	}}
 }
 
+Integration {// used in post only
+	{ Name I1; Case {{ Type Gauss; Case {
+		{ GeoElement Tetrahedron2; NumberOfPoints 16; }
+	}}}}
+}
+
 Formulation {
 	{ Name FrmV; Type FemEquation;
 		Quantity {
@@ -85,10 +91,18 @@ PostProcessing {
 	{ Name PostV; NameOfFormulation FrmV;
 		Quantity {
 			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
-			{ Name Cap; Value {Integral {
-			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (ell*(2*vCond)^2) ];
-			  In VolAll; Jacobian J1;}}
-			}
+			If (Flag_3D == 1 && Flag_Shell == 1)
+				// override integration of 3D shell for slight improvement
+				{ Name Cap; Value {Integral {
+				  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (ell*(2*vCond)^2) ];
+				  In VolAll; Jacobian J1; Integration I1; }}
+				}
+			Else
+				{ Name Cap; Value {Integral {
+				  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (ell*(2*vCond)^2) ];
+				  In VolAll; Jacobian J1; }}
+				}
+			EndIf
 		}
 	}
 }
