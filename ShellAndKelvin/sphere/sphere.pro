@@ -87,6 +87,7 @@ Resolution {
 			{ Name Sy1; NameOfFormulation FrmV; }
 		}
 		Operation {
+			CreateDir["pos"];
 			Generate[Sy1]; Solve[Sy1]; SaveSolution[Sy1];
 		}
 	}
@@ -123,11 +124,7 @@ PostOperation {
 		Operation {
 			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF", StoreInVariable $Cap];
 			Print[{Flag_3D, Flag_Shell, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, Cap=%gpF, Diff=%g%%", File > "sphere_out.txt"];
-		}
-	} 
-	{ Name PostV2; NameOfPostProcessing PostV;
-		Operation {
-			Print[ v, OnElementsOf VolAll, File "sphere_v.pos" ];
+			Print[ v, OnElementsOf VolAll, Format Gmsh, File "pos/sphere_v.pos" ];
 		}
 	} 
 }
