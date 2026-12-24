@@ -1,6 +1,6 @@
 # Shell and Kelvin transformation benchmarking
 
-This directory contains examples for studying the Kelvin (inversion) and shell transformations in [GetDP](https://getdp.info/). Support for the Kelvin transformation was added in the development version of GetDP in early March 2025, thus a version 4.0.0 (or later) of GetDP is required. The examples cover the following cases on Form0 (scalar potential) function spaces:
+This directory contains examples for studying the Kelvin (inversion) and shell transformations in [GetDP](https://getdp.info/). The examples cover the following cases on Form0 (scalar potential) function spaces:
 
 * [3D-Spherical](#3Dsperical)
 
