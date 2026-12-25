@@ -24,7 +24,7 @@ The meshing is kept as simple as possible and is generally uniform. In the inter
 
 Open-boundary simulations sometimes require a careful choice of the number of integration points to use, given that some elements' boundaries are at infinity. 
 
-The number of integration points is adjusted to strike a good balance between a sufficient interpolation order and also to keep the quadrature points far from the element boundaries (faces of a tetrahedron or edges of a triangle). It can be roughly expected that the greater the number of integration points, the closer some of them will be to the boundary. Hence GetDP's automatic integration rules are not used. It was observed that degree 3 was suitable for the wirepair simulations, while degree 4 was used for the sphere simulations (given its more demanding spatial distortion).
+The number of integration points is adjusted to strike a good balance between a sufficient interpolation order and also to keep the quadrature points far from the element boundaries (faces of a tetrahedron or edges of a triangle). It can be roughly expected that the greater the number of integration points, the closer some of them will be to the boundary. Hence GetDP's automatic integration rules are not used. It was observed that degree 3 was suitable for the wirepair simulations, while degree 4 was used for the sphere simulations (given its more demanding spatial distortion, especially in the Kelvin transformation).
 
 
 ## Test cases
