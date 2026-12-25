@@ -1,4 +1,4 @@
 3D=0, Shell=0, Cap=1.11203pF, Diff=-0.0554269%
 3D=0, Shell=1, Cap=1.11265pF, Diff=0.000235098%
-3D=1, Shell=0, Cap=1.11179pF, Diff=-0.077288%
-3D=1, Shell=1, Cap=1.11266pF, Diff=0.000800891%
+3D=1, Shell=0, Cap=1.11179pF, Diff=-0.0772763%
+3D=1, Shell=1, Cap=1.11266pF, Diff=0.000779302%

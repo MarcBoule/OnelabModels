@@ -42,7 +42,7 @@ Relative difference in the capacitance of the simulation, when compared to the a
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
 | Kelvin		| -0.0773%	| 69288	|
-| Shell			| 0.000801%	| 100879 |
+| Shell			| 0.000779%	| 100879 |
 
 
 <a id="3Dcylindrical"></a>
@@ -56,8 +56,8 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 0.00260%	| 87700	|
-| Shell			| 0.00298% 	| 91549	|
+| Kelvin		| 0.00265%	| 87700	|
+| Shell			| 0.00304% 	| 91549	|
 
 
 <a id="2Daxisymmetric"></a>

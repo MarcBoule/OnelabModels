@@ -87,6 +87,7 @@ Else // Kelvin
 EndIf
 
 
+Mesh.HighOrderOptimize = 2;
 Mesh.ElementOrder = 2; 
 mSize = 0.9*mm;
 MeshSize{:} = mSize;
@@ -98,5 +99,8 @@ If (surMeshDouble != -1)
 	EndIf
 EndIf
 
+Mesh.MeshSizeExtendFromBoundary = 1;
+Mesh.MeshSizeFromPoints = 1;
+Mesh.MeshSizeFromCurvature = 0;
 
 Color Black{ Surface{:};}
