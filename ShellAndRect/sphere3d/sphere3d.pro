@@ -46,7 +46,7 @@ Constraint {
 FunctionSpace {
 	{ Name Hgrad_phi; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order 2;
 				Support #{VolAll,SurSph}; }
 		}
 		Constraint {
@@ -70,6 +70,16 @@ Jacobian {
 }
 
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		// degree 3:
+		{ GeoElement Tetrahedron2; NumberOfPoints 5; }
+		// degree 4:
+		// { GeoElement Tetrahedron2; NumberOfPoints 16; }
+	}}}}
+}
+
+
 Formulation {
 	{ Name FlowFrm; Type FemEquation;
 		Quantity {
@@ -77,7 +87,7 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
-				In VolAll; Jacobian J1; }
+				In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ Normal[]*-vInf[] , {phi} ];
 				In SurSph; }
 		}
@@ -144,11 +154,11 @@ PostProcessing {
 			// L2 error norm
 			{ Name L2error; Value {Integral {
 				[ SquNorm[vEx[] - (-{d phi}+vInf[])] ]; // square root in PostOperation
-				In VolInt; }}
+				In VolInt; Integration I1; }}
 			}
 			{ Name vExSqu; Value {Integral {// v^2 exact integral
 				[ SquNorm[vEx[]] ];
-				In VolInt; }}
+				In VolInt; Integration I1; }}
 			}
 		}
 	}
@@ -169,7 +179,7 @@ PostOperation {
 			Print[ vExNorm, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_vExNorm.pos" ];
 			Print[ vNorm, OnElementsOf VolAll, Format Gmsh, File "pos/sphere_vNorm.pos" ];
 
-			Print[ {shell, meshSize, order}, Format "shell=%g, ms=%g, o=%g:", File > "sphere_out.txt" ]; 
+			Print[ {shell, meshSize}, Format "shell=%g, ms=%g:", File > "sphere_out.txt" ]; 
 			
 			Print[ L2error, OnGlobal, StoreInVariable $L2error ];
 			Print[ vExSqu, OnGlobal, StoreInVariable $vExSqu ];

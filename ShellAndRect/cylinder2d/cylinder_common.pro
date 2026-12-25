@@ -1,7 +1,5 @@
 cm = 1e-2;
 
-order = 2;
-
 DefineConstant[
   shell = {0, Choices{0,1}, Name "Input/1Shell transform"}
 ];

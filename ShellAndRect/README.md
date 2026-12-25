@@ -15,17 +15,17 @@ The normalized L2 error norms for second order simulations are as follows:
 
 | Mesh size | Shell | Rect |
 | ---- | ---- | ---- |
-| 0.5 cm | 0.000380 | 0.000344 |
-| 0.15 cm | 3.50e-05 | 3.16e-05 |
-| 0.05 cm | 3.90e-06 | 3.50e-06 |
+| 0.5 cm  | 0.000272 | 0.000247 |
+| 0.15 cm | 2.53e-05 | 2.28e-05 |
+| 0.05 cm | 2.83e-06 | 2.53e-06 |
 
 ### Sphere (3D):
 
 | Mesh size | Shell | Rect |
 | ---- | ---- | ---- |
-| 0.8 cm | 0.00101 | 0.000750 |
-| 0.5 cm | 0.000408 | 0.000299 |
-| 0.4 cm | 0.000263 | 0.000193 |
+| 0.8 cm | 0.000840 | 0.000622 |
+| 0.5 cm | 0.000340 | 0.000249 |
+| 0.4 cm | 0.000220 | 0.000161 |
 
 
 If any errors are observed in the above results and/or the simulation files, please open a github issue.
