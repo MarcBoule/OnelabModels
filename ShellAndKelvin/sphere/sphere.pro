@@ -53,7 +53,7 @@ Jacobian {
 				{ Region VolExt; Jacobian VolSphShell{rb,0, 0, ye, 0}; }
 			EndIf
 		Else // 2D
-			{ Region VolInt; Jacobian VolAxiSqu; }
+			{ Region VolInt; Jacobian VolAxi; }
 			If(Flag_Shell == 1)
 				{ Region VolExt; Jacobian VolAxiSphShell{rb,re}; }
 			Else // Kelvin
@@ -63,8 +63,13 @@ Jacobian {
 	}}
 }
 
-Integration {// override for post only when Kelvin 3D
+Integration {
 	{ Name I1; Case {{ Type Gauss; Case {
+		// degree 3:
+		// { GeoElement Triangle2; NumberOfPoints 4; }
+		// { GeoElement Tetrahedron2; NumberOfPoints 5; }
+		// degree 4:
+		{ GeoElement Triangle2; NumberOfPoints 6; }
 		{ GeoElement Tetrahedron2; NumberOfPoints 16; }
 	}}}}
 }
@@ -76,7 +81,7 @@ Formulation {
 		}
 		Equation { 
 			Integral {[ eps0 * Dof{d v}, {d v} ];
-			In VolAll; Jacobian J1; }
+			In VolAll; Jacobian J1; Integration I1; }
 		}
 	}
 }
@@ -97,18 +102,10 @@ PostProcessing {
 	{ Name PostV; NameOfFormulation FrmV;
 		Quantity {
 			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
-			If (Flag_3D == 1 && Flag_Shell == 0)
-				// override since 3D Kelvin is particularly sensitive near infinity point
-				{ Name Cap; Value {Integral {
-				  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (vCond^2) ];
-				  In VolAll; Jacobian J1; Integration I1; }}
-				}
-			Else
-				{ Name Cap; Value {Integral {
-				  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (vCond^2) ];
-				  In VolAll; Jacobian J1; }}
-				}
-			EndIf
+			{ Name Cap; Value {Integral {
+			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (vCond^2) ];
+			  In VolAll; Jacobian J1; Integration I1; }}
+			}
 		}
 	}
 }

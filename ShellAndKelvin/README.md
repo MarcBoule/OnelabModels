@@ -12,9 +12,19 @@ This directory contains examples for studying the Kelvin (inversion) and shell t
 
 More specifically, the electrostatic potential is simulated for a single perfectly conducting sphere, or a pair of perfectly conducting parallel cylindrical conductors (called wirepair); given the symmetry that is exploited, only one of the two wires is visible in the geometric model of the wirepair.
 
-The electric field energy in the entire unbounded space is computed in both geometries, from which the capacitance can then be established. For the cylindrical case, it is the capacitance between the two wires, and in the spherical case, it is the capacitance with respect to infinity (i.e. an outer shell at infinity).
+The electric field energy in the entire unbounded space is computed in both geometries, from which the capacitance can then be established. For the cylindrical case, it is the capacitance between the two wires, and in the spherical case, it is the capacitance with respect to infinity (i.e. an outer sphere at infinity).
+
+## Simulation considerations
+
+### Meshing
 
 The meshing is kept as simple as possible and is generally uniform. In the interior region it is identical in both the shell and Kelvin cases. In the exterior region, the mesh becomes coarser near the outer boundary in the shell case, while it is kept uniform in the Kelvin case. This is done in order to keep the number of degrees of freedom generally comparable between both cases.
+
+### Number of integration points
+
+Open-boundary simulations sometimes require a careful choice of the number of integration points to use, given that some elements' boundaries are at infinity. 
+
+The number of integration points is adjusted to strike a good balance between a sufficient interpolation order and also to keep the quadrature points far from the element boundaries (faces of a tetrahedron or edges of a triangle). It can be roughly expected that the greater the number of integration points, the closer some of them will be to the boundary. Hence GetDP's automatic integration rules are not used. It was observed that degree 3 was suitable for the wirepair simulations, while degree 4 was used for the sphere simulations (given its more demanding spatial distortion).
 
 
 ## Test cases
@@ -31,10 +41,8 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| -0.0731% (*)	| 69288	|
-| Shell			| 0.00117%		| 100879 |
-
-\* Has integration rule override; without it, Kelvin is 3.00%.
+| Kelvin		| -0.0773%	| 69288	|
+| Shell			| 0.000801%	| 100879 |
 
 
 <a id="3Dcylindrical"></a>
@@ -48,10 +56,8 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 0.00262%		| 87700	|
-| Shell			| 0.00353% (*)	| 91549	|
-
-\* Has integration rule override; without it, Shell is 0.0408%.
+| Kelvin		| 0.00260%	| 87700	|
+| Shell			| 0.00298% 	| 91549	|
 
 
 <a id="2Daxisymmetric"></a>
@@ -65,8 +71,8 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.: | Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 0.000649%		| 3431	|
-| Shell			| 0.000241%		| 4084	|
+| Kelvin		| -0.0554%		| 3431	|
+| Shell			| 0.000235%		| 4084	|
 
 
 <a id="2Dplanar"></a>
@@ -80,11 +86,13 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 0.000545% 	| 2971	|
-| Shell			| 0.000568%		| 3647	|
+| Kelvin		| 0.000523% 	| 2971	|
+| Shell			| 0.000534%		| 3647	|
 
 
 # Conclusion
+
+From the results presented above, we see that the Kelvin transformation with the conducting sphere is the most challenging in terms of accuracy.
 
 It should be emphasized that these results and conclusions are based on single simulations with fixed parameters, and that the results could potentially behave a bit differently as the different parameters (model dimensions, meshing, etc.) are varied. It is left to the reader to explore this further.
 
