@@ -17,7 +17,7 @@ Physical Curve("Sur left", 121) = {2,7,10};
 Physical Curve("Sur ext",  122) = {8};
 
 Mesh.HighOrderOptimize = 2; 
-Mesh.ElementOrder = order;  
+Mesh.ElementOrder = 2;  
 
 Field[1] = MathEval;
 Field[1].F = Sprintf("sqrt((x-(%g))^2+(y-(%g))^2+(z-(%g))^2)", 0, 0, 0);

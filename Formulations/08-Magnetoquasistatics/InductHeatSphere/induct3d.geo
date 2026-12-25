@@ -25,7 +25,7 @@ Physical Surface("Sur front sph", 124) = {20};
 Physical Surface("Sur back sph",  125) = {21}; 
 
 Mesh.HighOrderOptimize = 2; 
-Mesh.ElementOrder = order;  
+Mesh.ElementOrder = 2;  
 
 Field[1] = MathEval;
 Field[1].F = Sprintf("sqrt((x-(%g))^2+(y-(%g))^2+(z-(%g))^2)", 0, 0, 0);

@@ -1,7 +1,5 @@
 mm = 1e-3;
 
-order = 2;
-
 // Coil and sphere dimensions
 rt = 50*mm;   // Coil radius (torus radius to center)
 rc = 10*mm;   // Coil cross section radius

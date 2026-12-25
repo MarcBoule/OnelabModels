@@ -47,7 +47,7 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1P;
 		BasisFunction {
-			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order order;
+			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order 2;
 				Support VolAll; }
 		}
 		Constraint {
@@ -78,6 +78,16 @@ Jacobian {
 }
 
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		// degree 3:
+		// { GeoElement Triangle2; NumberOfPoints 4; }
+		// degree 4:
+		{ GeoElement Triangle2; NumberOfPoints 6; }
+	}}}}
+}
+
+
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
@@ -88,19 +98,19 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ sigma * Dof{dv}, {dv} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; Jacobian J1; Integration I1; }
 			Integral { [ Complex[0,1] * omega * sigma * Dof{a}, {dv} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; Jacobian J1; Integration I1; }
 			GlobalTerm { [ Dof{Current}, {GradVoltage} ]; In VolSphere; }
 			
 			Integral {[ 1/mu[{d a}] * Dof{d a}, {d a} ];
-				In VolAll; Jacobian J1; }
+				In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ sigma * Dof{dv}, {a} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; Jacobian J1; Integration I1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolSphere; Jacobian J1; }
+				In VolSphere; Jacobian J1; Integration I1; }
 			Integral {[ -Js[], {a} ];
-				In VolCoil; Jacobian J1; }
+				In VolCoil; Jacobian J1; Integration I1; }
 		}
 	} 
 }
@@ -166,7 +176,7 @@ PostProcessing {
 			{ Name PAvg; Value {Integral {
 				[ 2*2*Pi* 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{dv}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolSphere; Jacobian J1; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}
@@ -182,7 +192,7 @@ PostOperation {
 			Print[ P, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere2d_P.pos" ];
 			Print[ J, OnElementsOf #{VolSphere,VolCoil}, Format Gmsh, File "pos/sphere2d_J.pos" ];
 
-			Print[ {meshSize, order, freq, isSteel}, Format "ms=%g, o=%g, freq=%g, steel=%g:", File > "output2d.txt" ]; 
+			Print[ {meshSize, freq, isSteel}, Format "ms=%g, freq=%g, steel=%g:", File > "output2d.txt" ]; 
 
 			Print[ Current, OnRegion VolSphere, StoreInVariable $Current ];
 			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A]", File > "output2d.txt" ];

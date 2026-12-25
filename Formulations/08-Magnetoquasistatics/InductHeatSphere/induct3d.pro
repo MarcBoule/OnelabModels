@@ -56,7 +56,7 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1;
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order;   
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2;   
 				Support VolAll; }
 		}
 		Constraint {
@@ -67,7 +67,7 @@ FunctionSpace {
 	}
 	{ Name Hgrad_V; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support VolAll; Entity Auto[VolSphere, Not SurBackSph]; }
 			{ Name sr; NameOfCoef vr; Function BF_GroupOfNodes;
 				Support VolAll; Entity GroupsOfNodesOf[SurBackSph]; }
@@ -92,6 +92,16 @@ Jacobian {
 }
 
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		// degree 3:
+		// { GeoElement Tetrahedron2; NumberOfPoints 5; }
+		// degree 4:
+		{ GeoElement Tetrahedron2; NumberOfPoints 16; }
+	}}}}
+}
+
+
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
@@ -102,19 +112,19 @@ Formulation {
 		}
 		Equation { 
 			Integral {[ sigma * Dof{d v}, {d v} ];
-				In VolSphere; }
+				In VolSphere; Integration I1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {d v} ];
-				In VolSphere; }
+				In VolSphere; Integration I1; }
 			GlobalTerm { [ Dof{Current}, {Voltage} ]; In SurBackSph; }
 
 			Integral {[ 1/mu[{d a}] * Dof{d a}, {d a} ];
-				In VolAll; Jacobian J1; }
+				In VolAll; Jacobian J1; Integration I1; }
 			Integral {[ sigma * Dof{d v}, {a} ];
-				In VolSphere; }
+				In VolSphere; Integration I1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolSphere; }
+				In VolSphere; Integration I1; }
 			Integral {[ -Js[], {a} ];
-				In VolCoil; }
+				In VolCoil; Integration I1; }
 		}
 	} 
 }
@@ -180,7 +190,7 @@ PostProcessing {
 			{ Name PAvg; Value {Integral {
 				[ 2*coef* 0.5* sigma*SquNorm[-Complex[0,1]*omega*{a} -{d v}] ];
 				// 0.5*sigma*|E|^2, average power hence 0.5 factor
-				In VolSphere; }}
+				In VolSphere; Integration I1; }}
 			}
 		}
 	}
@@ -196,7 +206,7 @@ PostOperation {
 			Print[ P, OnElementsOf VolSphere, Format Gmsh, File "pos/sphere3d_P.pos" ];
 			Print[ J, OnElementsOf #{VolSphere,VolCoil}, Format Gmsh, File "pos/sphere3d_J.pos" ];
 
-			Print[ {meshSize, order, freq, isSteel}, Format "ms=%g, o=%g, freq=%g, steel=%g:", File > "output3d.txt" ]; 
+			Print[ {meshSize, freq, isSteel}, Format "ms=%g, freq=%g, steel=%g:", File > "output3d.txt" ]; 
 
 			Print[ Current, OnRegion SurBackSph, StoreInVariable $Current ];
 			Print[ {Re[$Current], Im[$Current]}, Format " I = %.8g + i*%.8g [A]", File > "output3d.txt" ];
