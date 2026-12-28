@@ -3,8 +3,8 @@ N.B. Results below are with a fine mesh (s=1.0 in wirepair.geo)
 hasDefect=0, epsRelInsul=1 :
 I = 0.4790188264 [A]
 R = 104.3800311 [mOhm/m]
-L = 732.1782757 [nH/m]
-C = 18.12048641 [pF/m]
+L = 732.1782757 [nH/m] (-2.56 ppm)
+C = 18.12048641 [pF/m] (6.32 ppm)
 Vol = 2.605862416 [mm^3]
 hasDefect=0, epsRelInsul=2.25 :
 I = 0.4790188264 [A]
