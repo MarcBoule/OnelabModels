@@ -14,17 +14,7 @@ More specifically, the electrostatic potential is simulated for a single perfect
 
 The electric field energy in the entire unbounded space is computed in both geometries, from which the capacitance can then be established. For the cylindrical case, it is the capacitance between the two wires, and in the spherical case, it is the capacitance with respect to infinity (i.e. an outer sphere at infinity).
 
-## Simulation considerations
-
-### Meshing
-
 The meshing is kept as simple as possible and is generally uniform. In the interior region it is identical in both the shell and Kelvin cases. In the exterior region, the mesh becomes coarser near the outer boundary in the shell case, while it is kept uniform in the Kelvin case. This is done in order to keep the number of degrees of freedom generally comparable between both cases.
-
-### Number of integration points
-
-Open-boundary simulations sometimes require a careful choice of the number of integration points to use, given that some elements' boundaries are at infinity. 
-
-The number of integration points is adjusted to strike a good balance between a sufficient interpolation order and also to keep the quadrature points far from the element boundaries (faces of a tetrahedron or edges of a triangle). It can be roughly expected that the greater the number of integration points, the closer some of them will be to the boundary. Hence GetDP's automatic integration rules are not used. It was observed that degree 3 was suitable for the wirepair simulations, while degree 4 was used for the sphere simulations (given its more demanding spatial distortion, especially in the Kelvin transformation).
 
 
 ## Test cases
@@ -37,12 +27,14 @@ The number of integration points is adjusted to strike a good balance between a 
 
 ![IM](img/3Dspherical.jpg)
 
-Relative difference in the capacitance of the simulation, when compared to the analytical calculation:
+Relative difference in the capacitance of the simulation compared to the analytical calculation (open boundary integral):
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| -0.0773%	| 69288	|
-| Shell			| 0.000779%	| 100879 |
+| Kelvin		| 3e4 ppm*	| 69288	|
+| Shell			| 11.6 ppm	| 100879 |
+
+\*: using `Integration Auto{1}` in the PostProcessing integral yields a relative difference of -539 ppm.
 
 
 <a id="3Dcylindrical"></a>
@@ -52,12 +44,14 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 ![IM](img/3Dcylindrical.jpg)
 
-Relative difference in the capacitance of the simulation, when compared to the analytical calculation:
+Relative difference in the capacitance of the simulation compared to the analytical calculation (open boundary integral):
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 0.00265%	| 87700	|
-| Shell			| 0.00304% 	| 91549	|
+| Kelvin		| 26.8 ppm	| 87700	|
+| Shell			| 397 ppm* 	| 91549	|
+
+\*: using `Integration Auto{2}` in the PostProcessing integral yields a relative difference of 49.3 ppm. Using `Integration Auto{1}` yields a relative difference of 14.6%%.
 
 
 <a id="2Daxisymmetric"></a>
@@ -67,12 +61,12 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 ![IM](img/2Daxisymmetric.jpg)
 
-Relative difference in the capacitance of the simulation, when compared to the analytical calculation:
+Relative difference in the capacitance of the simulation compared to the analytical calculation (open boundary integral):
 
 | Transform:	| Rel. diff.: | Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| -0.0554%		| 3431	|
-| Shell			| 0.000235%		| 4084	|
+| Kelvin		| 6.54 ppm		| 3431	|
+| Shell			| 2.47 ppm		| 4084	|
 
 
 <a id="2Dplanar"></a>
@@ -82,17 +76,15 @@ Relative difference in the capacitance of the simulation, when compared to the a
 
 ![IM](img/2Dplanar.jpg)
 
-Relative difference in the capacitance of the simulation, when compared to the analytical calculation: 
+Relative difference in the capacitance of the simulation compared to the analytical calculation (open boundary integral):
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 0.000523% 	| 2971	|
-| Shell			| 0.000534%		| 3647	|
+| Kelvin		| 5.45 ppm 	| 2971	|
+| Shell			| 5.68 ppm	| 3647	|
 
 
 # Conclusion
-
-From the results presented above, we see that the Kelvin transformation with the conducting sphere is the most challenging in terms of accuracy.
 
 It should be emphasized that these results and conclusions are based on single simulations with fixed parameters, and that the results could potentially behave a bit differently as the different parameters (model dimensions, meshing, etc.) are varied. It is left to the reader to explore this further.
 

@@ -3,7 +3,6 @@ Include "sphere_dat.pro";
 eps0  = 8.8541878188E-12; // ref. permittivity (F/m)
 vCond = 10.0;             // sphere potential (V)
 
-Capacitance = DefineNumber[4 * Pi * eps0 * rs * 1E12, Name "Output/Cap (Analyt.)", Units "pF", ReadOnly 1];
 Coef = Flag_3D == 1 ? 8 : 2 * 2*Pi;
 
 
@@ -17,6 +16,12 @@ Group {
 	VolAll    = #{VolInt,VolExt};
 }
 
+
+Function {
+	CapEx[] = 4 * Pi * eps0 * rs * 1E12; // in pF
+}
+
+
 Constraint {
 	{ Name CstV; Case {
 		If(Flag_Shell == 1)
@@ -27,21 +32,32 @@ Constraint {
 			  Function  Vector[ X[], Y[] - ye, Z[] ]; }
 			{ Region PntInf; Type Assign; Value 0.0; }
 		EndIf
+	}}
+	{ Name CstVc; Case { 
 		{ Region SurCond; Type Assign; Value vCond; }
 	}}
 }
+
 
 FunctionSpace {
 	{ Name HgradV; Type Form0;
 		BasisFunction {
 			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
-			  Support VolAll; }
+			  Support VolAll; Entity Auto[All, Not SurCond]; }
+			{ Name sg; NameOfCoef vg; Function BF_GroupOfNodes; 
+				Support VolAll; Entity GroupsOfNodesOf[ SurCond ]; }
+		}
+		GlobalQuantity {
+			{ Name GlobalVc; Type AliasOf       ; NameOfCoef vg; }
+			{ Name GlobalQc; Type AssociatedWith; NameOfCoef vg; }
 		}
 		Constraint {
 			{ NameOfCoef vn; NameOfConstraint CstV; }
+			{ NameOfCoef GlobalVc; EntityType GroupsOfNodesOf; NameOfConstraint 	CstVc; }		
 		}
 	}
 }
+
 
 Jacobian {
 	{ Name J1; Case { 
@@ -63,28 +79,22 @@ Jacobian {
 	}}
 }
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case {
-		// degree 3:
-		// { GeoElement Triangle2; NumberOfPoints 4; }
-		// { GeoElement Tetrahedron2; NumberOfPoints 5; }
-		// degree 4:
-		{ GeoElement Triangle2; NumberOfPoints 6; }
-		{ GeoElement Tetrahedron2; NumberOfPoints 16; }
-	}}}}
-}
 
 Formulation {
 	{ Name FrmV; Type FemEquation;
 		Quantity {
 			{ Name v; Type Local; NameOfSpace HgradV; }
+			{ Name Voltage; Type Global; NameOfSpace HgradV[GlobalVc]; }
+			{ Name Charge; Type Global; NameOfSpace HgradV[GlobalQc]; }
 		}
 		Equation { 
 			Integral {[ eps0 * Dof{d v}, {d v} ];
-			In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; Jacobian J1; }
+			GlobalTerm { [ -Dof{Charge}, {Voltage} ]; In SurCond; }
 		}
 	}
 }
+
 
 Resolution {
 	{ Name ResMain; 
@@ -98,29 +108,35 @@ Resolution {
 	}
 } 
 
+
 PostProcessing {
 	{ Name PostV; NameOfFormulation FrmV;
 		Quantity {
 			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
 			{ Name Cap; Value {Integral {
 			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (vCond^2) ];
-			  In VolAll; Jacobian J1; Integration I1; }}
+			  In VolAll; Jacobian J1; }}
+			}
+			{ Name Cap2; Value { Term {
+				[ Coef * 1E12 * {Charge} / {Voltage} ]; In SurCond; }}
 			}
 		}
 	}
 }
 
+
 PostOperation {
-	If(Flag_Shell == 1)
-		outstr = "Output/Cap (Shell)";
-	Else
-		outstr = "Output/Cap (Kelvin)";
-	EndIf
 	{ Name PostV; NameOfPostProcessing PostV;
 		Format Table;
 		Operation {
-			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF", StoreInVariable $Cap];
-			Print[{Flag_3D, Flag_Shell, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, Cap=%gpF, Diff=%g%%", File > "sphere_out.txt"];
+			Print[{Flag_3D, Flag_Shell}, Format "3D=%g, Shell=%g:", File > "sphere_out.txt"];
+			
+			Print[ Cap, OnGlobal, StoreInVariable $Cap];
+			Print[{$Cap, ($Cap - CapEx[])/CapEx[] * 1e6}, Format " Cap  = %g pF, Err = %.3g ppm", File > "sphere_out.txt"];
+			
+			Print[ Cap2, OnGlobal, StoreInVariable $Cap2];
+			Print[{$Cap2, ($Cap2 - CapEx[])/CapEx[] * 1e6}, Format " Cap2 = %g pF, Err = %.3g ppm", File > "sphere_out.txt"];			
+			
 			Print[ v, OnElementsOf VolAll, Format Gmsh, File "pos/sphere_v.pos" ];
 		}
 	} 

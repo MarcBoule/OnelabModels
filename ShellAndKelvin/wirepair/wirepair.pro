@@ -3,7 +3,6 @@ Include "wirepair_dat.pro";
 eps0  = 8.8541878188E-12; // ref. permittivity (F/m)
 vCond = 10.0;             // wire potential (V)
 
-Capacitance = DefineNumber[Pi * eps0 / Log[a/rc + Sqrt[(a/rc)^2-1]] * 1E12, Name "Output/Cap (Analyt.)", Units "pF/m", ReadOnly 1];
 Coef = Flag_3D == 1 ? 4 : 4 * ell;
 
 
@@ -17,6 +16,12 @@ Group {
 	VolAll    = #{VolInt,VolExt};
 }
 
+
+Function {
+	CapEx[] = Pi * eps0 / Log[a/rc + Sqrt[(a/rc)^2-1]] * 1E12; // in pF/m
+}
+
+
 Constraint {
 	{ Name CstV; Case {
 		If(Flag_Shell != 1)
@@ -24,22 +29,33 @@ Constraint {
 			  RegionRef SurBndInt;  Coefficient 1.0;
 			  Function  Vector[ X[] - xe, Y[], Z[] ]; }
 		EndIf
-		{ Region SurCond; Type Assign; Value vCond; }
 		{ Region SurLefts; Type Assign; Value 0.0; }
 	}}
+	{ Name CstVc; Case { 
+		{ Region SurCond; Type Assign; Value vCond; }
+	}}
 }
+
 
 FunctionSpace {
 	{ Name HgradV; Type Form0;
 		BasisFunction {
 			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
-			  Support VolAll; }
+			  Support VolAll; Entity Auto[All, Not SurCond]; }
+			{ Name sg; NameOfCoef vg; Function BF_GroupOfNodes; 
+				Support VolAll; Entity GroupsOfNodesOf[ SurCond ]; }
+		}
+		GlobalQuantity {
+			{ Name GlobalVc; Type AliasOf       ; NameOfCoef vg; }
+			{ Name GlobalQc; Type AssociatedWith; NameOfCoef vg; }
 		}
 		Constraint {
 			{ NameOfCoef vn; NameOfConstraint CstV; }
+			{ NameOfCoef GlobalVc; EntityType GroupsOfNodesOf; NameOfConstraint 	CstVc; }		
 		}
 	}
 }
+
 
 Jacobian {
 	{ Name J1; Case { 
@@ -58,28 +74,22 @@ Jacobian {
 	}}
 }
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case {
-		// degree 3:
-		{ GeoElement Triangle2; NumberOfPoints 4; }
-		{ GeoElement Tetrahedron2; NumberOfPoints 5; }
-		// degree 4:
-		// { GeoElement Triangle2; NumberOfPoints 6; }
-		// { GeoElement Tetrahedron2; NumberOfPoints 16; }
-	}}}}
-}
 
 Formulation {
 	{ Name FrmV; Type FemEquation;
 		Quantity {
 			{ Name v; Type Local; NameOfSpace HgradV; }
+			{ Name Voltage; Type Global; NameOfSpace HgradV[GlobalVc]; }
+			{ Name Charge; Type Global; NameOfSpace HgradV[GlobalQc]; }
 		}
 		Equation { 
 			Integral {[ eps0 * Dof{d v}, {d v} ];
-			In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; Jacobian J1; }
+			GlobalTerm { [ -Dof{Charge}, {Voltage} ]; In SurCond; }
 		}
 	}
 }
+
 
 Resolution {
 	{ Name ResMain; 
@@ -93,29 +103,35 @@ Resolution {
 	}
 } 
 
+
 PostProcessing {
 	{ Name PostV; NameOfFormulation FrmV;
 		Quantity {
 			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
 			{ Name Cap; Value {Integral {
 			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (ell*(2*vCond)^2) ];
-			  In VolAll; Jacobian J1; Integration I1; }}
+			  In VolAll; Jacobian J1; }}
+			}
+			{ Name Cap2; Value { Term {
+				[ Coef / (4*ell) * 1E12 * {Charge} / {Voltage} ]; In SurCond; }}
 			}
 		}
 	}
 }
 
+
 PostOperation {
-	If(Flag_Shell == 1)
-		outstr = "Output/Cap (Shell)";
-	Else
-		outstr = "Output/Cap (Kelvin)";
-	EndIf
 	{ Name PostV; NameOfPostProcessing PostV;
 		Format Table;	
 		Operation {
-			Print[ Cap, OnGlobal, SendToServer outstr, Units "pF/m", StoreInVariable $Cap];
-			Print[{Flag_3D, Flag_Shell, $Cap, ($Cap - Capacitance)/Capacitance * 100}, Format "3D=%g, Shell=%g, Cap=%gpF/m, Diff=%g%%", File > "wirepair_out.txt"];
+			Print[{Flag_3D, Flag_Shell}, Format "3D=%g, Shell=%g:", File > "wirepair_out.txt"];
+			
+			Print[ Cap, OnGlobal, StoreInVariable $Cap];
+			Print[{$Cap, ($Cap - CapEx[])/CapEx[] * 1e6}, Format " Cap  = %g pF/m, Err = %.3g ppm", File > "wirepair_out.txt"];
+			
+			Print[ Cap2, OnGlobal, StoreInVariable $Cap2];
+			Print[{$Cap2, ($Cap2 - CapEx[])/CapEx[] * 1e6}, Format " Cap2 = %g pF/m, Err = %.3g ppm", File > "wirepair_out.txt"];			
+			
 			Print[ v, OnElementsOf VolAll, Format Gmsh, File "pos/wirepair_v.pos" ];
 		}
 	} 

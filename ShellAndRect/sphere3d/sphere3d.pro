@@ -33,6 +33,7 @@ Function {
 		3/2*rs^3*Xs[]*Y[],
 		3/2*rs^3*Xs[]*Z[]
 	];
+	kinEx[] = (Pi*rs^3*vInfX^2)/3;
 }
 
 
@@ -70,16 +71,6 @@ Jacobian {
 }
 
 
-Integration {
-	{ Name I1; Case {{ Type Gauss; Case {
-		// degree 3:
-		{ GeoElement Tetrahedron2; NumberOfPoints 5; }
-		// degree 4:
-		// { GeoElement Tetrahedron2; NumberOfPoints 16; }
-	}}}}
-}
-
-
 Formulation {
 	{ Name FlowFrm; Type FemEquation;
 		Quantity {
@@ -87,7 +78,7 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
-				In VolAll; Jacobian J1; Integration I1; }
+				In VolAll; Jacobian J1; }
 			Integral { [ Normal[]*-vInf[] , {phi} ];
 				In SurSph; }
 		}
@@ -154,11 +145,18 @@ PostProcessing {
 			// L2 error norm
 			{ Name L2error; Value {Integral {
 				[ SquNorm[vEx[] - (-{d phi}+vInf[])] ]; // square root in PostOperation
-				In VolInt; Integration I1; }}
+				In VolInt; }}
 			}
 			{ Name vExSqu; Value {Integral {// v^2 exact integral
 				[ SquNorm[vEx[]] ];
-				In VolInt; Integration I1; }}
+				In VolInt; }}
+			}
+			
+			// Kinetic energy of disturbance flow only 
+			//  (for unit depth in Z and for mass density of 1 kg/m^3)
+			{ Name Kin; Value {Integral {
+				[ 4*0.5*1*SquNorm[-{d phi}] ];
+				In VolAll; Jacobian J1; }}
 			}
 		}
 	}
@@ -171,12 +169,12 @@ PostOperation {
 		Operation {			
 			// Print[ nml, OnElementsOf SurSph, Format Gmsh, File "pos/sphere_nml.pos" ];
 			
-			Print[ phiEx, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_phiEx.pos" ];
+			// Print[ phiEx, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_phiEx.pos" ];
 			Print[ phi, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_phi.pos" ];
-			Print[ phiDelta, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_delta.pos" ];
-			Print[ vEx, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_vEx.pos" ];
+			// Print[ phiDelta, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_delta.pos" ];
+			// Print[ vEx, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_vEx.pos" ];
 			Print[ v, OnElementsOf VolAll, Format Gmsh, File "pos/sphere_v.pos" ];
-			Print[ vExNorm, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_vExNorm.pos" ];
+			// Print[ vExNorm, OnElementsOf VolInt, Format Gmsh, File "pos/sphere_vExNorm.pos" ];
 			Print[ vNorm, OnElementsOf VolAll, Format Gmsh, File "pos/sphere_vNorm.pos" ];
 
 			Print[ {shell, meshSize}, Format "shell=%g, ms=%g:", File > "sphere_out.txt" ]; 
@@ -185,6 +183,10 @@ PostOperation {
 			Print[ vExSqu, OnGlobal, StoreInVariable $vExSqu ];
 			Print[ {Sqrt[$L2error/$vExSqu]}, Format 
 			" RelL2e = %.8g [1]", File > "sphere_out.txt" ];
+
+			Print[ Kin, OnGlobal, StoreInVariable $Kin ];
+			Print[ {$Kin, kinEx[], ($Kin-kinEx[])/kinEx[]*10^6}, Format 
+			" K = %.8g [J] (analyt %.8g, %.3g ppm)", File > "sphere_out.txt" ];
 		}
 	}  
 }
