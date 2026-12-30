@@ -14,7 +14,7 @@ More specifically, the electrostatic potential is simulated for a single perfect
 
 The electric field energy in the entire unbounded space is computed in both geometries, from which the capacitance can then be established. For the cylindrical case, it is the capacitance between the two wires, and in the spherical case, it is the capacitance with respect to infinity (i.e. an outer sphere at infinity).
 
-The meshing is kept as simple as possible and is generally uniform. In the interior region it is identical in both the shell and Kelvin cases. In the exterior region, the mesh becomes coarser near the outer boundary in the shell case, while it is kept uniform in the Kelvin case. This is done in order to keep the number of degrees of freedom generally comparable between both cases.
+The meshing is kept relatively simple and aims to keep the number of degrees of freedom generally comparable between both cases. 
 
 
 ## Test cases
@@ -31,10 +31,8 @@ Relative difference in the capacitance of the simulation compared to the analyti
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 3e4 ppm*	| 69288	|
-| Shell			| 11.6 ppm	| 100879 |
-
-\*: using `Integration Auto{1}` in the PostProcessing integral yields a relative difference of -539 ppm.
+| Kelvin		| -276 ppm	| 96549	|
+| Shell			| 7.79 ppm	| 100880 |
 
 
 <a id="3Dcylindrical"></a>
@@ -48,10 +46,8 @@ Relative difference in the capacitance of the simulation compared to the analyti
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 26.8 ppm	| 87700	|
-| Shell			| 397 ppm* 	| 91549	|
-
-\*: using `Integration Auto{2}` in the PostProcessing integral yields a relative difference of 49.3 ppm. Using `Integration Auto{1}` yields a relative difference of 14.6%%.
+| Kelvin		| 26.5 ppm	| 87701	|
+| Shell			| 30.4 ppm 	| 91550	|
 
 
 <a id="2Daxisymmetric"></a>
@@ -65,8 +61,8 @@ Relative difference in the capacitance of the simulation compared to the analyti
 
 | Transform:	| Rel. diff.: | Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 6.54 ppm		| 3431	|
-| Shell			| 2.47 ppm		| 4084	|
+| Kelvin		| -193 ppm		| 4968	|
+| Shell			| 2.35 ppm		| 4085	|
 
 
 <a id="2Dplanar"></a>
@@ -80,11 +76,15 @@ Relative difference in the capacitance of the simulation compared to the analyti
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| 5.45 ppm 	| 2971	|
-| Shell			| 5.68 ppm	| 3647	|
+| Kelvin		| 5.23 ppm 	| 2972	|
+| Shell			| 5.34 ppm	| 3648	|
 
 
 # Conclusion
+
+The Kelvin transformation is more demanding in the spherical case, and even with a higher integration order (4) compared to the wirepair case (3), it shows greater relative differences. Using an integration order of 5 in the spherical case does not improve results.
+
+Interesting observation: in the 3D cylindrical case with the shell method, changing `Integration I1` to `Integration Auto{1}` in the post processing integral yields a capacitance of 33.3381 pF/m (+84% relative difference).
 
 It should be emphasized that these results and conclusions are based on single simulations with fixed parameters, and that the results could potentially behave a bit differently as the different parameters (model dimensions, meshing, etc.) are varied. It is left to the reader to explore this further.
 

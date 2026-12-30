@@ -71,6 +71,16 @@ Jacobian {
 }
 
 
+Integration {
+ { Name I1; Case {{ Type Gauss; Case {
+  { GeoElement Tetrahedron2; NumberOfPoints 5; } // degree 3
+ }}}}
+ { Name I2; Case {{ Type Gauss; Case {
+  { GeoElement Tetrahedron2; NumberOfPoints 16; } // degree 4
+ }}}}
+}
+
+
 Formulation {
 	{ Name FlowFrm; Type FemEquation;
 		Quantity {
@@ -78,7 +88,7 @@ Formulation {
 		}
 		Equation { 
 			Integral { [ Dof{d phi} , {d phi} ];
-				In VolAll; Jacobian J1; }
+				In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ Normal[]*-vInf[] , {phi} ];
 				In SurSph; }
 		}
@@ -145,18 +155,18 @@ PostProcessing {
 			// L2 error norm
 			{ Name L2error; Value {Integral {
 				[ SquNorm[vEx[] - (-{d phi}+vInf[])] ]; // square root in PostOperation
-				In VolInt; }}
+				In VolInt; Integration I2; }}
 			}
 			{ Name vExSqu; Value {Integral {// v^2 exact integral
 				[ SquNorm[vEx[]] ];
-				In VolInt; }}
+				In VolInt; Integration I1; }}
 			}
 			
 			// Kinetic energy of disturbance flow only 
 			//  (for unit depth in Z and for mass density of 1 kg/m^3)
 			{ Name Kin; Value {Integral {
 				[ 4*0.5*1*SquNorm[-{d phi}] ];
-				In VolAll; Jacobian J1; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

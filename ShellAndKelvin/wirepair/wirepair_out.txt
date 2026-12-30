@@ -1,23 +1,13 @@
 3D=0, Shell=0:
- Cap  = 18.1205 pF/m, Err = 5.45 ppm
- Cap2 = 18.1205 pF/m, Err = 5.45 ppm
+ Cap  = 18.1205 pF/m, Err = 5.23 ppm
+ Cap2 = 18.1205 pF/m, Err = 5.23 ppm
 3D=0, Shell=1:
- Cap  = 18.1205 pF/m, Err = 5.68 ppm
- Cap2 = 18.1205 pF/m, Err = 5.65 ppm
+ Cap  = 18.1205 pF/m, Err = 5.34 ppm
+ Cap2 = 18.1205 pF/m, Err = 5.34 ppm
 3D=1, Shell=0:
- Cap  = 18.1209 pF/m, Err = 26.8 ppm
- Cap2 = 18.1209 pF/m, Err = 26.7 ppm
+ Cap  = 18.1209 pF/m, Err = 26.5 ppm
+ Cap2 = 18.1209 pF/m, Err = 26.5 ppm
 3D=1, Shell=1:
- Cap  = 18.1276 pF/m, Err = 397 ppm
- Cap2 = 18.121 pF/m, Err = 35.2 ppm
+ Cap  = 18.1209 pF/m, Err = 30.4 ppm
+ Cap2 = 18.1209 pF/m, Err = 30.4 ppm
 
-
-last case with Integration Auto{1} in Cap post:
-3D=1, Shell=1:
- Cap  = 20.7578 pF/m, Err = 1.46e+05 ppm
- Cap2 = 18.121 pF/m, Err = 35.2 ppm
-
-last case with Integration Auto{2} in Cap post:
-3D=1, Shell=1:
- Cap  = 18.1213 pF/m, Err = 49.3 ppm
- Cap2 = 18.121 pF/m, Err = 35.2 ppm

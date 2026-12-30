@@ -5,6 +5,7 @@ SetFactory("OpenCASCADE");
 Sphere(1) = {0,0,0, rs, 0, Pi/2, Pi/2};// cond
 Sphere(2) = {0,0,0, rb, 0, Pi/2, Pi/2};// bnd int
 surMeshDouble = -1;
+ptInf = -1;
 
 
 If(Flag_Shell == 1)
@@ -62,7 +63,8 @@ Else // Kelvin
 
 		Periodic Surface {6} = {1} Translate {0, ye, 0};
 
-		Physical Point("Pnt inf", 140) = {10};
+		ptInf = 10;
+		Physical Point("Pnt inf", 140) = {ptInf};
 
 	Else // 2D
 	
@@ -79,7 +81,8 @@ Else // Kelvin
 
 		Periodic Curve {23} = {26} Translate {0, ye, 0};
 
-		Physical Point("Pnt inf", 140) = {17};
+		ptInf = 17;
+		Physical Point("Pnt inf", 140) = {ptInf};
 	
 	EndIf
 	
@@ -97,6 +100,9 @@ If (surMeshDouble != -1)
 	Else
 		MeshSize{ PointsOf{ Curve{surMeshDouble}; } } = 2*mSize;
 	EndIf
+EndIf
+If (ptInf != -1) 
+	MeshSize{ PointsOf{ Point{ptInf}; } } = mSize/3;
 EndIf
 
 Mesh.MeshSizeExtendFromBoundary = 1;

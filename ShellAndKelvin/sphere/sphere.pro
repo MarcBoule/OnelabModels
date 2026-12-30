@@ -80,6 +80,14 @@ Jacobian {
 }
 
 
+Integration {
+ { Name I1; Case {{ Type Gauss; Case {
+  { GeoElement Triangle2; NumberOfPoints 6; } // degree 4
+  { GeoElement Tetrahedron2; NumberOfPoints 16; } // degree 4
+ }}}}
+}
+
+
 Formulation {
 	{ Name FrmV; Type FemEquation;
 		Quantity {
@@ -89,7 +97,7 @@ Formulation {
 		}
 		Equation { 
 			Integral {[ eps0 * Dof{d v}, {d v} ];
-				In VolAll; Jacobian J1; }
+				In VolAll; Jacobian J1; Integration I1; }
 			GlobalTerm { [ -Dof{Charge}, {Voltage} ]; In SurCond; }
 		}
 	}
@@ -115,7 +123,7 @@ PostProcessing {
 			{ Name v ; Value { Term { [ {v} ]; In VolAll ; Jacobian J1; } } }
 			{ Name Cap; Value {Integral {
 			  [ Coef * 1E12 * eps0*SquNorm[-{d v}] / (vCond^2) ];
-			  In VolAll; Jacobian J1; }}
+			  In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Cap2; Value { Term {
 				[ Coef * 1E12 * {Charge} / {Voltage} ]; In SurCond; }}

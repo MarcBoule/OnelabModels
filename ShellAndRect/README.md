@@ -23,8 +23,8 @@ The normalized L2 error norms over the interior region for second order simulati
 
 | Mesh size | Shell | Rect |
 | ---- | ---- | ---- |
-| 0.8 cm | 0.001013 | 0.000750 |
-| 0.5 cm | 0.000408 | 0.000299 |
+| 0.8 cm | 0.001012 | 0.000749 |
+| 0.5 cm | 0.000408 | 0.000298 |
 | 0.4 cm | 0.000263 | 0.000193 |
 
 
