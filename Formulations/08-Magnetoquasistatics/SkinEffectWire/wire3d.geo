@@ -12,7 +12,7 @@ Physical Surface("Sur wire back", 121) = {8};
 Physical Surface("Sur wire front", 122) = {7};
 Physical Surface("Sur vacuum frontback", 123) = {2,4}; 
 
-Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = order;
+Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = 2;
 
 Field[1] = Distance;
 Field[1].SurfacesList = {6};

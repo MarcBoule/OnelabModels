@@ -9,7 +9,7 @@ Physical Surface("Vol wire", 100) = {1};
 Physical Surface("Vol vacuum", 101) = {2};
 Physical Curve("Sur ext", 120) = {1};
 
-Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = order;
+Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = 2;
 
 MeshSize {:} = 4*meshSize;
 MeshSize { PointsOf{ Surface{1}; } } = meshSize;

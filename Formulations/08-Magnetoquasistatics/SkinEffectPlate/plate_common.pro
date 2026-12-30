@@ -1,7 +1,5 @@
 mm = 1e-3;
 
-order = 2;
-
 // Plate and boundary dimensions
 w  = 15*mm;  // Plate width
 h  = 10*mm; // Plate height

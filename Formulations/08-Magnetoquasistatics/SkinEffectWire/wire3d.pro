@@ -62,7 +62,7 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1;
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order;
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2;
 				Support VolAll; }
 		}
 		Constraint {
@@ -73,7 +73,7 @@ FunctionSpace {
 	}
 	{ Name Hgrad_V; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;    
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;    
 				Support VolWire; Entity Auto[All, Not SurWireBack]; }
 			{ Name sr; NameOfCoef vr; Function BF_GroupOfNodes;
 				Support VolWire; Entity GroupsOfNodesOf[SurWireBack]; }
@@ -92,6 +92,16 @@ FunctionSpace {
 }
 
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		{ GeoElement Tetrahedron2; NumberOfPoints 15; } // degree 5
+	}}}}
+	{ Name I2; Case {{ Type Gauss; Case {
+		{ GeoElement Tetrahedron2; NumberOfPoints 29; } // degree 6
+	}}}}
+}
+
+
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
@@ -103,19 +113,19 @@ Formulation {
 		Equation {
 			// Electrokinetic:
 			Integral {[ sigma * Dof{d v}, {d v} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 			Integral {[ Complex[0,1] * omega * sigma * Dof{a}, {d v} ];
-				In VolWire; }	
+				In VolWire; Integration I1; }	
 			GlobalTerm { [ -Dof{Current}, {Voltage} ]; In SurWireBack; }
 			// Negative sign above is because we want inward current on SurWireBack			
 			
 			// Magnetic:
 			Integral {[ 1/mu0 * Dof{d a}, {d a} ];
-				In VolAll; }
+				In VolAll; Integration I1; }
 			Integral {[ sigma * Dof{d v}, {a} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 		}
 	} 
 }
@@ -167,11 +177,11 @@ PostProcessing {
 				[ SquNorm[Vector[0,0,1]*Jex[]-
 					sigma*(-Complex[0,1]*omega*{a} -{d v})] 
 				]; // square root in PostOperation
-				In VolWire; }}
+				In VolWire; Integration I2; }}
 			}
 			{ Name JexSqu; Value {Integral {
 				[ SquNorm[Jex[]] ];
-				In VolWire; }}
+				In VolWire; Integration I1; }}
 			}
 		}
 	}
@@ -187,7 +197,7 @@ PostOperation {
 			Print[ P, OnElementsOf VolWire, Format Gmsh, File "pos/wire3d_P.pos"];
 			Print[ J, OnElementsOf VolWire, Format Gmsh, File "pos/wire3d_J.pos"];
 
-			Print[{r, d, meshSize, order, freq}, Format "r=%g, d=%g, ms=%g, o=%g, freq=%g:", File > "output3d.txt"]; 
+			Print[{r, d, meshSize, freq}, Format "r=%g, d=%g, ms=%g, freq=%g:", File > "output3d.txt"]; 
 
 			Print[ Voltage, OnRegion SurWireBack, StoreInVariable $Voltage ];
 			Print[ Current, OnRegion SurWireBack, StoreInVariable $Current ];

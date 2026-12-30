@@ -56,7 +56,7 @@ Constraint {
 FunctionSpace {
 	{ Name Hcurl_A; Type Form1P;
 		BasisFunction {
-			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order order;   
+			{ Name sn; NameOfCoef an; Function BF_PerpendicularHcurlLegendre; Order 2;   
 				Support VolAll; }
 	}
 		Constraint {
@@ -81,6 +81,16 @@ FunctionSpace {
 }
 
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		{ GeoElement Triangle2; NumberOfPoints 7; } // degree 5
+	}}}}
+	{ Name I2; Case {{ Type Gauss; Case {
+		{ GeoElement Triangle2; NumberOfPoints 12; } // degree 6
+	}}}}
+}
+
+
 Formulation {
 	{ Name MagFrm; Type FemEquation;
 		Quantity {
@@ -92,18 +102,18 @@ Formulation {
 		Equation {
 			// Electrokinetic:
 			Integral { [ sigma * Dof{dv}, {dv} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 			Integral { [ Complex[0,1] * omega * sigma * Dof{a}, {dv} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 			GlobalTerm { [ Dof{Current} , {GradVoltage} ]; In VolWire; }
 
 			// Magnetic:
 			Integral {[ 1/mu0* Dof{d a}, {d a} ];
-				In VolAll; }
+				In VolAll; Integration I1; }
 			Integral { [ sigma * Dof{dv}, {a} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 			Integral {[ Complex[0,1] * omega* sigma * Dof{a}, {a} ];
-				In VolWire; }
+				In VolWire; Integration I1; }
 		}
 	} 
 }
@@ -158,11 +168,11 @@ PostProcessing {
 				[ SquNorm[Vector[0,0,1]*Jex[]-
 					sigma*(-Complex[0,1]*omega*{a} -{dv})] 
 				]; // square root in PostOperation
-				In VolWire; }}
+				In VolWire; Integration I2; }}
 			}
 			{ Name JexSqu; Value {Integral {
 				[ SquNorm[Jex[]] ];
-				In VolWire; }}
+				In VolWire; Integration I1; }}
 			}
 		}
 	}
@@ -178,7 +188,7 @@ PostOperation {
 			Print[ P, OnElementsOf VolWire, Format Gmsh, File "pos/plate2d_P.pos"];
 			Print[ J, OnElementsOf VolWire, Format Gmsh, File "pos/plate2d_J.pos"];
 
-			Print[{r, d, meshSize, order, freq}, Format "r=%g, d=%g, ms=%g, o=%g, freq=%g:", File > "output2d.txt"]; 
+			Print[{r, d, meshSize, freq}, Format "r=%g, d=%g, ms=%g, freq=%g:", File > "output2d.txt"]; 
 
 			Print[ Voltage, OnRegion VolWire, StoreInVariable $Voltage ];
 			Print[ Current, OnRegion VolWire, StoreInVariable $Current ];
