@@ -55,7 +55,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support #{VolExSphere,SurSphere}; }
 		}
 		Constraint {
@@ -64,13 +64,13 @@ FunctionSpace {
 	}
 	{ Name HhalfLam; Type Form0;// Lagrange multiplier
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support SurSphere; }
 		}
 	}
 	{ Name HcurlA; Type Form1; // magnetic vector potential
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order;
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2;
 				Support #{VolAll,SurSphere}; }
 		}
 		Constraint {
@@ -81,7 +81,7 @@ FunctionSpace {
 	}
 	{ Name HgradPhi; Type Form0; // magnetic scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order 2;
 				Support VolAll; }
 		}
 		Constraint {
@@ -99,13 +99,13 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolExSphere; }
+			In VolExSphere; Jacobian J1; Integration I1; }
 			Integral{ [ -/*eps0 */  Dof{lam}, {v}];
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I2; }
 			Integral{ [eps0 * Dof{v}, {lam}];
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I2; }
 			Integral{ [-eps0 * V0, {lam}];
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I2; }
 		}
 	} 
 	{ Name FrmPhi; Type FemEquation;
@@ -116,9 +116,9 @@ Formulation {
 		}
 		Equation {
 			Integral { [ mu[] * Dof{d p}, {d p} ];
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -M[]*mu0, {d p} ]; // -Br
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 		}
 	}
 	{ Name FrmA; Type FemEquation;
@@ -129,9 +129,9 @@ Formulation {
 		}
 		Equation {
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -M[]*mu0/mu[], {d a} ]; // -Br/mu
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 		}
 	}
 }
@@ -173,11 +173,11 @@ PostProcessing {
 			}
 			{ Name We; Value {Integral { 
 				[ coef*(eps[]/2) * SquNorm[-{d v}] ]; 
-				Jacobian J1; In VolExSphere;}}
+				In VolExSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value {Integral { 
 				[ coef/2 * {lam} * {v} ]; // sigma = lam (Lagrange multiplier)
-				Jacobian J1; In SurSphere;}}
+				In SurSphere; Jacobian J1; Integration I1; }}
 			}
 
 			If (ScalarMagPotential)
@@ -194,28 +194,28 @@ PostProcessing {
 
 			{ Name Wb; Value {Integral { 
 				[ coef/(2*mu[]) * SquNorm[mu0*M[]-mu[]*{d p}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral { 
 				[ coef* mu0/(2*mu[]) * M[] * (mu0*M[]-mu[]*{d p}) ];
-				Jacobian J1; In VolSphere; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh; Value {Integral { 
 				[ coef*mu[]/2 * SquNorm[-{d p}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh2; Value {Integral { 
 				[ coef* -mu0/2 * M[] * (-{d p}) ]; 
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Lc; Value {Integral { // needs iabc=0
 				[ coef*Cross[ tr[], eps0*Cross[-{d v},mu0*M[]-mu[]*{d p}] ] ];
-				Jacobian J1; In VolExSphere;}}
+				In VolExSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Lc2; Value {Integral { 
 			// [ coef*Cross[ r[], {lam} * {a} ] ]; // needs Coulomb gauging when {lam} (i.e. sigma_f) not uniform; assumes sigma=sigma_free
 				[ Vector[0,0,0] ]; // can't use above line here since no A
-				Jacobian J1; In SurSphere;}}
+				In SurSphere; Jacobian J1; Integration I1; }}
 			}
 
 			Else // (ScalarMagPotential == 0)
@@ -229,27 +229,27 @@ PostProcessing {
 
 			{ Name Wb; Value {Integral { 
 				[ coef/(2*mu[]) * SquNorm[{d a}] ];
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef* mu0/(2*mu[]) * M[] * {d a} ]; 	
-				Jacobian J1; In VolSphere; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh; Value {Integral { 
 				[ coef*mu[]/2 * SquNorm[({d a}-mu0*M[])/mu[] ] ];
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh2; Value {Integral { 
 				[ coef* -mu0/2 * M[] * (({d a}-mu0*M[])/mu[]) ];
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Lc; Value {Integral { // needs iabc=0
 				[ coef*Cross[ tr[], eps0*Cross[-{d v},{d a}] ] ];
-				Jacobian J1; In VolExSphere;}}
+				In VolExSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Lc2; Value {Integral {
 				[ coef*Cross[ r[], {lam} * {a} ] ]; // needs Coulomb gauging when {lam} (i.e. sigma_f) not uniform; assumes sigma=sigma_free; Lagrange mult or mixed formulation not needed since vecA happens to be parallel to surface, so we can use vecA directly in surface integral
-				Jacobian J1; In SurSphere;}}
+				In SurSphere; Jacobian J1; Integration I2; }}
 			}
 
 			EndIf   

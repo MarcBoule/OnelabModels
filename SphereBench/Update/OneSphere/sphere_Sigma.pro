@@ -34,7 +34,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support #{VolAll,SurSphere,SurExt}; }
 		}
 		Constraint {
@@ -51,14 +51,14 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral{ [ -sigma_f, {v}]; // this works because when we add the weak equations for each region considered separately (VolSphere and VolExSphere), which are separated by SurSphere, we can consider SurSphere as a Neumann term for each side; when added, the two Neumann terms on SurSphere end up representing precisely the matching condition "n dot (D1-D2) = sigma"
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I1; }
 			
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 1 since monopole is leading harmonic)
 				Integral{ [ eps0 * 1 / re * Dof{v}, {v}]; 
-				Jacobian J1; In SurExt; }		
+				In SurExt; Jacobian J1; Integration I2; }		
 			EndIf
 		}
 	} 
@@ -85,19 +85,19 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Eex[]-(-{d v})] ]; // square root in PostOperation
-				Jacobian J1; In VolVacInt;}}
+				In VolVacInt; Jacobian J1; Integration I2; }}
 			}
 			{ Name EexSqu; Value {Integral { // E^2 exact integral
 				[ coef* SquNorm[Eex[]] ];
-				Jacobian J1; In VolVacInt;}}
+				In VolVacInt; Jacobian J1; Integration I1; }}
 			}
 			{ Name We; Value {Integral {
 				[ coef*(eps[]/2) * SquNorm[-{d v}] ]; 
-				Jacobian J1; In VolAll;}}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value {Integral {
 				[ coef/2 * sigma_f * {v} ]; // sigma = sigma_f
-				Jacobian J1; In SurSphere;}}
+				In SurSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

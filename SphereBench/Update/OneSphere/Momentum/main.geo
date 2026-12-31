@@ -55,7 +55,7 @@ ElseIf (quarters == 4)
  
 EndIf
 
-Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = order;  
+Mesh.HighOrderOptimize = 2; Mesh.ElementOrder = 2;  
 
 // MeshSize{:} = 0.3*cm; // For Feynman sim (comment out block below when used)
 

@@ -45,7 +45,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support #{VolAll,SurExt}; }
 		}
 		Constraint {
@@ -62,14 +62,14 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -P[], {d v} ]; 
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 			
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 2 since dipole is leading harmonic)
 				Integral{ [ eps0 * 2 / re * Dof{v}, {v}]; 
-				Jacobian J1; In SurExt; }		
+				In SurExt; Jacobian J1; Integration I2; }		
 			EndIf
 		}
 	} 
@@ -108,28 +108,28 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Eex[]-(-{d v})] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I2; }}
 			}
 			{ Name EexSqu; Value {Integral { // E^2 exact integral
 				[ coef* SquNorm[Eex[]] ];
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I1; }}
 			}
 
 			{ Name We; Value {Integral {
 				[ coef*(eps[]/2) * SquNorm[-{d v}] ]; 
-				Jacobian J1; In VolAll;}}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value {Integral {
 				[ coef* -1/2 * P[] * -{d v} ];
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wd; Value {Integral {
 				[ coef/(eps[]*2) * SquNorm[eps[]*(-{d v}) + P[]] ]; 
-				Jacobian J1; In VolAll;}}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wd2; Value {Integral {
 				[ coef/(eps[]*2) * P[] * (eps[]*(-{d v}) + P[]) ];
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

@@ -49,7 +49,7 @@ Constraint {
 FunctionSpace {
  	{ Name HgradPhi; Type Form0; // magnetic scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order 2;
 				Support #{VolAll,SurExt}; }
 		}
 		Constraint {
@@ -67,16 +67,16 @@ Formulation {
 		}
 		Equation {
 			Integral { [ mu[] * Dof{d p}, {d p} ];
-			In VolAll; Jacobian J1; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -M[]*mu0, {d p} ]; // -Br
-			In VolSpheres; Jacobian J1; }
+			In VolSpheres; Jacobian J1; Integration I1; }
 			Integral { [ Dof{d un}, {d un} ]; // no actual DoFs here
-			In VolProbeLayer; Jacobian J1; }
+			In VolProbeLayer; Jacobian J1; Integration I1; }
 			
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 2 since dipole is leading harmonic)
 				Integral{ [ mu0 * 2 / (re) * Dof{p}, {p}];
-				In SurExt; Jacobian J1; }
+				In SurExt; Jacobian J1; Integration I2; }
 			EndIf
 		}
 	}
@@ -104,36 +104,36 @@ PostProcessing {
 
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[(B1ex[]+B2ex[])-(mu0*M[]-mu[]*{d p})] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSpheres};}}
+				In #{VolVacInt,VolSpheres}; Jacobian J1; Integration I2; }}
 			}
 			{ Name BexSqu; Value {Integral { // B^2 exact integral
 				[ coef* SquNorm[B1ex[]+B2ex[]] ];
-				Jacobian J1; In #{VolVacInt,VolSpheres};}}
+				In #{VolVacInt,VolSpheres}; Jacobian J1; Integration I1; }}
 			}
 
 			{ Name Wb; Value {Integral {
 				[ coef/(2*mu[]) * SquNorm[mu0*M[]-mu[]*{d p}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef/2 * M[] * (mu0*M[]-mu[]*{d p}) ]; 
-				Jacobian J1; In VolSpheres; }}
+				In VolSpheres; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh; Value {Integral {
 				[ coef* mu[]/2 * SquNorm[-{d p}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh2; Value {Integral {
 				[ coef* -mu[]/2 * M[] * (-{d p}) ]; 
-				Jacobian J1; In VolSpheres; }}
+				In VolSpheres; Jacobian J1; Integration I1; }}
 			}
 			{ Name F; Value {Integral {
 				[ coef* TM[mu0*M[] - mu[]*{d p}] * -{d un} ];
-				In VolProbeLayer; Jacobian J1;}}
+				In VolProbeLayer; Jacobian J1; Integration I1; }}
 			}
 			{ Name Tau; Value {Integral {
 				[ coef* Cross[(XYZ[] - (Vector[xs2,ys2,zs2] + vd[]/2)), (TM[mu0*M[] - mu[]*{d p}] * -{d un})] ];
-				In VolProbeLayer; Jacobian J1;}}
+				In VolProbeLayer; Jacobian J1; Integration I1; }}
 			} 
 		}
 	}

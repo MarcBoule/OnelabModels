@@ -54,7 +54,7 @@ EndIf
 // Mesh parameters
 
 Mesh.HighOrderOptimize = 2; 
-Mesh.ElementOrder = order;  
+Mesh.ElementOrder = 2;  
 
 // MeshSize{:} = 0.3*cm; // comment out block below when used
 

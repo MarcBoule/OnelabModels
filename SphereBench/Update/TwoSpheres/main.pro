@@ -110,7 +110,7 @@ Function {
 
 Constraint {
 	{ Name CstUn; Case { 
-		{ Region SurProbe;  Value 1; }
+		{ Region SurProbe; Value 1; }
 		{ Region NodesOf[ VolProbeLayer, Not SurProbe ]; Value 0; }
 	}}
 }
@@ -119,7 +119,7 @@ Constraint {
 FunctionSpace {
 	{ Name H_Un; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef un; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef un; Function BF_H1Legendre; Order 1;
 				Support VolProbeLayer; }
 		}
 		Constraint {
@@ -137,6 +137,18 @@ Jacobian {
 		EndIf
 		{ Region All; Jacobian Vol; }// All that are unassigned
 	}}      
+}
+
+
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case { 
+		{ GeoElement Triangle2;    NumberOfPoints 4; } // degree 3
+		{ GeoElement Tetrahedron2; NumberOfPoints 5; } // degree 3
+	}}}}
+	{ Name I2; Case {{ Type Gauss; Case {
+		{ GeoElement Triangle2;    NumberOfPoints 6; } // degree 4
+		{ GeoElement Tetrahedron2; NumberOfPoints 16; } // degree 4
+	}}}}
 }
 
 

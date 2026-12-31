@@ -4,7 +4,7 @@
 
 // Notes for generating the Feynman image
 
-// parameters: iabc = 0, quarters = 2, order = 1
+// parameters: iabc = 0, quarters = 2
 // in .geo: comment out the scaled mesh and use "MeshSize{:} = 0.3*cm;"
 // After main.pro is loaded, select the Feynman problem type and the PostFields Post-processing
 // Press the run button
@@ -50,7 +50,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support VolAll; }
 		}
 		Constraint {
@@ -59,7 +59,7 @@ FunctionSpace {
 	}
 	{ Name HgradPhi; Type Form0; // magnetic scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order 2;
 				Support VolAll; }
 		}
 		Constraint {
@@ -76,9 +76,9 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -rho_f, {v} ]; 
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 		}
 	}  
 	{ Name FrmPhi; Type FemEquation;
@@ -88,9 +88,9 @@ Formulation {
 		}
 		Equation {
 			Integral { [ mu[] * Dof{d p}, {d p} ];
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -M[]*mu0, {d p} ]; // -Br
-			Jacobian J1; In VolCylinder; }
+			In VolCylinder; Jacobian J1; Integration I1; }
 		}
 	}
 }
@@ -124,7 +124,7 @@ PostProcessing {
 			}
 			{ Name Lc; Value {Integral { // needs iabc=0
 				[ coef* eps0* Cross[ tr[], Cross[-{d v}, mu0*M[]-mu[]*{d p}] ] ];
-				Jacobian J1; In VolAll;}}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

@@ -40,7 +40,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support #{VolAll,SurExt}; }
 		}
 		Constraint {
@@ -58,16 +58,16 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			In VolAll; Jacobian J1; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -Rho[], {v} ]; 
-			In VolSpheres; Jacobian J1; }
+			In VolSpheres; Jacobian J1; Integration I1; }
 			Integral { [ Dof{d un}, {d un} ]; // no actual DoFs here
-			In VolProbeLayer; Jacobian J1; }
+			In VolProbeLayer; Jacobian J1; Integration I1; }
 			
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 2 since dipole is leading harmonic)
 				Integral{ [ eps0 * 2 / re * Dof{v}, {v}]; 
-				In SurExt; Jacobian J1; }		
+				In SurExt; Jacobian J1; Integration I2; }		
 			EndIf
 		}
 	} 
@@ -95,23 +95,23 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[(E1ex[]+E2ex[])-(-{d v})] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSpheres};}}
+				In #{VolVacInt,VolSpheres}; Jacobian J1; Integration I2; }}
 			}
 			{ Name EexSqu; Value {Integral { // E^2 exact integral
 				[ coef* SquNorm[E1ex[]+E2ex[]] ];
-				Jacobian J1; In #{VolVacInt,VolSpheres};}}
+				In #{VolVacInt,VolSpheres}; Jacobian J1; Integration I1; }}
 			}
 			{ Name We; Value {Integral {
-				[ coef* eps[] / (2.0) * SquNorm[-{d v}] ];
-				Jacobian J1; In VolAll;}}
+				[ coef* eps[] / 2 * SquNorm[-{d v}] ];
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value {Integral {
 				[ coef/2 * Rho[] * {v} ]; // rho_f for linear dielectrics (Griffiths 5ed p.198)
-				Jacobian J1; In VolSpheres;}}
+				In VolSpheres; Jacobian J1; Integration I1; }}
 			}
 			{ Name F; Value {Integral {
 				[ coef* TM[-{d v}] * -{d un} ];
-				Jacobian J1; In VolProbeLayer;}}
+				In VolProbeLayer; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

@@ -136,6 +136,18 @@ Jacobian {
 }
 
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case { 
+		{ GeoElement Triangle2;    NumberOfPoints 4; } // degree 3
+		{ GeoElement Tetrahedron2; NumberOfPoints 5; } // degree 3
+	}}}}
+	{ Name I2; Case {{ Type Gauss; Case {
+		{ GeoElement Triangle2;    NumberOfPoints 6; } // degree 4
+		{ GeoElement Tetrahedron2; NumberOfPoints 16; } // degree 4
+	}}}}
+}
+
+
 If (prob == PROB_SPHERE_RHO_M)
 	Include "sphere_Rho_M.pro";
 ElseIf (prob == PROB_SPHERE_V_M)

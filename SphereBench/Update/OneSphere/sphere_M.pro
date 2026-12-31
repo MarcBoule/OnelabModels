@@ -59,7 +59,7 @@ Constraint {
 FunctionSpace {
 	{ Name HcurlA; Type Form1; // magnetic vector potential
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order; 
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2; 
 				Support #{VolAll,SurExt}; }
 		}
 		Constraint {
@@ -73,7 +73,7 @@ FunctionSpace {
 	// Scalar Lagrange multiplier "xi" in H1_0 to enforce Coulomb gauge constraint
 	{ Name H1_xi_Mag; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef xin; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef xin; Function BF_H1Legendre; Order 2;
 				Support VolCoul; }
 		}
 		Constraint {
@@ -82,7 +82,7 @@ FunctionSpace {
 	}
 	{ Name HgradPhi; Type Form0; // magnetic scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef pn; Function BF_H1Legendre; Order 2;
 				Support #{VolAll,SurExt}; }
 		}
 		Constraint {
@@ -99,14 +99,14 @@ Formulation {
 		}
 		Equation {
 			Integral { [ mu[] * Dof{d p}, {d p} ];
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -M[]*mu0, {d p} ]; // -Br
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 2 since dipole is leading harmonic)
 				Integral{ [ mu0 * 2 / (re) * Dof{p}, {p}];
-				Jacobian J1; In SurExt; }
+				In SurExt; Jacobian J1; Integration I2; }
 			EndIf
 		}
 	}
@@ -117,25 +117,25 @@ Formulation {
 		}
 		Equation {
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -M[]*mu0/mu[], {d a} ]; // -Br/mu (=-Hc)
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 1 for vect potential when dipole is leading harmonic)
 				Integral{ [ 1 / (mu0*re) * Dof{a}, {a}]; 
-				Jacobian J1; In SurExt; }
+				In SurExt; Jacobian J1; Integration I2; }
 
 				// Coulomb Gauge
 				Integral { [ Dof{a}, {d xi} ] ;
-				In VolCoul; Jacobian J1; }
+				In VolCoul; Jacobian J1; Integration I2; }
 				Integral { [ Dof{d xi}, {a} ] ;
-				In VolCoul; Jacobian J1; }
-				If (order > 1)
+				In VolCoul; Jacobian J1; Integration I2; }
+				// If (order > 1)
 					// Penalty factor for stabilization when higher order
 					Integral { [ -1E-6 * Dof{d xi}, {d xi} ] ; 
-					In VolCoul; Jacobian J1; }
-				EndIf
+					In VolCoul; Jacobian J1; Integration I1; }
+				// EndIf
 			EndIf
 		}
 	}
@@ -173,7 +173,7 @@ PostProcessing {
 		Quantity {
 			{ Name BexSqu; Value {Integral { // B^2 exact integral
 				[ coef* SquNorm[Bex[]] ];
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I1; }}
 			}
 
 			If (ScalarMagPotential)
@@ -189,24 +189,24 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Bex[]-(mu0*M[]-mu[]*{d p})] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I2; }}
 			}
 
 			{ Name Wb; Value {Integral {
 				[ coef/(2*mu[]) * SquNorm[mu0*M[]-mu[]*{d p}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef* mu0/(2*mu[]) * M[] * (mu0*M[]-mu[]*{d p}) ]; 
-				Jacobian J1; In VolSphere; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh; Value {Integral {
 				[ coef*mu[]/2 * SquNorm[-{d p}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh2; Value {Integral {
 				[ coef* -mu0/2 * M[] * (-{d p}) ]; 
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 
 			Else // (ScalarMagPotential == 0)
@@ -220,23 +220,23 @@ PostProcessing {
 
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[(Bex[]-{d a})] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I2; }}
 			}
 			{ Name Wb; Value {Integral {
 				[ coef/(2*mu[]) * SquNorm[{d a}] ];
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef* mu0/(2*mu[]) * M[] * {d a} ];
-				Jacobian J1; In VolSphere; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh; Value {Integral {
 				[ coef*mu[]/2 * SquNorm[({d a}-mu0*M[])/mu[] ] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wh2; Value {Integral {
 				[ coef* -mu0/2 * M[] * (({d a}-mu0*M[])/mu[]) ];
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 
 			EndIf   

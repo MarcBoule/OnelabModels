@@ -50,7 +50,7 @@ EndIf
 // Mesh parameters
 
 Mesh.HighOrderOptimize = 2; 
-Mesh.ElementOrder = order;  
+Mesh.ElementOrder = 2;  
 
 smin = s*0.06*cm;
 smax = s*0.9*cm;

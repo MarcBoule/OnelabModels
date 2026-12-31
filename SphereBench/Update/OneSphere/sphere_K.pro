@@ -49,7 +49,7 @@ Constraint {
 FunctionSpace {
 	{ Name HcurlA; Type Form1; // magnetic vector potential
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order; 
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2; 
 				Support #{VolAll,SurSphere,SurExt}; }
 		}
 		Constraint {
@@ -63,7 +63,7 @@ FunctionSpace {
 	// Scalar Lagrange multiplier "xi" in H1_0 to enforce Coulomb gauge constraint
 	{ Name H1_xi_Mag; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef xin; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef xin; Function BF_H1Legendre; Order 2;
 				Support VolCoul; }
 		}
 		Constraint {
@@ -81,25 +81,25 @@ Formulation {
 		}
 		Equation {
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			In VolAll; Jacobian J1; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -K[], {a} ]; // this works because when we add the weak equations for each region considered separately (VolSphere and VolExSphere), which are separated by SurSphere, we can consider SurSphere as a Neumann term for each side; when added, the two Neumann terms on SurSphere end up representing precisely the matching condition "n x (H1-H2) = K"
-			In SurSphere; Jacobian J1; }
+			In SurSphere; Jacobian J1; Integration I1; }
 
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 1 for vect potential when dipole is leading harmonic)
 				Integral{ [ 1 / (mu0*re) * Dof{a}, {a}]; 
-				In SurExt; Jacobian J1; }
+				In SurExt; Jacobian J1; Integration I2; }
 
 				// Coulomb Gauge
 				Integral { [ Dof{a}, {d xi} ] ;
-				In VolCoul; Jacobian J1; }
+				In VolCoul; Jacobian J1; Integration I2; }
 				Integral { [ Dof{d xi}, {a} ] ;
-				In VolCoul; Jacobian J1; }
-				If (order > 1)
+				In VolCoul; Jacobian J1; Integration I2; }
+				// If (order > 1)
 					// Penalty factor for stabilization when higher order
 					Integral { [ -1E-6 * Dof{d xi}, {d xi} ] ; 
-					In VolCoul; Jacobian J1; }
-				EndIf
+					In VolCoul; Jacobian J1; Integration I1; }
+				// EndIf
 			EndIf
 		}
 	}
@@ -127,20 +127,20 @@ PostProcessing {
 
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Bex[]-{d a}] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I2; }}
 			}
 			{ Name BexSqu; Value {Integral { // B^2 exact integral
 				[ coef* SquNorm[Bex[]] ];
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I1; }}
 			}
 
 			{ Name Wb; Value {Integral {
 				[ coef/(2*mu[]) * SquNorm[{d a}] ];
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef/2 * K[] * {a} ]; 
-				Jacobian J1; In SurSphere;}}
+				In SurSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

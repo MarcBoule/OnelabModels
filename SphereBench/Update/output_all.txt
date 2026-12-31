@@ -3,144 +3,144 @@ ONE SPHERE:
 *********************************************************************
 
 Prob=1, Quarters=1, Bound=1, s=1, Axis=1, epsR=3.1:
- RelL2e = 0.013796273 [1]
+ RelL2e = 0.013795883 [1]
  We  = 0.00011610049 [J] (analyt 0.00011595239, 1.28e+03 ppm)
  We2 = 0.00011610049 [J] (analyt 0.00011595239, 1.28e+03 ppm)
- Wd  = 7.4659858e-05 [J] (analyt 7.4807995e-05, -1.98e+03 ppm)
- Wd2 = 7.4659858e-05 [J] (analyt 7.4807995e-05, -1.98e+03 ppm)
+ Wd  = 7.4659857e-05 [J] (analyt 7.4807995e-05, -1.98e+03 ppm)
+ Wd2 = 7.4659857e-05 [J] (analyt 7.4807995e-05, -1.98e+03 ppm)
 Prob=1, Quarters=1, Bound=2, s=1, Axis=1, epsR=3.1:
- RelL2e = 0.0044455355 [1]
- We2 = 0.00011595333 [J] (analyt 0.00011595239, 8.09 ppm)
- Wd2 = 7.4807017e-05 [J] (analyt 7.4807995e-05, -13.1 ppm)
+ RelL2e = 0.004444162 [1]
+ We2 = 0.00011595333 [J] (analyt 0.00011595239, 8.1 ppm)
+ Wd2 = 7.4807016e-05 [J] (analyt 7.4807995e-05, -13.1 ppm)
 Prob=1, Quarters=1, Bound=3, s=1, Axis=1, epsR=3.1:
- RelL2e = 0.0044358374 [1]
+ RelL2e = 0.0044344607 [1]
  We  = 0.00011595079 [J] (analyt 0.00011595239, -13.8 ppm)
  We2 = 0.00011595079 [J] (analyt 0.00011595239, -13.8 ppm)
- Wd  = 7.4809559e-05 [J] (analyt 7.4807995e-05, 20.9 ppm)
- Wd2 = 7.4809559e-05 [J] (analyt 7.4807995e-05, 20.9 ppm)
+ Wd  = 7.4809557e-05 [J] (analyt 7.4807995e-05, 20.9 ppm)
+ Wd2 = 7.4809557e-05 [J] (analyt 7.4807995e-05, 20.9 ppm)
 Prob=1, Quarters=1, Bound=4, s=1, Axis=1, epsR=3.1:
- RelL2e = 0.0044344968 [1]
- We  = 0.00011595153 [J] (analyt 0.00011595239, -7.45 ppm)
- We2 = 0.00011595076 [J] (analyt 0.00011595239, -14.1 ppm)
- Wd  = 7.4810363e-05 [J] (analyt 7.4807995e-05, 31.6 ppm)
- Wd2 = 7.4809591e-05 [J] (analyt 7.4807995e-05, 21.3 ppm)
+ RelL2e = 0.0044330746 [1]
+ We  = 0.00011595087 [J] (analyt 0.00011595239, -13.1 ppm)
+ We2 = 0.00011595087 [J] (analyt 0.00011595239, -13.1 ppm)
+ Wd  = 7.4809478e-05 [J] (analyt 7.4807995e-05, 19.8 ppm)
+ Wd2 = 7.4809478e-05 [J] (analyt 7.4807995e-05, 19.8 ppm)
 
 Prob=2, Quarters=1, Bound=1, s=1, epsR=3.1:
- RelL2e = 0.014823832 [1]
- We  = 4.8461079e-08 [J] (analyt 5.3718125e-08, -9.79e+04 ppm)
- We2 = 4.8461079e-08 [J] (analyt 5.3718125e-08, -9.786e+04 ppm)
+ RelL2e = 0.014823715 [1]
+ We  = 4.8461081e-08 [J] (analyt 5.3718125e-08, -9.79e+04 ppm)
+ We2 = 4.8461081e-08 [J] (analyt 5.3718125e-08, -9.786e+04 ppm)
 Prob=2, Quarters=1, Bound=2, s=1, epsR=3.1:
- RelL2e = 0.0078391459 [1]
- We2 = 5.3824222e-08 [J] (analyt 5.3718125e-08, 1975 ppm)
+ RelL2e = 0.0078388888 [1]
+ We2 = 5.3824223e-08 [J] (analyt 5.3718125e-08, 1975 ppm)
 Prob=2, Quarters=1, Bound=3, s=1, epsR=3.1:
- RelL2e = 0.002936061 [1]
- We  = 5.3718944e-08 [J] (analyt 5.3718125e-08, 15.2 ppm)
- We2 = 5.3718944e-08 [J] (analyt 5.3718125e-08, 15.24 ppm)
+ RelL2e = 0.002935357 [1]
+ We  = 5.3718947e-08 [J] (analyt 5.3718125e-08, 15.3 ppm)
+ We2 = 5.3718947e-08 [J] (analyt 5.3718125e-08, 15.3 ppm)
 Prob=2, Quarters=1, Bound=4, s=1, epsR=3.1:
- RelL2e = 0.0028625973 [1]
- We  = 5.3718405e-08 [J] (analyt 5.3718125e-08, 5.21 ppm)
- We2 = 5.3716394e-08 [J] (analyt 5.3718125e-08, -32.23 ppm)
+ RelL2e = 0.0028616105 [1]
+ We  = 5.371676e-08 [J] (analyt 5.3718125e-08, -25.4 ppm)
+ We2 = 5.371676e-08 [J] (analyt 5.3718125e-08, -25.42 ppm)
 
 Prob=3, Quarters=1, Bound=1, s=1:
- RelL2e = 0.11544191 [1]
- We  = 6.2102302e-09 [J] (analyt 5.5632503e-09, 1.16e+05 ppm)
- We2 = 6.2102302e-09 [J] (analyt 5.5632503e-09, 1.163e+05 ppm)
+ RelL2e = 0.11544203 [1]
+ We  = 6.21023e-09 [J] (analyt 5.5632503e-09, 1.16e+05 ppm)
+ We2 = 6.2102305e-09 [J] (analyt 5.5632503e-09, 1.163e+05 ppm)
 Prob=3, Quarters=1, Bound=2, s=1:
- RelL2e = 0.0079993574 [1]
- We2 = 5.5515798e-09 [J] (analyt 5.5632503e-09, -2098 ppm)
+ RelL2e = 0.0079991002 [1]
+ We2 = 5.5515801e-09 [J] (analyt 5.5632503e-09, -2098 ppm)
 Prob=3, Quarters=1, Bound=3, s=1:
- RelL2e = 0.0029765849 [1]
- We  = 5.5631576e-09 [J] (analyt 5.5632503e-09, -16.7 ppm)
- We2 = 5.5631576e-09 [J] (analyt 5.5632503e-09, -16.67 ppm)
+ RelL2e = 0.0029758714 [1]
+ We  = 5.5631572e-09 [J] (analyt 5.5632503e-09, -16.7 ppm)
+ We2 = 5.5631577e-09 [J] (analyt 5.5632503e-09, -16.64 ppm)
 Prob=3, Quarters=1, Bound=4, s=1:
- RelL2e = 0.0029021651 [1]
- We  = 5.5636604e-09 [J] (analyt 5.5632503e-09, 73.7 ppm)
- We2 = 5.5634387e-09 [J] (analyt 5.5632503e-09, 33.87 ppm)
+ RelL2e = 0.0029011227 [1]
+ We  = 5.5633984e-09 [J] (analyt 5.5632503e-09, 26.6 ppm)
+ We2 = 5.5633989e-09 [J] (analyt 5.5632503e-09, 26.71 ppm)
 
 Prob=4, Quarters=1, Bound=1, s=1, ImposeV=0:
- RelL2e = 0.015116735 [1]
- We  = 4.9836725e-09 [J] (analyt 5.5632503e-09, -1.04e+05 ppm)
- We2 = 4.9836725e-09 [J] (analyt 5.5632503e-09, -1.04e+05 ppm)
+ RelL2e = 0.015116618 [1]
+ We  = 4.9836727e-09 [J] (analyt 5.5632503e-09, -1.04e+05 ppm)
+ We2 = 4.9836727e-09 [J] (analyt 5.5632503e-09, -1.04e+05 ppm)
 Prob=4, Quarters=1, Bound=2, s=1, ImposeV=0:
- RelL2e = 0.0079843063 [1]
- We2 = 5.5749453e-09 [J] (analyt 5.5632503e-09, 2.1e+03 ppm)
+ RelL2e = 0.0079840472 [1]
+ We2 = 5.5749455e-09 [J] (analyt 5.5632503e-09, 2.1e+03 ppm)
 Prob=4, Quarters=1, Bound=3, s=1, ImposeV=0:
- RelL2e = 0.0029766263 [1]
- We  = 5.563343e-09 [J] (analyt 5.5632503e-09, 16.7 ppm)
- We2 = 5.563343e-09 [J] (analyt 5.5632503e-09, 16.7 ppm)
+ RelL2e = 0.0029759128 [1]
+ We  = 5.5633433e-09 [J] (analyt 5.5632503e-09, 16.7 ppm)
+ We2 = 5.5633433e-09 [J] (analyt 5.5632503e-09, 16.7 ppm)
 Prob=4, Quarters=1, Bound=4, s=1, ImposeV=0:
- RelL2e = 0.0029020409 [1]
- We  = 5.5632836e-09 [J] (analyt 5.5632503e-09, 5.99 ppm)
- We2 = 5.5630619e-09 [J] (analyt 5.5632503e-09, -33.9 ppm)
+ RelL2e = 0.0029010386 [1]
+ We  = 5.5631022e-09 [J] (analyt 5.5632503e-09, -26.6 ppm)
+ We2 = 5.5631022e-09 [J] (analyt 5.5632503e-09, -26.6 ppm)
 
 Prob=5, Quarters=1, Bound=1, s=1:
- RelL2e = 0.014998095 [1]
- We  = 4.9836866e-09 [J] (analyt 5.5632503e-09, -1.04e+05 ppm)
- We2 = 4.9836866e-09 [J] (analyt 5.5632503e-09, -1.042e+05 ppm)
+ RelL2e = 0.014997976 [1]
+ We  = 4.9836869e-09 [J] (analyt 5.5632503e-09, -1.04e+05 ppm)
+ We2 = 4.9836869e-09 [J] (analyt 5.5632503e-09, -1.042e+05 ppm)
 Prob=5, Quarters=1, Bound=2, s=1:
- RelL2e = 0.0079319486 [1]
- We2 = 5.5749478e-09 [J] (analyt 5.5632503e-09, 2103 ppm)
+ RelL2e = 0.0079316901 [1]
+ We2 = 5.5749481e-09 [J] (analyt 5.5632503e-09, 2103 ppm)
 Prob=5, Quarters=1, Bound=3, s=1:
- RelL2e = 0.0029748466 [1]
- We  = 5.5633415e-09 [J] (analyt 5.5632503e-09, 16.4 ppm)
- We2 = 5.5633415e-09 [J] (analyt 5.5632503e-09, 16.39 ppm)
+ RelL2e = 0.0029741356 [1]
+ We  = 5.5633419e-09 [J] (analyt 5.5632503e-09, 16.5 ppm)
+ We2 = 5.5633419e-09 [J] (analyt 5.5632503e-09, 16.47 ppm)
 Prob=5, Quarters=1, Bound=4, s=1:
- RelL2e = 0.0029004621 [1]
- We  = 5.5632821e-09 [J] (analyt 5.5632503e-09, 5.71 ppm)
- We2 = 5.5630603e-09 [J] (analyt 5.5632503e-09, -34.14 ppm)
+ RelL2e = 0.0028994652 [1]
+ We  = 5.5631007e-09 [J] (analyt 5.5632503e-09, -26.9 ppm)
+ We2 = 5.5631007e-09 [J] (analyt 5.5632503e-09, -26.88 ppm)
 
 Prob=6, Quarters=1, Bound=1, s=1, Axis=3, muR=1.6, ScalMagPot=1:
- RelL2e = 0.0098021718 [1]
- Wb  = 0.093438683 [J] (analyt 0.093578471, -1.49e+03 ppm)
- Wb2 = 0.093438683 [J] (analyt 0.093578471, -1.49e+03 ppm)
- Wh  = 0.07500253 [J] (analyt 0.074862777, 1.87e+03 ppm)
- Wh2 = 0.07500253 [J] (analyt 0.074862777, 1.87e+03 ppm)
+ RelL2e = 0.0098018805 [1]
+ Wb  = 0.093438681 [J] (analyt 0.093578471, -1.49e+03 ppm)
+ Wb2 = 0.093438681 [J] (analyt 0.093578471, -1.49e+03 ppm)
+ Wh  = 0.075002532 [J] (analyt 0.074862777, 1.87e+03 ppm)
+ Wh2 = 0.075002532 [J] (analyt 0.074862777, 1.87e+03 ppm)
 Prob=6, Quarters=1, Bound=2, s=1, Axis=3, muR=1.6, ScalMagPot=1:
- RelL2e = 0.0030808459 [1]
- Wb2 = 0.093576768 [J] (analyt 0.093578471, -18.2 ppm)
- Wh2 = 0.074864445 [J] (analyt 0.074862777, 22.3 ppm)
+ RelL2e = 0.0030798468 [1]
+ Wb2 = 0.093576767 [J] (analyt 0.093578471, -18.2 ppm)
+ Wh2 = 0.074864446 [J] (analyt 0.074862777, 22.3 ppm)
 Prob=6, Quarters=1, Bound=3, s=1, Axis=3, muR=1.6, ScalMagPot=1:
- RelL2e = 0.003071749 [1]
- Wb  = 0.09357997 [J] (analyt 0.093578471, 16 ppm)
- Wb2 = 0.09357997 [J] (analyt 0.093578471, 16 ppm)
- Wh  = 0.074861243 [J] (analyt 0.074862777, -20.5 ppm)
- Wh2 = 0.074861243 [J] (analyt 0.074862777, -20.5 ppm)
+ RelL2e = 0.0030707465 [1]
+ Wb  = 0.093579969 [J] (analyt 0.093578471, 16 ppm)
+ Wb2 = 0.093579969 [J] (analyt 0.093578471, 16 ppm)
+ Wh  = 0.074861244 [J] (analyt 0.074862777, -20.5 ppm)
+ Wh2 = 0.074861244 [J] (analyt 0.074862777, -20.5 ppm)
 Prob=6, Quarters=1, Bound=4, s=1, Axis=3, muR=1.6, ScalMagPot=1:
- RelL2e = 0.0030701625 [1]
- Wb  = 0.093580602 [J] (analyt 0.093578471, 22.8 ppm)
- Wb2 = 0.093579883 [J] (analyt 0.093578471, 15.1 ppm)
- Wh  = 0.074862049 [J] (analyt 0.074862777, -9.73 ppm)
- Wh2 = 0.07486133 [J] (analyt 0.074862777, -19.3 ppm)
+ RelL2e = 0.0030691271 [1]
+ Wb  = 0.093579776 [J] (analyt 0.093578471, 13.9 ppm)
+ Wb2 = 0.093579776 [J] (analyt 0.093578471, 13.9 ppm)
+ Wh  = 0.074861437 [J] (analyt 0.074862777, -17.9 ppm)
+ Wh2 = 0.074861437 [J] (analyt 0.074862777, -17.9 ppm)
 
 Prob=7, Quarters=1, Bound=1, s=1, Axis=3:
- RelL2e = 0.0080424835 [1]
- Wb  = 6.4116997e-24 [J] (analyt 6.4168095e-24, -796 ppm)
- Wb2 = 6.4116997e-24 [J] (analyt 6.4168095e-24, -796 ppm)
+ RelL2e = 0.0080422212 [1]
+ Wb  = 6.4116995e-24 [J] (analyt 6.4168095e-24, -796 ppm)
+ Wb2 = 6.4116995e-24 [J] (analyt 6.4168095e-24, -796 ppm)
 Prob=7, Quarters=1, Bound=2, s=1, Axis=3:
- RelL2e = 0.0021517873 [1]
- Wb2 = 6.4169299e-24 [J] (analyt 6.4168095e-24, 18.8 ppm)
+ RelL2e = 0.0021507728 [1]
+ Wb2 = 6.4169297e-24 [J] (analyt 6.4168095e-24, 18.7 ppm)
 Prob=7, Quarters=1, Bound=3, s=1, Axis=3:
- RelL2e = 0.0021293116 [1]
- Wb  = 6.4167879e-24 [J] (analyt 6.4168095e-24, -3.36 ppm)
- Wb2 = 6.4167879e-24 [J] (analyt 6.4168095e-24, -3.36 ppm)
+ RelL2e = 0.0021282862 [1]
+ Wb  = 6.4167878e-24 [J] (analyt 6.4168095e-24, -3.38 ppm)
+ Wb2 = 6.4167878e-24 [J] (analyt 6.4168095e-24, -3.38 ppm)
 Prob=7, Quarters=1, Bound=4, s=1, Axis=3:
- RelL2e = 0.0021277629 [1]
- Wb  = 6.4167766e-24 [J] (analyt 6.4168095e-24, -5.12 ppm)
- Wb2 = 6.4167766e-24 [J] (analyt 6.4168095e-24, -5.12 ppm)
+ RelL2e = 0.0021267354 [1]
+ Wb  = 6.4167765e-24 [J] (analyt 6.4168095e-24, -5.13 ppm)
+ Wb2 = 6.4167765e-24 [J] (analyt 6.4168095e-24, -5.13 ppm)
 
 Prob=8, Quarters=1, Bound=1, s=1, Axis=3:
- RelL2e = 0.0095482286 [1]
- Wb  = 1.3739822e-24 [J] (analyt 1.3755446e-24, -1.14e+03 ppm)
- Wb2 = 1.3739822e-24 [J] (analyt 1.3755446e-24, -1.14e+03 ppm)
+ RelL2e = 0.0095479195 [1]
+ Wb  = 1.3739821e-24 [J] (analyt 1.3755446e-24, -1.14e+03 ppm)
+ Wb2 = 1.3739821e-24 [J] (analyt 1.3755446e-24, -1.14e+03 ppm)
 Prob=8, Quarters=1, Bound=2, s=1, Axis=3:
- RelL2e = 0.002292197 [1]
- Wb2 = 1.3755839e-24 [J] (analyt 1.3755446e-24, 28.5 ppm)
+ RelL2e = 0.0022908617 [1]
+ Wb2 = 1.3755838e-24 [J] (analyt 1.3755446e-24, 28.5 ppm)
 Prob=8, Quarters=1, Bound=3, s=1, Axis=3:
- RelL2e = 0.0022619667 [1]
- Wb  = 1.3755404e-24 [J] (analyt 1.3755446e-24, -3.08 ppm)
- Wb2 = 1.3755404e-24 [J] (analyt 1.3755446e-24, -3.08 ppm)
+ RelL2e = 0.0022606133 [1]
+ Wb  = 1.3755403e-24 [J] (analyt 1.3755446e-24, -3.1 ppm)
+ Wb2 = 1.3755403e-24 [J] (analyt 1.3755446e-24, -3.1 ppm)
 Prob=8, Quarters=1, Bound=4, s=1, Axis=3:
- RelL2e = 0.0022598805 [1]
+ RelL2e = 0.0022585241 [1]
  Wb  = 1.3755369e-24 [J] (analyt 1.3755446e-24, -5.6 ppm)
  Wb2 = 1.3755369e-24 [J] (analyt 1.3755446e-24, -5.6 ppm)
 
@@ -155,144 +155,144 @@ Prob=1, Quarters=1, Bound=1, s=1:
  We3 = 1.6885849e-08 [J] (analyt 1.7083301e-08, -1.16e+04 ppm)
  Fz = -3.6268016e-07 [N] (analyt -3.5361901e-07, 2.56e+04 ppm)
 Prob=1, Quarters=1, Bound=2, s=1:
- We2 = 1.7083198e-08 [J] (analyt 1.7083301e-08, -6.01 ppm)
+ We2 = 1.7083198e-08 [J] (analyt 1.7083301e-08, -6.04 ppm)
  We3 = 1.7082912e-08 [J] (analyt 1.7083301e-08, -22.8 ppm)
  Fz = -3.5369182e-07 [N] (analyt -3.5361901e-07, 206 ppm)
 Prob=1, Quarters=1, Bound=3, s=1:
- We  = 1.7083487e-08 [J] (analyt 1.7083301e-08, 10.9 ppm)
- We2 = 1.7083487e-08 [J] (analyt 1.7083301e-08, 10.9 ppm)
- We3 = 1.7083487e-08 [J] (analyt 1.7083301e-08, 10.9 ppm)
- Fz = -3.5361861e-07 [N] (analyt -3.5361901e-07, -1.14 ppm)
+ We  = 1.7083486e-08 [J] (analyt 1.7083301e-08, 10.9 ppm)
+ We2 = 1.7083486e-08 [J] (analyt 1.7083301e-08, 10.9 ppm)
+ We3 = 1.7083486e-08 [J] (analyt 1.7083301e-08, 10.9 ppm)
+ Fz = -3.5361861e-07 [N] (analyt -3.5361901e-07, -1.12 ppm)
 Prob=1, Quarters=1, Bound=4, s=1:
- We  = 1.7084775e-08 [J] (analyt 1.7083301e-08, 86.3 ppm)
- We2 = 1.7083774e-08 [J] (analyt 1.7083301e-08, 27.7 ppm)
- We3 = 1.7083774e-08 [J] (analyt 1.7083301e-08, 27.7 ppm)
- Fz = -3.5360826e-07 [N] (analyt -3.5361901e-07, -30.4 ppm)
+ We  = 1.7083634e-08 [J] (analyt 1.7083301e-08, 19.5 ppm)
+ We2 = 1.7083634e-08 [J] (analyt 1.7083301e-08, 19.5 ppm)
+ We3 = 1.7083634e-08 [J] (analyt 1.7083301e-08, 19.5 ppm)
+ Fz = -3.5361482e-07 [N] (analyt -3.5361901e-07, -11.8 ppm)
 
 Prob=2, Quarters=1, Bound=1, s=1:
- RelL2e = 0.029994776 [1]
- We  = 8.8383281e-08 [J] (analyt 8.7468301e-08, 1.05e+04 ppm)
- We2 = 8.8383281e-08 [J] (analyt 8.7468301e-08, 1.05e+04 ppm)
- Fz = -1.1838984e-06 [N] (analyt -1.1213885e-06, 5.57e+04 ppm)
+ RelL2e = 0.02999477 [1]
+ We  = 8.8383283e-08 [J] (analyt 8.7468301e-08, 1.05e+04 ppm)
+ We2 = 8.8383283e-08 [J] (analyt 8.7468301e-08, 1.05e+04 ppm)
+ Fz = -1.1838985e-06 [N] (analyt -1.1213885e-06, 5.57e+04 ppm)
 Prob=2, Quarters=1, Bound=2, s=1:
- RelL2e = 0.0026598225 [1]
- We2 = 8.7468888e-08 [J] (analyt 8.7468301e-08, 6.71 ppm)
+ RelL2e = 0.0026591318 [1]
+ We2 = 8.746889e-08 [J] (analyt 8.7468301e-08, 6.74 ppm)
  Fz = -1.121724e-06 [N] (analyt -1.1213885e-06, 299 ppm)
 Prob=2, Quarters=1, Bound=3, s=1:
- RelL2e = 0.0026519176 [1]
- We  = 8.7467531e-08 [J] (analyt 8.7468301e-08, -8.8 ppm)
- We2 = 8.7467531e-08 [J] (analyt 8.7468301e-08, -8.8 ppm)
- Fz = -1.1213529e-06 [N] (analyt -1.1213885e-06, -31.8 ppm)
+ RelL2e = 0.0026512247 [1]
+ We  = 8.7467533e-08 [J] (analyt 8.7468301e-08, -8.78 ppm)
+ We2 = 8.7467533e-08 [J] (analyt 8.7468301e-08, -8.78 ppm)
+ Fz = -1.1213529e-06 [N] (analyt -1.1213885e-06, -31.7 ppm)
 Prob=2, Quarters=1, Bound=4, s=1:
- RelL2e = 0.0026517198 [1]
- We  = 8.7470794e-08 [J] (analyt 8.7468301e-08, 28.5 ppm)
- We2 = 8.7466232e-08 [J] (analyt 8.7468301e-08, -23.7 ppm)
- Fz = -1.1212813e-06 [N] (analyt -1.1213885e-06, -95.6 ppm)
+ RelL2e = 0.0026507321 [1]
+ We  = 8.7466874e-08 [J] (analyt 8.7468301e-08, -16.3 ppm)
+ We2 = 8.7466874e-08 [J] (analyt 8.7468301e-08, -16.3 ppm)
+ Fz = -1.1213252e-06 [N] (analyt -1.1213885e-06, -56.5 ppm)
 
 Prob=3, Quarters=1, Bound=1, s=1, u1=[0,0,1], u2=[0,0,1]:
- RelL2e = 0.013055784 [1]
- Wb  = 0.37192657 [J] (analyt 0.37265027, -1.94e+03 ppm)
- Wb2 = 0.37192657 [J] (analyt 0.37265027, -1.94e+03 ppm)
+ RelL2e = 0.013055595 [1]
+ Wb  = 0.37192656 [J] (analyt 0.37265027, -1.94e+03 ppm)
+ Wb2 = 0.37192656 [J] (analyt 0.37265027, -1.94e+03 ppm)
  Wh  = 0.16708532 [J] (analyt 0.16636173, 4.35e+03 ppm)
  Wh2 = 0.16708532 [J] (analyt 0.16636173, 4.35e+03 ppm)
- Fx = 0.67513625 [N] (analyt 0, inf ppm)
+ Fx = 0.67513657 [N] (analyt 0, inf ppm)
  Fz = -1.3323946 [N] (analyt -1.3308938, 1.13e+03 ppm)
- Ty = 0.023406935 [N] (analyt 0, inf ppm)
+ Ty = 0.023406939 [N] (analyt 0, inf ppm)
 Prob=3, Quarters=1, Bound=2, s=1, u1=[0,0,1], u2=[0,0,1]:
- RelL2e = 0.0029213534 [1]
- Wb2 = 0.37265168 [J] (analyt 0.37265027, 3.8 ppm)
- Wh2 = 0.1663602 [J] (analyt 0.16636173, -9.19 ppm)
- Fx = 0.69103473 [N] (analyt 0, inf ppm)
+ RelL2e = 0.0029203919 [1]
+ Wb2 = 0.37265168 [J] (analyt 0.37265027, 3.78 ppm)
+ Wh2 = 0.1663602 [J] (analyt 0.16636173, -9.16 ppm)
+ Fx = 0.69103505 [N] (analyt 0, inf ppm)
  Fz = -1.3311746 [N] (analyt -1.3308938, 211 ppm)
- Ty = 0.023686403 [N] (analyt 0, inf ppm)
+ Ty = 0.023686407 [N] (analyt 0, inf ppm)
 Prob=3, Quarters=1, Bound=3, s=1, u1=[0,0,1], u2=[0,0,1]:
- RelL2e = 0.0029203525 [1]
- Wb  = 0.37265384 [J] (analyt 0.37265027, 9.57 ppm)
- Wb2 = 0.37265384 [J] (analyt 0.37265027, 9.57 ppm)
+ RelL2e = 0.0029193907 [1]
+ Wb  = 0.37265383 [J] (analyt 0.37265027, 9.56 ppm)
+ Wb2 = 0.37265383 [J] (analyt 0.37265027, 9.56 ppm)
  Wh  = 0.16635805 [J] (analyt 0.16636173, -22.1 ppm)
  Wh2 = 0.16635805 [J] (analyt 0.16636173, -22.1 ppm)
- Fx = 0.69111351 [N] (analyt 0, inf ppm)
+ Fx = 0.69111383 [N] (analyt 0, inf ppm)
  Fz = -1.3306984 [N] (analyt -1.3308938, -147 ppm)
- Ty = 0.023684238 [N] (analyt 0, inf ppm)
+ Ty = 0.023684242 [N] (analyt 0, inf ppm)
 Prob=3, Quarters=1, Bound=4, s=1, u1=[0,0,1], u2=[0,0,1]:
- RelL2e = 0.0029196133 [1]
- Wb  = 0.3726581 [J] (analyt 0.37265027, 21 ppm)
- Wb2 = 0.3726545 [J] (analyt 0.37265027, 11.4 ppm)
- Wh  = 0.16636098 [J] (analyt 0.16636173, -4.52 ppm)
- Wh2 = 0.16635738 [J] (analyt 0.16636173, -26.1 ppm)
- Fx = 0.69116819 [N] (analyt 0, inf ppm)
- Fz = -1.3308476 [N] (analyt -1.3308938, -34.7 ppm)
- Ty = 0.023686299 [N] (analyt 0, inf ppm)
-
+ RelL2e = 0.0029186034 [1]
+ Wb  = 0.37265399 [J] (analyt 0.37265027, 10 ppm)
+ Wb2 = 0.37265399 [J] (analyt 0.37265027, 10 ppm)
+ Wh  = 0.16635789 [J] (analyt 0.16636173, -23.1 ppm)
+ Wh2 = 0.16635789 [J] (analyt 0.16636173, -23.1 ppm)
+ Fx = 0.69115737 [N] (analyt 0, inf ppm)
+ Fz = -1.3308488 [N] (analyt -1.3308938, -33.8 ppm)
+ Ty = 0.023686109 [N] (analyt 0, inf ppm)
+//
 Prob=3, Quarters=2, Bound=1, s=1, u1=[1,0,0], u2=[1,0,0]:
- RelL2e = 0.013445448 [1]
+ RelL2e = 0.013445231 [1]
  Wb  = 0.35196572 [J] (analyt 0.35268686, -2.04e+03 ppm)
  Wb2 = 0.35196572 [J] (analyt 0.35268686, -2.04e+03 ppm)
  Wh  = 0.18704616 [J] (analyt 0.18632513, 3.87e+03 ppm)
  Wh2 = 0.18704616 [J] (analyt 0.18632513, 3.87e+03 ppm)
- Fx = 3.1615621e-06 [N] (analyt 0, inf ppm)
- Fz = 0.66435385 [N] (analyt 0.66544691, -1.64e+03 ppm)
- Ty = 5.3300107e-08 [N] (analyt 0, inf ppm)
+ Fx = 3.1663006e-06 [N] (analyt 0, inf ppm)
+ Fz = 0.66435376 [N] (analyt 0.66544691, -1.64e+03 ppm)
+ Ty = 5.338256e-08 [N] (analyt 0, inf ppm)
 Prob=3, Quarters=2, Bound=2, s=1, u1=[1,0,0], u2=[1,0,0]:
- RelL2e = 0.0031250849 [1]
- Wb2 = 0.35268907 [J] (analyt 0.35268686, 6.26 ppm)
- Wh2 = 0.18632281 [J] (analyt 0.18632513, -12.5 ppm)
- Fx = 3.1616105e-06 [N] (analyt 0, inf ppm)
- Fz = 0.66524114 [N] (analyt 0.66544691, -309 ppm)
- Ty = 5.3296496e-08 [N] (analyt 0, inf ppm)
+ RelL2e = 0.003124009 [1]
+ Wb2 = 0.35268906 [J] (analyt 0.35268686, 6.24 ppm)
+ Wh2 = 0.18632282 [J] (analyt 0.18632513, -12.4 ppm)
+ Fx = 3.1663432e-06 [N] (analyt 0, inf ppm)
+ Fz = 0.66524105 [N] (analyt 0.66544691, -309 ppm)
+ Ty = 5.3378175e-08 [N] (analyt 0, inf ppm)
 Prob=3, Quarters=2, Bound=3, s=1, u1=[1,0,0], u2=[1,0,0]:
- RelL2e = 0.0031242773 [1]
- Wb  = 0.35269056 [J] (analyt 0.35268686, 10.5 ppm)
- Wb2 = 0.35269056 [J] (analyt 0.35268686, 10.5 ppm)
+ RelL2e = 0.0031232011 [1]
+ Wb  = 0.35269055 [J] (analyt 0.35268686, 10.5 ppm)
+ Wb2 = 0.35269055 [J] (analyt 0.35268686, 10.5 ppm)
  Wh  = 0.18632133 [J] (analyt 0.18632513, -20.4 ppm)
  Wh2 = 0.18632133 [J] (analyt 0.18632513, -20.4 ppm)
- Fx = 3.1594414e-06 [N] (analyt 0, inf ppm)
- Fz = 0.66556388 [N] (analyt 0.66544691, 176 ppm)
- Ty = 5.3207708e-08 [N] (analyt 0, inf ppm)
+ Fx = 3.1641392e-06 [N] (analyt 0, inf ppm)
+ Fz = 0.66556379 [N] (analyt 0.66544691, 176 ppm)
+ Ty = 5.3288933e-08 [N] (analyt 0, inf ppm)
 Prob=3, Quarters=2, Bound=4, s=1, u1=[1,0,0], u2=[1,0,0]:
- RelL2e = 0.0031238581 [1]
- Wb  = 0.35269548 [J] (analyt 0.35268686, 24.4 ppm)
- Wb2 = 0.35269148 [J] (analyt 0.35268686, 13.1 ppm)
- Wh  = 0.1863244 [J] (analyt 0.18632513, -3.95 ppm)
- Wh2 = 0.1863204 [J] (analyt 0.18632513, -25.4 ppm)
- Fx = 3.1701124e-06 [N] (analyt 0, inf ppm)
- Fz = 0.66547216 [N] (analyt 0.66544691, 38 ppm)
- Ty = 6.9122366e-08 [N] (analyt 0, inf ppm)
-
+ RelL2e = 0.0031227213 [1]
+ Wb  = 0.3526909 [J] (analyt 0.35268686, 11.5 ppm)
+ Wb2 = 0.3526909 [J] (analyt 0.35268686, 11.5 ppm)
+ Wh  = 0.18632098 [J] (analyt 0.18632513, -22.3 ppm)
+ Wh2 = 0.18632098 [J] (analyt 0.18632513, -22.3 ppm)
+ Fx = 3.1697325e-06 [N] (analyt 0, inf ppm)
+ Fz = 0.66547211 [N] (analyt 0.66544691, 37.9 ppm)
+ Ty = 5.8079232e-08 [N] (analyt 0, inf ppm)
+//
 Prob=3, Quarters=2, Bound=1, s=1, u1=[0,0,1], u2=[1,0,0]:
- RelL2e = 0.0097201241 [1]
+ RelL2e = 0.0097198087 [1]
  Wb  = 0.35895786 [J] (analyt 0.35934133, -1.07e+03 ppm)
  Wb2 = 0.35895786 [J] (analyt 0.35934133, -1.07e+03 ppm)
- Wh  = 0.18005402 [J] (analyt 0.17967066, 2.13e+03 ppm)
- Wh2 = 0.18005402 [J] (analyt 0.17967066, 2.13e+03 ppm)
- Fx = 0.66620797 [N] (analyt 0.66544691, 1.14e+03 ppm)
- Fz = -0.0025018195 [N] (analyt 0, -inf ppm)
- Ty = 0.0029949263 [N] (analyt 0.0033272345, -9.988e+04 ppm)
+ Wh  = 0.18005403 [J] (analyt 0.17967066, 2.13e+03 ppm)
+ Wh2 = 0.18005403 [J] (analyt 0.17967066, 2.13e+03 ppm)
+ Fx = 0.66620789 [N] (analyt 0.66544691, 1.14e+03 ppm)
+ Fz = -0.0025018708 [N] (analyt 0, -inf ppm)
+ Ty = 0.0029949251 [N] (analyt 0.0033272345, -9.988e+04 ppm)
 Prob=3, Quarters=2, Bound=2, s=1, u1=[0,0,1], u2=[1,0,0]:
- RelL2e = 0.003084047 [1]
- Wb2 = 0.35933987 [J] (analyt 0.35934133, -4.06 ppm)
- Wh2 = 0.17967201 [J] (analyt 0.17967066, 7.49 ppm)
- Fx = 0.66557289 [N] (analyt 0.66544691, 189 ppm)
- Fz = -0.00044139582 [N] (analyt 0, -inf ppm)
- Ty = 0.003331658 [N] (analyt 0.0033272345, 1329 ppm)
+ RelL2e = 0.0030829836 [1]
+ Wb2 = 0.35933986 [J] (analyt 0.35934133, -4.08 ppm)
+ Wh2 = 0.17967202 [J] (analyt 0.17967066, 7.53 ppm)
+ Fx = 0.66557281 [N] (analyt 0.66544691, 189 ppm)
+ Fz = -0.00044144721 [N] (analyt 0, -inf ppm)
+ Ty = 0.0033316568 [N] (analyt 0.0033272345, 1329 ppm)
 Prob=3, Quarters=2, Bound=3, s=1, u1=[0,0,1], u2=[1,0,0]:
- RelL2e = 0.003078574 [1]
+ RelL2e = 0.0030775084 [1]
  Wb  = 0.35934518 [J] (analyt 0.35934133, 10.7 ppm)
  Wb2 = 0.35934518 [J] (analyt 0.35934133, 10.7 ppm)
- Wh  = 0.1796667 [J] (analyt 0.17967066, -22.1 ppm)
- Wh2 = 0.1796667 [J] (analyt 0.17967066, -22.1 ppm)
- Fx = 0.66544978 [N] (analyt 0.66544691, 4.32 ppm)
- Fz = 0.0001974675 [N] (analyt 0, inf ppm)
- Ty = 0.0033272508 [N] (analyt 0.0033272345, 4.889 ppm)
+ Wh  = 0.17966671 [J] (analyt 0.17967066, -22 ppm)
+ Wh2 = 0.17966671 [J] (analyt 0.17967066, -22 ppm)
+ Fx = 0.6654497 [N] (analyt 0.66544691, 4.2 ppm)
+ Fz = 0.00019741641 [N] (analyt 0, inf ppm)
+ Ty = 0.0033272496 [N] (analyt 0.0033272345, 4.525 ppm)
 Prob=3, Quarters=2, Bound=4, s=1, u1=[0,0,1], u2=[1,0,0]:
- RelL2e = 0.0030777971 [1]
- Wb  = 0.35934738 [J] (analyt 0.35934133, 16.8 ppm)
- Wb2 = 0.35934536 [J] (analyt 0.35934133, 11.2 ppm)
- Wh  = 0.17966853 [J] (analyt 0.17967066, -11.9 ppm)
- Wh2 = 0.17966652 [J] (analyt 0.17967066, -23.1 ppm)
- Fx = 0.66545108 [N] (analyt 0.66544691, 6.26 ppm)
- Fz = 4.4155625e-05 [N] (analyt 0, inf ppm)
- Ty = 0.0033278244 [N] (analyt 0.0033272345, 177.3 ppm)
+ RelL2e = 0.0030767009 [1]
+ Wb  = 0.35934506 [J] (analyt 0.35934133, 10.4 ppm)
+ Wb2 = 0.35934506 [J] (analyt 0.35934133, 10.4 ppm)
+ Wh  = 0.17966682 [J] (analyt 0.17967066, -21.4 ppm)
+ Wh2 = 0.17966682 [J] (analyt 0.17967066, -21.4 ppm)
+ Fx = 0.66545245 [N] (analyt 0.66544691, 8.32 ppm)
+ Fz = 4.1556079e-05 [N] (analyt 0, inf ppm)
+ Ty = 0.003327586 [N] (analyt 0.0033272345, 105.6 ppm)
 
 
 *********************************************************************
@@ -300,138 +300,138 @@ ONE SPHERE - MOMENTUM
 *********************************************************************
 
 Prob=1, Quarters=1, Axis=2, IABC=1, epsR=1, muR=1.6, Phi=0:
- RelL2e = 0.0030398594 [1]
- We  = 6.0555785e-08 [J] (analyt 6.0554978e-08, 13.3 ppm)
- We2 = 6.0555785e-08 [J] (analyt 6.0554978e-08, 13.3 ppm)
- Wb  = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wb2 = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wh  = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
- Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
+ RelL2e = 0.0030379662 [1]
+ We  = 6.0555789e-08 [J] (analyt 6.0554978e-08, 13.4 ppm)
+ We2 = 6.0555789e-08 [J] (analyt 6.0554978e-08, 13.4 ppm)
+ Wb  = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wb2 = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wh  = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
+ Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
  Lcy = [needs iabc = 0]
  LcY2 = 1.4972475e-15 [kg*m^2/s] (analyt 1.4972555e-15, -5.36 ppm)
 Prob=1, Quarters=1, Axis=2, IABC=0, epsR=1, muR=1.6, Phi=0:
- RelL2e = 0.0030363966 [1]
- We  = 6.0555441e-08 [J] (analyt 6.0554978e-08, 7.65 ppm)
- We2 = 6.0553119e-08 [J] (analyt 6.0554978e-08, -30.7 ppm)
- Wb  = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wb2 = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wh  = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- Wh2 = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- LcY = 1.4973839e-15 [kg*m^2/s] (analyt 1.4972555e-15, 85.7 ppm)
- LcY2 = 1.4972444e-15 [kg*m^2/s] (analyt 1.4972555e-15, -7.42 ppm)
+ RelL2e = 0.003034487 [1]
+ We  = 6.0553528e-08 [J] (analyt 6.0554978e-08, -23.9 ppm)
+ We2 = 6.0553528e-08 [J] (analyt 6.0554978e-08, -23.9 ppm)
+ Wb  = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wb2 = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wh  = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ Wh2 = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ LcY = 1.4972362e-15 [kg*m^2/s] (analyt 1.4972555e-15, -12.9 ppm)
+ LcY2 = 1.4972445e-15 [kg*m^2/s] (analyt 1.4972555e-15, -7.39 ppm)
 
 Prob=2, Quarters=1, Axis=2, IABC=1, epsR=3.1, muR=1.6, Phi=0:
- We  = 5.5631586e-09 [J] (analyt 5.5632503e-09, -16.5 ppm)
- We2 = 5.5631586e-09 [J] (analyt 5.5632503e-09, -16.5 ppm)
- Wb  = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wb2 = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wh  = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
- Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
+ We  = 5.5631582e-09 [J] (analyt 5.5632503e-09, -16.6 ppm)
+ We2 = 5.5631587e-09 [J] (analyt 5.5632503e-09, -16.5 ppm)
+ Wb  = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wb2 = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wh  = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
+ Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
  Lcy = [needs iabc = 0]
- LcY2 = 8.2862897e-16 [kg*m^2/s] (analyt 8.2856136e-16, 81.6 ppm)
+ LcY2 = 8.2862886e-16 [kg*m^2/s] (analyt 8.2856136e-16, 81.5 ppm)
 Prob=2, Quarters=1, Axis=2, IABC=0, epsR=3.1, muR=1.6, Phi=0:
- We  = 5.5637086e-09 [J] (analyt 5.5632503e-09, 82.4 ppm)
- We2 = 5.5634525e-09 [J] (analyt 5.5632503e-09, 36.4 ppm)
- Wb  = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wb2 = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wh  = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- Wh2 = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- LcY = 8.2863184e-16 [kg*m^2/s] (analyt 8.2856136e-16, 85.1 ppm)
- LcY2 = 8.286318e-16 [kg*m^2/s] (analyt 8.2856136e-16, 85 ppm)
+ We  = 5.5634074e-09 [J] (analyt 5.5632503e-09, 28.2 ppm)
+ We2 = 5.563408e-09 [J] (analyt 5.5632503e-09, 28.3 ppm)
+ Wb  = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wb2 = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wh  = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ Wh2 = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ LcY = 8.2857611e-16 [kg*m^2/s] (analyt 8.2856136e-16, 17.8 ppm)
+ LcY2 = 8.2862506e-16 [kg*m^2/s] (analyt 8.2856136e-16, 76.9 ppm)
 
 Prob=3, Quarters=1, Axis=2, IABC=1, epsR=3.1, muR=1.6, Phi=0:
- We  = 5.5633405e-09 [J] (analyt 5.5632503e-09, 16.2 ppm)
- We2 = 5.5633405e-09 [J] (analyt 5.5632503e-09, 16.2 ppm)
- Wb  = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wb2 = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wh  = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
- Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
+ We  = 5.563341e-09 [J] (analyt 5.5632503e-09, 16.3 ppm)
+ We2 = 5.563341e-09 [J] (analyt 5.5632503e-09, 16.3 ppm)
+ Wb  = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wb2 = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wh  = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
+ Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
  Lcy = [needs iabc = 0]
- LcY2 = 8.2855699e-16 [kg*m^2/s] (analyt 8.2856136e-16, -5.28 ppm)
+ LcY2 = 8.2855698e-16 [kg*m^2/s] (analyt 8.2856136e-16, -5.28 ppm)
 Prob=3, Quarters=1, Axis=2, IABC=0, epsR=3.1, muR=1.6, Phi=0:
- We  = 5.5633025e-09 [J] (analyt 5.5632503e-09, 9.4 ppm)
- We2 = 5.5630465e-09 [J] (analyt 5.5632503e-09, -36.6 ppm)
- Wb  = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wb2 = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wh  = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- Wh2 = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- LcY = 8.2860158e-16 [kg*m^2/s] (analyt 8.2856136e-16, 48.5 ppm)
- LcY2 = 8.2855528e-16 [kg*m^2/s] (analyt 8.2856136e-16, -7.34 ppm)
+ We  = 5.5630917e-09 [J] (analyt 5.5632503e-09, -28.5 ppm)
+ We2 = 5.5630917e-09 [J] (analyt 5.5632503e-09, -28.5 ppm)
+ Wb  = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wb2 = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wh  = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ Wh2 = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ LcY = 8.2855258e-16 [kg*m^2/s] (analyt 8.2856136e-16, -10.6 ppm)
+ LcY2 = 8.285553e-16 [kg*m^2/s] (analyt 8.2856136e-16, -7.31 ppm)
 
 Prob=4, Quarters=1, Axis=2, IABC=1, epsR=3.1, muR=1.6, Phi=0:
- We  = 5.563342e-09 [J] (analyt 5.5632503e-09, 16.5 ppm)
- We2 = 5.563342e-09 [J] (analyt 5.5632503e-09, 16.5 ppm)
- We3 = 5.563342e-09 [J] (analyt 5.5632503e-09, 16.5 ppm)
- Wb  = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wb2 = 0.093577984 [J] (analyt 0.093578471, -5.21 ppm)
- Wh  = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
- Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.03 ppm)
+ We  = 5.5633424e-09 [J] (analyt 5.5632503e-09, 16.6 ppm)
+ We2 = 5.5633429e-09 [J] (analyt 5.5632503e-09, 16.6 ppm)
+ We3 = 5.5633424e-09 [J] (analyt 5.5632503e-09, 16.6 ppm)
+ Wb  = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wb2 = 0.093577985 [J] (analyt 0.093578471, -5.2 ppm)
+ Wh  = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
+ Wh2 = 0.074863228 [J] (analyt 0.074862777, 6.02 ppm)
  Lcy = [needs iabc = 0]
- LcY2 = 8.2864263e-16 [kg*m^2/s] (analyt 8.2856136e-16, 98.1 ppm)
+ LcY2 = 8.2864258e-16 [kg*m^2/s] (analyt 8.2856136e-16, 98 ppm)
 Prob=4, Quarters=1, Axis=2, IABC=0, epsR=3.1, muR=1.6, Phi=0:
- We  = 5.5633041e-09 [J] (analyt 5.5632503e-09, 9.67 ppm)
- We2 = 5.5630481e-09 [J] (analyt 5.5632503e-09, -36.3 ppm)
- We3 = 5.5630481e-09 [J] (analyt 5.5632503e-09, -36.3 ppm)
- Wb  = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wb2 = 0.093577792 [J] (analyt 0.093578471, -7.26 ppm)
- Wh  = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- Wh2 = 0.074863421 [J] (analyt 0.074862777, 8.6 ppm)
- LcY = 8.2860172e-16 [kg*m^2/s] (analyt 8.2856136e-16, 48.7 ppm)
- LcY2 = 8.2860168e-16 [kg*m^2/s] (analyt 8.2856136e-16, 48.7 ppm)
+ We  = 5.5630931e-09 [J] (analyt 5.5632503e-09, -28.2 ppm)
+ We2 = 5.5630937e-09 [J] (analyt 5.5632503e-09, -28.2 ppm)
+ We3 = 5.5630931e-09 [J] (analyt 5.5632503e-09, -28.2 ppm)
+ Wb  = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wb2 = 0.093577795 [J] (analyt 0.093578471, -7.23 ppm)
+ Wh  = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ Wh2 = 0.074863418 [J] (analyt 0.074862777, 8.56 ppm)
+ LcY = 8.285527e-16 [kg*m^2/s] (analyt 8.2856136e-16, -10.4 ppm)
+ LcY2 = 8.2860166e-16 [kg*m^2/s] (analyt 8.2856136e-16, 48.6 ppm)
 
 Prob=5, Quarters=1, Axis=2, IABC=1, epsR=3.1, muR=1.6, Phi=1:
- RelL2e = 0.0024910889 [1]
+ RelL2e = 0.0024842259 [1]
  We  = 0.00011595072 [J] (analyt 0.00011595239, -14.4 ppm)
  We2 = 0.00011595072 [J] (analyt 0.00011595239, -14.4 ppm)
- Wd  = 7.4809629e-05 [J] (analyt 7.4807995e-05, 21.8 ppm)
- Wd2 = 7.4809629e-05 [J] (analyt 7.4807995e-05, 21.8 ppm)
- Wb  = 0.09357987 [J] (analyt 0.093578471, 14.9 ppm)
- Wb2 = 0.09357987 [J] (analyt 0.093578471, 14.9 ppm)
- Wh  = 0.074861343 [J] (analyt 0.074862777, -19.2 ppm)
- Wh2 = 0.074861343 [J] (analyt 0.074862777, -19.2 ppm)
+ Wd  = 7.4809627e-05 [J] (analyt 7.4807995e-05, 21.8 ppm)
+ Wd2 = 7.4809627e-05 [J] (analyt 7.4807995e-05, 21.8 ppm)
+ Wb  = 0.093579869 [J] (analyt 0.093578471, 14.9 ppm)
+ Wb2 = 0.093579869 [J] (analyt 0.093578471, 14.9 ppm)
+ Wh  = 0.074861344 [J] (analyt 0.074862777, -19.1 ppm)
+ Wh2 = 0.074861344 [J] (analyt 0.074862777, -19.1 ppm)
  pX  = [needs iabc = 0]
- pX2 = 1.3761393e-11 [kg*m/s] (analyt 1.376154e-11, -10.6 ppm)
- pX3 = 1.3761883e-11 [kg*m/s] (analyt 1.376154e-11, 24.9 ppm)
+ pX2 = 1.3761394e-11 [kg*m/s] (analyt 1.376154e-11, -10.6 ppm)
+ pX3 = 1.3761882e-11 [kg*m/s] (analyt 1.376154e-11, 24.9 ppm)
 Prob=5, Quarters=1, Axis=2, IABC=0, epsR=3.1, muR=1.6, Phi=1:
- RelL2e = 0.0024910837 [1]
- We  = 0.00011595162 [J] (analyt 0.00011595239, -6.64 ppm)
- We2 = 0.0001159508 [J] (analyt 0.00011595239, -13.7 ppm)
- Wd  = 7.4810365e-05 [J] (analyt 7.4807995e-05, 31.7 ppm)
- Wd2 = 7.4809545e-05 [J] (analyt 7.4807995e-05, 20.7 ppm)
- Wb  = 0.093580729 [J] (analyt 0.093578471, 24.1 ppm)
- Wb2 = 0.093579927 [J] (analyt 0.093578471, 15.6 ppm)
- Wh  = 0.074862087 [J] (analyt 0.074862777, -9.21 ppm)
- Wh2 = 0.074861286 [J] (analyt 0.074862777, -19.9 ppm)
- pX  = 1.376138e-11 [kg*m/s] (analyt 1.376154e-11, -11.6 ppm)
- pX2 = 1.3761405e-11 [kg*m/s] (analyt 1.376154e-11, -9.77 ppm)
- pX3 = 1.3761884e-11 [kg*m/s] (analyt 1.376154e-11, 25 ppm)
+ RelL2e = 0.0024842212 [1]
+ We  = 0.00011595092 [J] (analyt 0.00011595239, -12.7 ppm)
+ We2 = 0.00011595092 [J] (analyt 0.00011595239, -12.7 ppm)
+ Wd  = 7.4809424e-05 [J] (analyt 7.4807995e-05, 19.1 ppm)
+ Wd2 = 7.4809424e-05 [J] (analyt 7.4807995e-05, 19.1 ppm)
+ Wb  = 0.093579813 [J] (analyt 0.093578471, 14.3 ppm)
+ Wb2 = 0.093579813 [J] (analyt 0.093578471, 14.3 ppm)
+ Wh  = 0.0748614 [J] (analyt 0.074862777, -18.4 ppm)
+ Wh2 = 0.0748614 [J] (analyt 0.074862777, -18.4 ppm)
+ pX  = 1.3761416e-11 [kg*m/s] (analyt 1.376154e-11, -8.97 ppm)
+ pX2 = 1.3761416e-11 [kg*m/s] (analyt 1.376154e-11, -9.04 ppm)
+ pX3 = 1.3761857e-11 [kg*m/s] (analyt 1.376154e-11, 23.1 ppm)
 
 Prob=6, Quarters=1, Axis=2, IABC=1, epsR=3.1, muR=1.6:
- We  = 6.0555785e-08 [J] (analyt 6.0554978e-08, 13.3 ppm)
- We2 = 6.0555785e-08 [J] (analyt 6.0554978e-08, 13.3 ppm)
- Wb  = 6.4167834e-24 [J] (analyt 6.4168095e-24, -4.07 ppm)
- Wb2 = 6.4167834e-24 [J] (analyt 6.4168095e-24, -4.07 ppm)
+ We  = 6.0555789e-08 [J] (analyt 6.0554978e-08, 13.4 ppm)
+ We2 = 6.0555789e-08 [J] (analyt 6.0554978e-08, 13.4 ppm)
+ Wb  = 6.4167832e-24 [J] (analyt 6.4168095e-24, -4.09 ppm)
+ Wb2 = 6.4167832e-24 [J] (analyt 6.4168095e-24, -4.09 ppm)
  LcY = [needs iabc = 0]
- LcY2 = 1.2833567e-26 [kg*m^2/s] (analyt 1.2833619e-26, -4.07 ppm)
+ LcY2 = 1.2833566e-26 [kg*m^2/s] (analyt 1.2833619e-26, -4.09 ppm)
 Prob=6, Quarters=1, Axis=2, IABC=0, epsR=3.1, muR=1.6:
- We  = 6.0555441e-08 [J] (analyt 6.0554978e-08, 7.65 ppm)
- We2 = 6.0553119e-08 [J] (analyt 6.0554978e-08, -30.7 ppm)
- Wb  = 6.4167764e-24 [J] (analyt 6.4168095e-24, -5.15 ppm)
- Wb2 = 6.4167764e-24 [J] (analyt 6.4168095e-24, -5.15 ppm)
- LcY = 1.283439e-26 [kg*m^2/s] (analyt 1.2833619e-26, 60.1 ppm)
- LcY2 = 1.2833553e-26 [kg*m^2/s] (analyt 1.2833619e-26, -5.15 ppm)
+ We  = 6.0553528e-08 [J] (analyt 6.0554978e-08, -23.9 ppm)
+ We2 = 6.0553528e-08 [J] (analyt 6.0554978e-08, -23.9 ppm)
+ Wb  = 6.4167764e-24 [J] (analyt 6.4168095e-24, -5.16 ppm)
+ Wb2 = 6.4167764e-24 [J] (analyt 6.4168095e-24, -5.16 ppm)
+ LcY = 1.2833504e-26 [kg*m^2/s] (analyt 1.2833619e-26, -8.98 ppm)
+ LcY2 = 1.2833553e-26 [kg*m^2/s] (analyt 1.2833619e-26, -5.16 ppm)
 
 Prob=7, Quarters=1, Axis=2, IABC=1, epsR=3.1, muR=1.6:
- We  = 5.5633405e-09 [J] (analyt 5.5632503e-09, 16.2 ppm)
- We2 = 5.5633405e-09 [J] (analyt 5.5632503e-09, 16.2 ppm)
- Wb  = 1.375539e-24 [J] (analyt 1.3755446e-24, -4.11 ppm)
- Wb2 = 1.375539e-24 [J] (analyt 1.3755446e-24, -4.11 ppm)
+ We  = 5.563341e-09 [J] (analyt 5.5632503e-09, 16.3 ppm)
+ We2 = 5.563341e-09 [J] (analyt 5.5632503e-09, 16.3 ppm)
+ Wb  = 1.3755389e-24 [J] (analyt 1.3755446e-24, -4.12 ppm)
+ Wb2 = 1.3755389e-24 [J] (analyt 1.3755446e-24, -4.12 ppm)
  LcY = [needs iabc = 0]
- LcY2 = 2.7510779e-27 [kg*m^2/s] (analyt 2.7510892e-27, -4.11 ppm)
+ LcY2 = 2.7510779e-27 [kg*m^2/s] (analyt 2.7510892e-27, -4.12 ppm)
 Prob=7, Quarters=1, Axis=2, IABC=0, epsR=3.1, muR=1.6:
- We  = 5.5633026e-09 [J] (analyt 5.5632503e-09, 9.4 ppm)
- We2 = 5.5630465e-09 [J] (analyt 5.5632503e-09, -36.6 ppm)
+ We  = 5.5630917e-09 [J] (analyt 5.5632503e-09, -28.5 ppm)
+ We2 = 5.5630917e-09 [J] (analyt 5.5632503e-09, -28.5 ppm)
  Wb  = 1.3755368e-24 [J] (analyt 1.3755446e-24, -5.65 ppm)
  Wb2 = 1.3755368e-24 [J] (analyt 1.3755446e-24, -5.65 ppm)
- LcY = 2.7512274e-27 [kg*m^2/s] (analyt 2.7510892e-27, 50.2 ppm)
+ LcY = 2.7510646e-27 [kg*m^2/s] (analyt 2.7510892e-27, -8.94 ppm)
  LcY2 = 2.7510737e-27 [kg*m^2/s] (analyt 2.7510892e-27, -5.65 ppm)

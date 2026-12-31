@@ -43,7 +43,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support VolAll; }
 		}  
 		Constraint {
@@ -52,7 +52,7 @@ FunctionSpace {
 	}
 	{ Name HcurlA; Type Form1; // magnetic vector potential
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order;
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2;
 				Support VolAll; }
 		}
 		Constraint {
@@ -71,9 +71,9 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -rho_f, {v} ]; 
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 		}
 	} 
 	{ Name FrmA; Type FemEquation;
@@ -83,9 +83,9 @@ Formulation {
 		}
 		Equation {
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			Jacobian J1; In VolAll; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -J[], {a} ];
-			Jacobian J1; In VolSphere; }
+			In VolSphere; Jacobian J1; Integration I1; }
 		}
 	} 
 }
@@ -126,29 +126,29 @@ PostProcessing {
 
 			{ Name We; Value {Integral { 
 				[ coef*(eps[]/2) * SquNorm[-{d v}] ]; 
-				Jacobian J1; In VolAll;}}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value {Integral { 
 				[ coef/2 * rho_f * {v} ]; // rho_f for linear dielectrics (Griffiths 5ed p.198)
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 
 			{ Name Wb; Value {Integral { 
 				[ coef/(2*mu[]) * SquNorm[{d a}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef/2 * J[] * {a} ]; 
-				Jacobian J1; In VolSphere; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 
 			{ Name Lc; Value {Integral { // needs iabc=0
 				[ coef*Cross[ tr[], eps0*Cross[-{d v},{d a}] ] ]; 
-				Jacobian J1; In VolAll;}}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Lc2; Value {Integral {
 				[ coef*Cross[ r[], rho_f * {a} ] ]; // needs Coulomb gauging when rho_f not uniform; assumes rho=rho_free
-				Jacobian J1; In VolSphere;}}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

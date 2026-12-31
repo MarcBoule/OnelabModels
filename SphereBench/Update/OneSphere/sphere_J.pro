@@ -50,7 +50,7 @@ Constraint {
 FunctionSpace {
 	{ Name HcurlA; Type Form1; // magnetic vector potential
 		BasisFunction {
-			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order order; 
+			{ Name se; NameOfCoef ae; Function BF_HcurlLegendreNoGrad; Order 2; 
 				Support #{VolAll,SurExt}; }
 		}
 		Constraint {
@@ -64,7 +64,7 @@ FunctionSpace {
 	// Scalar Lagrange multiplier "xi" in H1_0 to enforce Coulomb gauge constraint
 	{ Name H1_xi_Mag; Type Form0;
 		BasisFunction {
-			{ Name sn; NameOfCoef xin; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef xin; Function BF_H1Legendre; Order 2;
 				Support VolCoul; }
 		}
 		Constraint {
@@ -82,25 +82,25 @@ Formulation {
 		}
 		Equation {
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			In VolAll; Jacobian J1; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -J[], {a} ];
-			In VolSphere; Jacobian J1; }
+			In VolSphere; Jacobian J1; Integration I1; }
 			
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 1 for vect potential when dipole is leading harmonic)
 				Integral{ [ 1 / (mu0*re) * Dof{a}, {a}]; 
-				In SurExt; Jacobian J1; }
+				In SurExt; Jacobian J1; Integration I2; }
 
 				// Coulomb Gauge
 				Integral { [ Dof{a}, {d xi} ] ;
-				Jacobian J1; In VolCoul; }
+				In VolCoul; Jacobian J1; Integration I2; }
 				Integral { [ Dof{d xi}, {a} ] ;
-				Jacobian J1; In VolCoul; }
-				If (order > 1)
+				In VolCoul; Jacobian J1; Integration I2; }
+				// If (order > 1)
 					// Penalty factor for stabilization when higher order
 					Integral { [ -1E-6 * Dof{d xi}, {d xi} ] ; 
-					Jacobian J1; In VolCoul; }
-				EndIf
+					In VolCoul; Jacobian J1; Integration I1; }
+				// EndIf
 			EndIf
 		}
 	} 
@@ -136,20 +136,20 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Bex[]-{d a}] ]; // square root in PostOperation
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I2; }}
 			}
 			{ Name BexSqu; Value {Integral { // B^2 exact integral
 				[ coef* SquNorm[Bex[]] ];
-				Jacobian J1; In #{VolVacInt,VolSphere};}}
+				In #{VolVacInt,VolSphere}; Jacobian J1; Integration I1; }}
 			}
 
 			{ Name Wb; Value {Integral {
 				[ coef/(2*mu[]) * SquNorm[{d a}] ]; 
-				Jacobian J1; In VolAll; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name Wb2; Value {Integral {
 				[ coef/2 * J[] * {a} ]; 
-				Jacobian J1; In VolSphere; }}
+				In VolSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

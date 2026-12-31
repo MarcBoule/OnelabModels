@@ -52,7 +52,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support DomHGradV; Entity Auto[All, Not SurSphere]; }
 			{ Name sg; NameOfCoef vg; Function BF_GroupOfNodes; 
 				Support DomHGradV; Entity GroupsOfNodesOf[ SurSphere ]; }
@@ -82,13 +82,13 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolExSphere; }
+			In VolExSphere; Jacobian J1; Integration I1; }
 			GlobalTerm { [ -Dof{Q}, {U} ]; In SurSphere; }
 
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 1 since monopole is leading harmonic)
 				Integral{ [ eps0 * 1 / re * Dof{v}, {v}]; 
-				Jacobian J1; In SurExt; }		
+				In SurExt; Jacobian J1; Integration I2; }		
 			EndIf
 		}
 	} 
@@ -118,15 +118,15 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Eex[]-(-{d v})] ]; // square root in PostOperation
-				Jacobian J1; In VolVacInt;}}
+				In VolVacInt; Jacobian J1; Integration I2; }}
 			}
 			{ Name EexSqu; Value {Integral { // E^2 exact integral
 				[ coef* SquNorm[Eex[]] ];
-				Jacobian J1; In VolVacInt;}}
+				In VolVacInt; Jacobian J1; Integration I1; }}
 			}
 			{ Name We; Value {Integral {
 				[ coef*(eps[]/2) * SquNorm[-{d v}] ]; 
-				Jacobian J1; In VolExSphere;}}
+				In VolExSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value { Term {
 				[ coef/2 * {Q} * {U} ]; In SurSphere;}}

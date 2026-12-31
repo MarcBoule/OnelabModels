@@ -36,7 +36,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support #{VolExSphere,SurSphere,SurExt}; }
 		}
 		Constraint {
@@ -45,7 +45,7 @@ FunctionSpace {
 	}
 	{ Name HhalfLam; Type Form0;// Lagrange multiplier
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support SurSphere; }
 		}
 	}
@@ -60,18 +60,18 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			Jacobian J1; In VolExSphere; }
+			In VolExSphere; Jacobian J1; Integration I1; }
 			Integral{ [ -Dof{lam}, {v}];
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I2; }
 			Integral{ [eps0 * Dof{v}, {lam}];
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I2; }
 			Integral{ [-eps0 * V0, {lam}];
-			Jacobian J1; In SurSphere; }
+			In SurSphere; Jacobian J1; Integration I2; }
 
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 1 since monopole is leading harmonic)
 				Integral{ [ eps0 * 1 / re * Dof{v}, {v}]; 
-				Jacobian J1; In SurExt; }		
+				In SurExt; Jacobian J1; Integration I2; }		
 			EndIf
 		}
 	} 
@@ -98,19 +98,19 @@ PostProcessing {
 			// }
 			{ Name L2error; Value {Integral {
 				[ coef* SquNorm[Eex[]-(-{d v})] ]; // square root in PostOperation
-				Jacobian J1; In VolVacInt;}}
+				In VolVacInt; Jacobian J1; Integration I2; }}
 			}
 			{ Name EexSqu; Value {Integral { // E^2 exact integral
 				[ coef* SquNorm[Eex[]] ];
-				Jacobian J1; In VolVacInt;}}
+				In VolVacInt; Jacobian J1; Integration I1; }}
 			}
 			{ Name We; Value {Integral {
 				[ coef*(eps[]/2) * SquNorm[-{d v}] ]; 
-				Jacobian J1; In VolExSphere;}}
+				In VolExSphere; Jacobian J1; Integration I1; }}
 			}
 			{ Name We2; Value {Integral {
 				[ coef/2 * {lam} * {v} ]; // sigma = lam (Lagrange multiplier)
-				Jacobian J1; In SurSphere;}}
+				In SurSphere; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

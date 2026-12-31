@@ -39,7 +39,7 @@ Constraint {
 FunctionSpace {
 	{ Name HgradV; Type Form0; // electric scalar potential
 		BasisFunction {
-			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order order;
+			{ Name sn; NameOfCoef vn; Function BF_H1Legendre; Order 2;
 				Support DomHGradV; Entity Auto[All, Not SurSpheres]; }
 			{ Name sg; NameOfCoef vg; Function BF_GroupOfNodes; 
 				Support DomHGradV; Entity GroupsOfNodesOf[ SurSpheres ]; }
@@ -66,15 +66,15 @@ Formulation {
 		}
 		Equation {
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			In VolExSpheres; Jacobian J1; }
+			In VolExSpheres; Jacobian J1; Integration I1; }
 			Integral { [ Dof{d un}, {d un} ]; // no actual DoFs here
-			In VolProbeLayer; Jacobian J1; }
+			In VolProbeLayer; Jacobian J1; Integration I1; }
 			GlobalTerm { [ -Dof{Q}, {U} ]; In SurSpheres; }
 			
 			If (bound == BOUND_ABC)
 				// 1st order ABC (n = 2 since dipole is leading harmonic)
 				Integral{ [ eps0 * 2 / re * Dof{v}, {v}]; 
-				In SurExt; Jacobian J1; }		
+				In SurExt; Jacobian J1; Integration I2; }		
 			EndIf
 		}
 	} 
@@ -101,8 +101,8 @@ PostProcessing {
 				// [ {v} ]; In VolExSpheres; Jacobian J1; }}
 			// }
 			{ Name We; Value {Integral {
-				[ coef* eps[] / (2.0) * SquNorm[-{d v}] ];
-				Jacobian J1; In VolExSpheres;}}
+				[ coef* eps[] / 2 * SquNorm[-{d v}] ];
+				In VolExSpheres; Jacobian J1; Integration I1; }}
 			}
 			{ Name We21; Value { Term {
 				[ coef/2 * {Q} * {U} ]; In SurSphere1;}} 
@@ -116,11 +116,11 @@ PostProcessing {
 				// Pp = 0, and result simply doubled since energy of sphere2
 				//   is identical (and it doesn't have a probe surface)
 				// this calculation is 2x the Q*V/2 of sphere1, using weighted 
-				Jacobian J1; In VolProbeLayer;}}
+				In VolProbeLayer; Jacobian J1; Integration I1; }}
 			}
 			{ Name F; Value {Integral {
 				[ coef* TM[-{d v}] * -{d un} ];
-				Jacobian J1; In VolProbeLayer;}}
+				In VolProbeLayer; Jacobian J1; Integration I1; }}
 			}
 		}
 	}
