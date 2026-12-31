@@ -93,6 +93,12 @@ FunctionSpace {
 	}
 }
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		{ GeoElement Tetrahedron2; NumberOfPoints 5; } // degree 3
+	}}}}
+}
+
 Formulation {
 	{ Name FrmVn; Type FemEquation; // V nonconductor
 		Quantity {
@@ -100,7 +106,7 @@ Formulation {
 		}
 		Equation {// Electrostatics (Dirichlet source)
 			Integral { [ eps[] * Dof{d vn}, {d vn} ]; 
-			In VolNoCond; }
+			In VolNoCond; Integration I1; }
 		}
 	} 
 	{ Name FrmVc; Type FemEquation; // V conductor
@@ -109,7 +115,7 @@ Formulation {
 		}
 		Equation {// Electrokinetics (Dirichlet source)
 			Integral { [ sigma * Dof{d vc}, {d vc} ]; 
-			In VolCond; }
+			In VolCond; Integration I1; }
 		}
 	} 
 	{ Name FrmA; Type FemEquation; // A all
@@ -120,9 +126,9 @@ Formulation {
 		}
 		Equation {// Magnetostatics (J=sigma*E source)
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			In VolAll; }
+			In VolAll; Integration I1; }
 			Integral { [ sigma * {d vc}, {a} ];
-			In VolCond; }
+			In VolCond; Integration I1; }
 		}
 	}
 }
@@ -147,19 +153,19 @@ PostProcessing {
 		Quantity {
 			{ Name Pc; Value {Integral {
 				[ 4 * sigma * SquNorm[-{d vc}] ];
-				In VolCond; }}
+				In VolCond; Integration I1; }}
 			}
 			{ Name Wb; Value {Integral {
 				[ 4 / (2*mu[]) * SquNorm[{d a}] ];
-				In VolAll; }}
+				In VolAll; Integration I1; }}
 			}
 			{ Name We; Value {Integral {
 				[ 4 * (eps[]/2) * SquNorm[-{d vn}] ];
-				In VolNoCond; }}
+				In VolNoCond; Integration I1; }}
 			}
 			{ Name VolC; Value {Integral {
 				[ 4 * 1 ];
-				In VolCond; }}
+				In VolCond; Integration I1; }}
 			}
 		}
 	}

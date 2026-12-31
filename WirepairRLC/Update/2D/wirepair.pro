@@ -70,6 +70,12 @@ Jacobian {
 	}}      
 }
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		{ GeoElement Triangle2; NumberOfPoints 4; } // degree 3
+	}}}}
+}
+
 Formulation {
 	{ Name FrmV; Type FemEquation; // V nonconductor
 		Quantity {
@@ -77,7 +83,7 @@ Formulation {
 		}
 		Equation {// Electrostatics (Dirichlet source)
 			Integral { [ eps[] * Dof{d v}, {d v} ]; 
-			In VolNoCond; Jacobian J1; }
+			In VolNoCond; Jacobian J1; Integration I1; }
 		}
 	} 
 	{ Name FrmA; Type FemEquation; // A all
@@ -87,9 +93,9 @@ Formulation {
 		}
 		Equation {// Magnetostatics (J source)
 			Integral { [ 1 / mu[] * Dof{d a}, {d a} ];
-			In VolAll; Jacobian J1; }
+			In VolAll; Jacobian J1; Integration I1; }
 			Integral { [ -Vector[0,0,Jz], {a} ];
-			In VolCond; }
+			In VolCond; Integration I1; }
 		}
 	}
 }
@@ -112,11 +118,11 @@ PostProcessing {
 		Quantity {
 			{ Name Wb; Value {Integral {
 				[ 4/(2*mu[]) * SquNorm[{d a}] ];
-				In VolAll; Jacobian J1; }}
+				In VolAll; Jacobian J1; Integration I1; }}
 			}
 			{ Name We; Value {Integral {
 				[ 4*(eps[]/2) * SquNorm[-{d v}] ];
-				In VolNoCond; Jacobian J1; }}
+				In VolNoCond; Jacobian J1; Integration I1; }}
 			}
 		}
 	}

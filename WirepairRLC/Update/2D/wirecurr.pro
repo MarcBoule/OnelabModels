@@ -41,6 +41,12 @@ Jacobian {
 	}}      
 }
 
+Integration {
+	{ Name I1; Case {{ Type Gauss; Case {
+		{ GeoElement Triangle2; NumberOfPoints 4; } // degree 3
+	}}}}
+}
+
 Formulation {
 	{ Name FrmV; Type FemEquation; // V conductor
 		Quantity {
@@ -48,7 +54,7 @@ Formulation {
 		}
 		Equation {// Electrokinetics (Dirichlet source)
 			Integral { [ sigma * Dof{d v}, {d v} ]; 
-			In VolCond; Jacobian J1; }
+			In VolCond; Jacobian J1; Integration I1; }
 		}
 	} 
 }
@@ -70,11 +76,11 @@ PostProcessing {
 		Quantity {
 			{ Name Pc; Value {Integral {
 				[ 2 * 2*Pi * sigma * SquNorm[-{d v}] ];
-				In VolCond; Jacobian J1; }}
+				In VolCond; Jacobian J1; Integration I1; }}
 			}
 			{ Name VolC; Value {Integral {
 				[ 2 * 2*Pi * 1 ];
-				In VolCond; Jacobian J1; }}
+				In VolCond; Jacobian J1; Integration I1; }}
 			}
 		}
 	}
