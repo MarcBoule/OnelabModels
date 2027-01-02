@@ -5,8 +5,8 @@
  Cap  = 1.11265 pF, Err = 2.35 ppm
  Cap2 = 1.11265 pF, Err = 2.35 ppm
 3D=1, Shell=0:
- Cap  = 1.11234 pF, Err = -276 ppm
- Cap2 = 1.11234 pF, Err = -276 ppm
+ Cap  = 1.11255 pF, Err = -86.3 ppm
+ Cap2 = 1.11255 pF, Err = -86.3 ppm
 3D=1, Shell=1:
  Cap  = 1.11266 pF, Err = 7.79 ppm
  Cap2 = 1.11266 pF, Err = 7.79 ppm

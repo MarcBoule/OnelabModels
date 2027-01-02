@@ -76,10 +76,7 @@ Jacobian {
 
 
 Integration {
- { Name I1; Case {{ Type Gauss; Case {
-  { GeoElement Triangle2; NumberOfPoints 4; } // degree 3
-  { GeoElement Tetrahedron2; NumberOfPoints 5; } // degree 3
- }}}}
+	{ Name I1; Case {{ Type Gauss; Degree 3; }}}
 }
 
 

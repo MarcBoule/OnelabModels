@@ -10,4 +10,3 @@
 3D=1, Shell=1:
  Cap  = 18.1209 pF/m, Err = 30.4 ppm
  Cap2 = 18.1209 pF/m, Err = 30.4 ppm
-

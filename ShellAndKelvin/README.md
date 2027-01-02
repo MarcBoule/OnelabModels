@@ -31,7 +31,7 @@ Relative difference in the capacitance of the simulation compared to the analyti
 
 | Transform:	| Rel. diff.:	| Dofs:	|
 | ---- | ---- | ---- |
-| Kelvin		| -276 ppm	| 96549	|
+| Kelvin		| -86.3 ppm	| 96549	|
 | Shell			| 7.79 ppm	| 100880 |
 
 
