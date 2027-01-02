@@ -93,12 +93,8 @@ FunctionSpace {
 
 
 Integration {
-	{ Name I1; Case {{ Type Gauss; Case {
-		{ GeoElement Tetrahedron2; NumberOfPoints 15; } // degree 5
-	}}}}
-	{ Name I2; Case {{ Type Gauss; Case {
-		{ GeoElement Tetrahedron2; NumberOfPoints 29; } // degree 6
-	}}}}
+	{ Name I1; Case {{ Type Gauss; Degree 5; }}}
+	{ Name I2; Case {{ Type Gauss; Degree 6; }}}
 }
 
 

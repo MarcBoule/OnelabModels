@@ -86,12 +86,8 @@ FunctionSpace {
 
 
 Integration {
-	{ Name I1; Case {{ Type Gauss; Case {
-		{ GeoElement Triangle; NumberOfPoints 7; } // degree 5
-	}}}}
-	{ Name I2; Case {{ Type Gauss; Case {
-		{ GeoElement Triangle; NumberOfPoints 12; } // degree 6
-	}}}}
+	{ Name I1; Case {{ Type Gauss; Degree 5; }}}
+	{ Name I2; Case {{ Type Gauss; Degree 6; }}}
 }
 
 
